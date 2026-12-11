@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { LogOutIcon } from './Icons.jsx';
-import NotificationDropdown from './NotificationDropdown.jsx';
+import { LogOutIcon } from '../common/Icons.jsx';
+import NotificationDropdown from '../notifications/NotificationDropdown.jsx';
 
 export default function PortalShell({
   portalLabel,

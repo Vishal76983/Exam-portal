@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { TeacherERPService } from '../../services/erpPortalService.js';
 import { formatDate } from '../../utils/formatters.js';
-import StatusBadge from '../common/StatusBadge.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 function LectureFormModal({ state, existingLecture, onClose, onSave, showToast }) {
   const defaultCourseId =

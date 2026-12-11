@@ -1,10 +1,10 @@
-import StatusBadge from '../common/StatusBadge.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 import {
   BookOpenIcon,
   ClipboardListIcon,
   SquareCheckIcon,
   UsersIcon
-} from '../common/Icons.jsx';
+} from '../../components/common/Icons.jsx';
 
 export default function TeacherDashboard({ state, navigateTo, onSelectCourse }) {
   const dash = state.dashboard || {};

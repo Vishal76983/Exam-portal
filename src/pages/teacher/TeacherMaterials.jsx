@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { TeacherERPService } from '../../services/erpPortalService.js';
 import { downloadTextFile, formatDate } from '../../utils/formatters.js';
-import StatusBadge from '../common/StatusBadge.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 function MaterialFormModal({ state, existing, batches, onClose, onSave, showToast }) {
   const [subjectId, setSubjectId] = useState(

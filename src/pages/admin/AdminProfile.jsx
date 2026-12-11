@@ -12,8 +12,8 @@ import {
   ShieldCheckIcon,
   UserRoundIcon,
   UserSquareIcon
-} from '../common/Icons.jsx';
-import StatusBadge from '../common/StatusBadge.jsx';
+} from '../../components/common/Icons.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 function ProfileFieldCard({ icon: Icon, label, value, children }) {
   return (

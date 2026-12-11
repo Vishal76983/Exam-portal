@@ -22,7 +22,7 @@ export function formatDate(dateStr) {
   });
 }
 
-export function formatTime12h(hhmm) {
+function formatTime12h(hhmm) {
   if (!hhmm || !/^\d{2}:\d{2}$/.test(hhmm)) return hhmm || '—';
   const [hStr, mStr] = hhmm.split(':');
   const h = Number(hStr);

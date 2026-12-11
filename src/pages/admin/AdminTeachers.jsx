@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AdminERPService } from '../../services/adminErpService.js';
 import { formatDate } from '../../utils/formatters.js';
-import StatusBadge from '../common/StatusBadge.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 function TeacherDetailModal({ state, teacher, onClose }) {
   const courses = (state.erpCourses || []).filter(

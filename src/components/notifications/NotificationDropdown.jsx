@@ -5,7 +5,7 @@ import {
   ClipboardListIcon,
   GraduationCapIcon,
   LayersIcon
-} from './Icons.jsx';
+} from '../common/Icons.jsx';
 
 const TYPE_CONFIG = {
   assignment: {

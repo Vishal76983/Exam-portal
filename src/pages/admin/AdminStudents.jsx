@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AdminERPService } from '../../services/adminErpService.js';
 import { findCourse } from '../../utils/adminHelpers.js';
 import { calculateGrade, formatDate } from '../../utils/formatters.js';
-import StatusBadge from '../common/StatusBadge.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 function StudentDetailModal({ state, student, onClose }) {
   const crs = findCourse(state, student.courseId);

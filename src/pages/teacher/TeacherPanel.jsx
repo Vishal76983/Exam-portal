@@ -1,4 +1,10 @@
+/**
+ * Teacher Panel Controller
+ * Scopes courses, subjects, batches, students, and examinations strictly to the
+ * logged-in faculty member (`state.teacher.erpId`) and syncs changes with Admin/Student tabs.
+ */
 import { useCallback, useEffect, useState } from 'react';
+import useToast from '../../hooks/useToast.js';
 import {
   STORAGE_KEY,
   TeacherERPService,
@@ -8,10 +14,10 @@ import {
 } from '../../services/erpPortalService.js';
 import { getInitials } from '../../utils/formatters.js';
 import { normalizeTeacherNotifications } from '../../utils/notificationHelpers.js';
-import PortalShell from '../common/PortalShell.jsx';
-import StatusBadge from '../common/StatusBadge.jsx';
-import { ConfirmDialog, Modal } from '../common/Modal.jsx';
-import ToastContainer from '../common/ToastContainer.jsx';
+import PortalShell from '../../components/layout/PortalShell.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
+import { ConfirmDialog, Modal } from '../../components/common/Modal.jsx';
+import ToastContainer from '../../components/common/ToastContainer.jsx';
 import {
   AwardIcon,
   BookOpenIcon,
@@ -23,7 +29,7 @@ import {
   PresentationIcon,
   SquareCheckIcon,
   UserSquareIcon
-} from '../common/Icons.jsx';
+} from '../../components/common/Icons.jsx';
 import TeacherDashboard from './TeacherDashboard.jsx';
 import TeacherProfile from './TeacherProfile.jsx';
 import TeacherCourses from './TeacherCourses.jsx';
@@ -55,15 +61,7 @@ export default function TeacherPanel({ onNavigatePath }) {
   const [modalConfig, setModalConfig] = useState(null);
   const [allNotifsOpen, setAllNotifsOpen] = useState(false);
   const [confirmState, setConfirmState] = useState(null);
-  const [toasts, setToasts] = useState([]);
-
-  const showToast = useCallback((type, message) => {
-    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev, { id, type, message }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 3600);
-  }, []);
+  const { toasts, showToast } = useToast();
 
   const mutateState = useCallback((updater) => {
     setState((prev) => {

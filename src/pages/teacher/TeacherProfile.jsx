@@ -5,8 +5,8 @@ import {
   CheckCircleIcon,
   ClockIcon,
   ShieldCheckIcon
-} from '../common/Icons.jsx';
-import StatusBadge from '../common/StatusBadge.jsx';
+} from '../../components/common/Icons.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 export default function TeacherProfile({ state, openModal }) {
   const t = state.teacher;

@@ -1,4 +1,10 @@
+/**
+ * Student Portal Controller
+ * Exposes strictly Admin-approved examinations during scheduled windows and
+ * displays marks/grades only after Admin publishes final results.
+ */
 import { useCallback, useEffect, useState } from 'react';
+import useToast from '../../hooks/useToast.js';
 import {
   STORAGE_KEY,
   getExamPhase,
@@ -13,11 +19,11 @@ import {
   formatTimeRange,
   getInitials
 } from '../../utils/formatters.js';
-import PortalShell from '../common/PortalShell.jsx';
-import { ConfirmDialog, Modal } from '../common/Modal.jsx';
-import StatusBadge from '../common/StatusBadge.jsx';
-import ToastContainer from '../common/ToastContainer.jsx';
-import { FileTextIcon, SquareCheckIcon } from '../common/Icons.jsx';
+import PortalShell from '../../components/layout/PortalShell.jsx';
+import { ConfirmDialog, Modal } from '../../components/common/Modal.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
+import ToastContainer from '../../components/common/ToastContainer.jsx';
+import { FileTextIcon, SquareCheckIcon } from '../../components/common/Icons.jsx';
 
 const MENU_ITEMS = [
   { id: 'exams', label: 'My Examinations', icon: FileTextIcon },
@@ -116,15 +122,7 @@ export default function StudentPanel({ onNavigatePath }) {
   const [activeSection, setActiveSection] = useState('exams');
   const [attemptExamId, setAttemptExamId] = useState(null);
   const [confirmState, setConfirmState] = useState(null);
-  const [toasts, setToasts] = useState([]);
-
-  const showToast = useCallback((type, message) => {
-    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev, { id, type, message }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 3600);
-  }, []);
+  const { toasts, showToast } = useToast();
 
   const mutateState = useCallback((updater) => {
     setState((prev) => {

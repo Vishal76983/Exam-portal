@@ -9,7 +9,7 @@ import {
   formatTimeRange,
   openPrintDocument
 } from '../../utils/formatters.js';
-import StatusBadge from '../common/StatusBadge.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
   const initialSub = existing

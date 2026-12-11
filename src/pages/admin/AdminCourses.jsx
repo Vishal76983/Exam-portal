@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import StatusBadge from '../common/StatusBadge.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 export default function AdminCourses({ state }) {
   const [search, setSearch] = useState('');

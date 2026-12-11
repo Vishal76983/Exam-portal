@@ -2,7 +2,7 @@
  * Pure notification classification & normalization helpers (kept separate from UI).
  */
 
-export function classifyNotification(item, role = 'teacher') {
+function classifyNotification(item, role = 'teacher') {
   const titleCat = `${item?.category || ''} ${item?.title || ''}`.toLowerCase();
   const fullText = `${titleCat} ${item?.message || ''}`.toLowerCase();
 

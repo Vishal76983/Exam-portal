@@ -10,7 +10,7 @@ import {
   formatDate,
   formatTimeRange
 } from '../../utils/formatters.js';
-import StatusBadge from '../common/StatusBadge.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 export default function AdminMonitoring({
   state,

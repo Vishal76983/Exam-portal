@@ -4,7 +4,7 @@ import {
   authenticateWithERP,
   getRememberedStudentId,
   syncRememberedStudentId
-} from '../services/erpAuthService.js';
+} from '../../services/erpAuthService.js';
 
 const STUDENT_ID_PATTERN = /^[A-Za-z0-9/_-]{3,32}$/;
 

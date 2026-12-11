@@ -9,7 +9,7 @@ import {
   formatNowTimestamp,
   openPrintDocument
 } from '../../utils/formatters.js';
-import StatusBadge from '../common/StatusBadge.jsx';
+import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 function ResultRemarksModal({ exam, mode, onClose, onSubmit, showToast }) {
   const [text, setText] = useState(exam.adminRemarks || '');

@@ -1,4 +1,10 @@
+/**
+ * Admin Examination Cell Controller
+ * Coordinates role-gated Admin modules, dual-store (ERP + Admin) persistence,
+ * cross-tab storage synchronization, and examination/result approval workflows.
+ */
 import { useCallback, useEffect, useState } from 'react';
+import useToast from '../../hooks/useToast.js';
 import {
   ADMIN_STORAGE_KEY,
   AdminERPService,
@@ -12,9 +18,9 @@ import {
 } from '../../services/erpPortalService.js';
 import { getInitials } from '../../utils/formatters.js';
 import { normalizeAdminNotifications } from '../../utils/notificationHelpers.js';
-import PortalShell from '../common/PortalShell.jsx';
-import { ConfirmDialog, Modal } from '../common/Modal.jsx';
-import ToastContainer from '../common/ToastContainer.jsx';
+import PortalShell from '../../components/layout/PortalShell.jsx';
+import { ConfirmDialog, Modal } from '../../components/common/Modal.jsx';
+import ToastContainer from '../../components/common/ToastContainer.jsx';
 import {
   BellIcon,
   BookOpenIcon,
@@ -26,7 +32,7 @@ import {
   UserRoundIcon,
   UserSquareIcon,
   UsersIcon
-} from '../common/Icons.jsx';
+} from '../../components/common/Icons.jsx';
 import AdminDashboard from './AdminDashboard.jsx';
 import AdminProfile from './AdminProfile.jsx';
 import AdminStudents from './AdminStudents.jsx';
@@ -63,15 +69,7 @@ export default function AdminPanel({ onNavigatePath }) {
   const [navOptions, setNavOptions] = useState({});
   const [modalConfig, setModalConfig] = useState(null);
   const [confirmState, setConfirmState] = useState(null);
-  const [toasts, setToasts] = useState([]);
-
-  const showToast = useCallback((type, message) => {
-    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev, { id, type, message }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 3600);
-  }, []);
+  const { toasts, showToast } = useToast();
 
   const mutateBoth = useCallback((updater) => {
     setState((prevErp) => {
