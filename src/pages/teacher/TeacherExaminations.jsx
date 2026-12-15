@@ -288,12 +288,12 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
       </div>
 
       <div className="modal-footer">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Cancel
         </button>
         <button
           type="button"
-          className="btn btn-secondary"
+          className="btn btn-primary"
           onClick={() => savePayload(false)}
         >
           Save Draft
@@ -540,7 +540,7 @@ export default function TeacherExaminations({
                   <th>Marks (Pass / Total)</th>
                   <th>Question Paper</th>
                   <th>Approval &amp; Schedule Status</th>
-                  <th>Actions</th>
+                  <th className="table-actions-col">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -600,7 +600,7 @@ export default function TeacherExaminations({
                           {ex.questionPaperName ? (
                             <button
                               type="button"
-                              className="btn btn-secondary btn-sm"
+                              className="btn btn-view btn-sm"
                               onClick={() => {
                                 downloadTextFile(
                                   `${ex.questionPaperName}.txt`,
@@ -639,12 +639,12 @@ export default function TeacherExaminations({
                             )}
                           </div>
                         </td>
-                        <td>
+                        <td className="table-actions-col">
                           <div className="btn-group">
                             {canEdit && (
                               <button
                                 type="button"
-                                className="btn btn-primary btn-sm"
+                                className="btn btn-edit btn-sm"
                                 onClick={() => handleOpenExamModal(ex)}
                               >
                                 {ex.approvalStatus === 'Rejected' ||
@@ -656,7 +656,7 @@ export default function TeacherExaminations({
                             {ex.approvalStatus === 'Approved' && (
                               <button
                                 type="button"
-                                className="btn btn-secondary btn-sm"
+                                className="btn btn-view btn-sm"
                                 onClick={() => {
                                   setAttExamId(ex.id);
                                   setTab('ATTENDANCE');
@@ -740,7 +740,7 @@ export default function TeacherExaminations({
               <div className="btn-group">
                 <button
                   type="button"
-                  className="btn btn-secondary btn-sm"
+                  className="btn btn-view btn-sm"
                   onClick={() => {
                     downloadCsvFile(
                       'teacher-examination-attendance.csv',
@@ -772,7 +772,7 @@ export default function TeacherExaminations({
                 </button>
                 <button
                   type="button"
-                  className="btn btn-primary btn-sm"
+                  className="btn btn-view btn-sm"
                   onClick={() => {
                     openPrintDocument(
                       'Examination Attendance Report',

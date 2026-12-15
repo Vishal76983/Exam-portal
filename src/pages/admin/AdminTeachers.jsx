@@ -130,7 +130,7 @@ function TeacherDetailModal({ state, teacher, onClose }) {
       )}
 
       <div className="modal-footer">
-        <button type="button" className="btn btn-primary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Close
         </button>
       </div>
@@ -190,7 +190,7 @@ export default function AdminTeachers({ state, openModal }) {
                 <th>Department</th>
                 <th>Courses &amp; Batches</th>
                 <th>Created Exams</th>
-                <th>Action</th>
+                <th className="table-actions-col">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -219,10 +219,10 @@ export default function AdminTeachers({ state, openModal }) {
                         {tCourses.map((c) => `${c.name} (${c.batch})`).join(', ')}
                       </td>
                       <td>{tExams.length}</td>
-                      <td>
+                      <td className="table-actions-col">
                         <button
                           type="button"
-                          className="btn btn-secondary btn-sm"
+                          className="btn btn-view btn-sm"
                           onClick={() =>
                             openModal({
                               title: `Faculty Profile – ${t.name}`,

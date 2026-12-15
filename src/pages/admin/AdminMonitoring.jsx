@@ -92,7 +92,7 @@ export default function AdminMonitoring({
         <div className="btn-group">
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-edit btn-sm"
             onClick={() => {
               mutateBoth((erpDraft) => {
                 AdminERPService.syncAllAttendance(erpDraft);
@@ -107,7 +107,7 @@ export default function AdminMonitoring({
           </button>
           <button
             type="button"
-            className="btn btn-primary btn-sm"
+            className="btn btn-view btn-sm"
             onClick={() => {
               downloadCsvFile(
                 'examination-monitoring-report.csv',
@@ -243,7 +243,7 @@ export default function AdminMonitoring({
               <th>Exam Start Time</th>
               <th>Submission Time</th>
               <th>Examination Status</th>
-              <th>Window Action</th>
+              <th className="table-actions-col">Window Action</th>
             </tr>
           </thead>
           <tbody>
@@ -277,7 +277,7 @@ export default function AdminMonitoring({
                     <td>
                       <StatusBadge status={r.status} />
                     </td>
-                    <td>
+                    <td className="table-actions-col">
                       {canMarkAbsent ? (
                         <button
                           type="button"

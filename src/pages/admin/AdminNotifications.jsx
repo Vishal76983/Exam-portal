@@ -189,7 +189,7 @@ export default function AdminNotifications({
           </div>
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-edit btn-sm"
             onClick={() => {
               mutateBoth((erpDraft, admDraft) => {
                 (admDraft.announcements || []).forEach((a) => {
@@ -263,7 +263,7 @@ export default function AdminNotifications({
                 <div className="dash-list-actions">
                   <button
                     type="button"
-                    className="btn btn-secondary btn-sm"
+                    className="btn btn-edit btn-sm"
                     onClick={() => {
                       mutateBoth((erpDraft, admDraft) => {
                         if (item.source === 'announcement') {

@@ -181,7 +181,7 @@ function AssignmentFormModal({ state, existing, onClose, onSave }) {
       </div>
 
       <div className="modal-footer">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Cancel
         </button>
         <button type="submit" className="btn btn-primary">
@@ -235,7 +235,7 @@ function SubmissionsModal({
                 <th>Marks (/{assignment.maxMarks})</th>
                 <th>Feedback</th>
                 <th>Status</th>
-                <th>Action</th>
+                <th className="table-actions-col">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -257,7 +257,7 @@ function SubmissionsModal({
                     <td>
                       <button
                         type="button"
-                        className="btn btn-secondary btn-sm"
+                        className="btn btn-view btn-sm"
                         onClick={() => {
                           downloadTextFile(
                             `${item.fileName}.txt`,
@@ -317,7 +317,7 @@ function SubmissionsModal({
                     <td>
                       <StatusBadge status={item.status} />
                     </td>
-                    <td>
+                    <td className="table-actions-col">
                       <button
                         type="button"
                         className="btn btn-primary btn-sm"
@@ -356,7 +356,7 @@ function SubmissionsModal({
       )}
 
       <div className="modal-footer">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Close
         </button>
       </div>
@@ -533,7 +533,7 @@ export default function TeacherAssignments({
                 <th>Max Marks</th>
                 <th>Evaluation Progress</th>
                 <th>Status</th>
-                <th>Actions</th>
+                <th className="table-actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -569,7 +569,7 @@ export default function TeacherAssignments({
                       <td>
                         <StatusBadge status={asg.status} />
                       </td>
-                      <td>
+                      <td className="table-actions-col">
                         <div className="btn-group">
                           <button
                             type="button"
@@ -580,7 +580,7 @@ export default function TeacherAssignments({
                           </button>
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
+                            className="btn btn-edit btn-sm"
                             onClick={() => handleOpenForm(asg)}
                           >
                             Edit

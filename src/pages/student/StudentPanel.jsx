@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import useToast from '../../hooks/useToast.js';
+import { clearAuthSession } from '../../services/erpAuthService.js';
 import {
   STORAGE_KEY,
   getExamPhase,
@@ -12,22 +13,30 @@ import {
   saveState,
   syncExaminationLifecycle
 } from '../../services/erpPortalService.js';
+import { AdminERPService } from '../../services/adminErpService.js';
 import {
   calculateGrade,
   formatCurrentTime12h,
   formatDate,
   formatTimeRange,
-  getInitials
+  getInitials,
+  openCertificatePdf
 } from '../../utils/formatters.js';
 import PortalShell from '../../components/layout/PortalShell.jsx';
+import CertificatePreviewCard from '../../components/common/CertificatePreviewCard.jsx';
 import { ConfirmDialog, Modal } from '../../components/common/Modal.jsx';
 import StatusBadge from '../../components/common/StatusBadge.jsx';
 import ToastContainer from '../../components/common/ToastContainer.jsx';
-import { FileTextIcon, SquareCheckIcon } from '../../components/common/Icons.jsx';
+import {
+  AwardIcon,
+  FileTextIcon,
+  SquareCheckIcon
+} from '../../components/common/Icons.jsx';
 
 const MENU_ITEMS = [
   { id: 'exams', label: 'My Examinations', icon: FileTextIcon },
-  { id: 'results', label: 'Published Results', icon: SquareCheckIcon }
+  { id: 'results', label: 'Published Results', icon: SquareCheckIcon },
+  { id: 'certificates', label: 'My Certificates', icon: AwardIcon }
 ];
 
 function ExamAttemptModal({
@@ -117,10 +126,11 @@ function ExamAttemptModal({
   );
 }
 
-export default function StudentPanel({ onNavigatePath }) {
+export default function StudentPanel({ onNavigatePath, authenticatedStudentId }) {
   const [state, setState] = useState(() => loadState());
   const [activeSection, setActiveSection] = useState('exams');
   const [attemptExamId, setAttemptExamId] = useState(null);
+  const [viewCertId, setViewCertId] = useState(null);
   const [confirmState, setConfirmState] = useState(null);
   const { toasts, showToast } = useToast();
 
@@ -145,9 +155,13 @@ export default function StudentPanel({ onNavigatePath }) {
   }, []);
 
   const params = new URLSearchParams(window.location.search);
-  const requestedId = params.get('studentId');
+  const requestedId = authenticatedStudentId || params.get('studentId');
+  const allStudents = AdminERPService.getAllStudents(state);
   const student =
-    (requestedId && state.students.find((s) => s.id === requestedId)) ||
+    (requestedId &&
+      allStudents.find(
+        (s) => s.id.toUpperCase() === requestedId.toUpperCase()
+      )) ||
     state.students[0];
 
   const findCourse = (courseId) =>
@@ -186,6 +200,55 @@ export default function StudentPanel({ onNavigatePath }) {
     (ex) => ex.resultStatus === 'Published'
   );
 
+  // Strictly show ONLY Admin-issued certificates belonging to the logged-in student
+  const findSubject = (subjectId) => {
+    for (const c of state.erpCourses || state.courses || []) {
+      const sub = (c.subjects || []).find((s) => s.id === subjectId);
+      if (sub) return { ...sub, courseName: c.name };
+    }
+    return null;
+  };
+
+  const issuedCertificates = (state.certificates || [])
+    .filter(
+      (c) =>
+        c.studentId === student.id &&
+        (c.status === 'Issued' || c.status === 'Approved & Issued')
+    )
+    .map((c) => {
+      const sub = findSubject(c.subjectId);
+      const certCourse = findCourse(c.courseId || student.courseId);
+      const d = c.certificateDetails || {};
+      return {
+        ...c,
+        studentName: student.name,
+        courseName: d.courseName || certCourse?.name || '',
+        subjectName:
+          d.subjectName ||
+          (sub ? `${sub.code} – ${sub.name}` : c.subjectId || ''),
+        certificateType: d.certificateType || c.certificateType,
+        issueDate: d.issueDate || c.issuedAt || c.requestedAt,
+        certificateId:
+          d.certificateId || c.certificateNumber || `SLT-2026-${c.id}`,
+        academicSession: d.academicSession || c.academicSession || '2026–27',
+        authorizedSignatory:
+          d.authorizedSignatory ||
+          c.authorizedSignatory ||
+          'Dr. Arvind Kulkarni',
+        institutionName:
+          d.institutionName ||
+          c.institutionName ||
+          'StreamLine Tech Institute of Technology',
+        description:
+          d.description ||
+          `In recognition of commendable academic performance and completion of ${sub ? `${sub.code} – ${sub.name}` : certCourse?.name || ''}.`
+      };
+    });
+
+  const activeViewCert = viewCertId
+    ? issuedCertificates.find((c) => c.id === viewCertId)
+    : null;
+
   const handleStartExam = (ex) => {
     const phaseInfo = getExamPhase(ex, student.id);
     if (!phaseInfo.canAttempt) {
@@ -220,6 +283,7 @@ export default function StudentPanel({ onNavigatePath }) {
       confirmLabel: 'Logout',
       confirmVariant: 'btn-danger',
       onConfirm: () => {
+        clearAuthSession();
         if (onNavigatePath) onNavigatePath('/');
         else window.location.assign('/');
       }
@@ -302,6 +366,46 @@ export default function StudentPanel({ onNavigatePath }) {
           />
         )}
       </Modal>
+      <Modal
+        isOpen={Boolean(activeViewCert)}
+        title={
+          activeViewCert
+            ? `Official Certificate — ${activeViewCert.certificateId}`
+            : ''
+        }
+        wide
+        onClose={() => setViewCertId(null)}
+      >
+        {activeViewCert && (
+          <>
+            <CertificatePreviewCard certificate={activeViewCert} />
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setViewCertId(null)}
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  const ok = openCertificatePdf(activeViewCert);
+                  if (!ok) {
+                    showToast(
+                      'error',
+                      'Allow pop-ups to download your certificate PDF.'
+                    );
+                  }
+                }}
+              >
+                Download PDF
+              </button>
+            </div>
+          </>
+        )}
+      </Modal>
       <ConfirmDialog
         confirmState={confirmState}
         onClose={() => setConfirmState(null)}
@@ -317,7 +421,11 @@ export default function StudentPanel({ onNavigatePath }) {
       onSelectSection={setActiveSection}
       onLogout={handleLogout}
       pageTitle={
-        activeSection === 'results' ? 'Published Results' : 'My Examinations'
+        activeSection === 'results'
+          ? 'Published Results'
+          : activeSection === 'certificates'
+            ? 'My Certificates'
+            : 'My Examinations'
       }
       profile={{
         name: student.name,
@@ -456,7 +564,7 @@ export default function StudentPanel({ onNavigatePath }) {
             )}
           </article>
         </>
-      ) : (
+      ) : activeSection === 'results' ? (
         <article className="panel-card">
           <div className="panel-header">
             <div>
@@ -549,6 +657,89 @@ export default function StudentPanel({ onNavigatePath }) {
               No published examination results available yet. Once your teacher
               submits marks and Admin publishes the results, they will appear
               here.
+            </p>
+          )}
+        </article>
+      ) : (
+        <article className="panel-card">
+          <div className="panel-header">
+            <div>
+              <h2 className="panel-title">My Issued Certificates</h2>
+              <p className="section-subtitle">
+                Official certificates approved and issued by StreamLine Tech
+                Examination Cell.
+              </p>
+            </div>
+            <span className="badge badge-green">
+              {issuedCertificates.length} Issued
+            </span>
+          </div>
+
+          {issuedCertificates.length ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Certificate ID</th>
+                    <th>Certificate Type</th>
+                    <th>Course / Subject</th>
+                    <th>Issue Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {issuedCertificates.map((cert) => (
+                    <tr key={cert.id}>
+                      <td>
+                        <span className="badge badge-blue">
+                          {cert.certificateId}
+                        </span>
+                      </td>
+                      <td className="cell-strong">{cert.certificateType}</td>
+                      <td>
+                        <div>{cert.courseName}</div>
+                        <div className="cell-sub">{cert.subjectName}</div>
+                      </td>
+                      <td>{formatDate(cert.issueDate)}</td>
+                      <td>
+                        <StatusBadge status="Issued" />
+                      </td>
+                      <td>
+                        <div className="btn-group">
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            onClick={() => setViewCertId(cert.id)}
+                          >
+                            View Certificate
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() => {
+                              const ok = openCertificatePdf(cert);
+                              if (!ok) {
+                                showToast(
+                                  'error',
+                                  'Allow pop-ups to download your certificate PDF.'
+                                );
+                              }
+                            }}
+                          >
+                            Download PDF
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="empty-state">
+              No certificates have been issued yet. Certificates approved and
+              issued by Admin will appear here for download.
             </p>
           )}
         </article>

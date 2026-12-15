@@ -40,7 +40,7 @@ function ResultRemarksModal({ exam, mode, onClose, onSubmit, showToast }) {
         />
       </div>
       <div className="modal-footer">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Cancel
         </button>
         <button
@@ -256,7 +256,7 @@ export default function AdminResults({
         <div className="btn-group">
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-view btn-sm"
             onClick={() => {
               downloadCsvFile(
                 `${selectedExam.id}-results.csv`,
@@ -292,7 +292,7 @@ export default function AdminResults({
           </button>
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-view btn-sm"
             onClick={() => {
               openPrintDocument(
                 `Results Report — ${selectedExam.name}`,
@@ -467,18 +467,18 @@ export default function AdminResults({
         </table>
       </div>
 
-      <div className="btn-group">
+      <div className="form-actions">
         {resultStatus === 'Submitted for Approval' && (
           <>
             <button
               type="button"
-              className="btn btn-success"
+              className="btn btn-primary"
               onClick={() =>
                 confirmAction({
                   title: 'Approve Examination Results',
                   message: `Approve marks submitted for "${selectedExam.name}" (${selectedExam.batch})? After approval, you can publish the results to Student Portal.`,
                   confirmLabel: 'Approve Results',
-                  confirmVariant: 'btn-success',
+                  confirmVariant: 'btn-primary',
                   onConfirm: () => {
                     mutateBoth((erpDraft, admDraft) => {
                       const target = erpDraft.erpExaminations.find(
@@ -516,7 +516,7 @@ export default function AdminResults({
             </button>
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-edit"
               onClick={() => openRemarksModal('return')}
             >
               Return for Correction
@@ -589,7 +589,7 @@ export default function AdminResults({
             </button>
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-edit"
               onClick={() => openRemarksModal('return')}
             >
               Return for Correction
@@ -599,7 +599,7 @@ export default function AdminResults({
 
         <button
           type="button"
-          className="btn btn-secondary"
+          className="btn btn-edit"
           onClick={() => openRemarksModal('remarks')}
         >
           Add Remarks

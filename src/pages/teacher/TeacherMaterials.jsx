@@ -147,7 +147,7 @@ function MaterialFormModal({ state, existing, batches, onClose, onSave, showToas
       </div>
 
       <div className="modal-footer">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Cancel
         </button>
         <button type="submit" className="btn btn-primary">
@@ -271,7 +271,7 @@ export default function TeacherMaterials({
                 <th>File</th>
                 <th>Shared Batches</th>
                 <th>Uploaded</th>
-                <th>Actions</th>
+                <th className="table-actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -310,11 +310,11 @@ export default function TeacherMaterials({
                         ))}
                       </td>
                       <td>{formatDate(mat.uploadedAt)}</td>
-                      <td>
+                      <td className="table-actions-col">
                         <div className="btn-group">
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
+                            className="btn btn-view btn-sm"
                             onClick={() => {
                               downloadTextFile(
                                 `${mat.fileName}.txt`,
@@ -327,7 +327,7 @@ export default function TeacherMaterials({
                           </button>
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
+                            className="btn btn-edit btn-sm"
                             onClick={() => handleOpenModal(mat)}
                           >
                             Edit

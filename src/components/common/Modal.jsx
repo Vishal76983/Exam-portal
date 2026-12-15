@@ -57,7 +57,7 @@ export function ConfirmDialog({ confirmState, onClose }) {
     <Modal isOpen={Boolean(confirmState)} title={title} onClose={onClose}>
       <p style={{ margin: '0 0 18px', fontSize: '0.92rem' }}>{message}</p>
       <div className="modal-footer">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Cancel
         </button>
         <button

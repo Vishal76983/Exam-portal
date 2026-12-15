@@ -22,6 +22,7 @@ import PortalShell from '../../components/layout/PortalShell.jsx';
 import { ConfirmDialog, Modal } from '../../components/common/Modal.jsx';
 import ToastContainer from '../../components/common/ToastContainer.jsx';
 import {
+  AwardIcon,
   BellIcon,
   BookOpenIcon,
   ClockIcon,
@@ -42,6 +43,7 @@ import AdminBatches from './AdminBatches.jsx';
 import AdminExaminations from './AdminExaminations.jsx';
 import AdminMonitoring from './AdminMonitoring.jsx';
 import AdminResults from './AdminResults.jsx';
+import AdminCertificates from './AdminCertificates.jsx';
 import AdminNotifications from './AdminNotifications.jsx';
 
 const MENU_ITEMS = [
@@ -54,6 +56,7 @@ const MENU_ITEMS = [
   { id: 'examinations', label: 'Examination Management', icon: FileTextIcon },
   { id: 'monitoring', label: 'Examination Monitoring', icon: ClockIcon },
   { id: 'results', label: 'Results & Grades', icon: SquareCheckIcon },
+  { id: 'certificates', label: 'Certificate Management', icon: AwardIcon },
   { id: 'notifications', label: 'Notifications', icon: BellIcon }
 ];
 
@@ -216,6 +219,8 @@ export default function AdminPanel({ onNavigatePath }) {
         );
       case 'results':
         return <AdminResults {...commonProps} />;
+      case 'certificates':
+        return <AdminCertificates {...commonProps} />;
       case 'notifications':
         return <AdminNotifications {...commonProps} />;
       default:

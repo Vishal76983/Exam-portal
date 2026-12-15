@@ -1,50 +1,63 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ForgotPasswordModal from './ForgotPasswordModal.jsx';
 import {
+  ROLE_META,
+  USER_ROLES,
   authenticateWithERP,
-  getRememberedStudentId,
-  syncRememberedStudentId
+  getRememberedCredentials,
+  syncRememberedCredentials
 } from '../../services/erpAuthService.js';
 
-const STUDENT_ID_PATTERN = /^[A-Za-z0-9/_-]{3,32}$/;
+const ROLE_OPTIONS = [
+  ROLE_META[USER_ROLES.STUDENT],
+  ROLE_META[USER_ROLES.TEACHER],
+  ROLE_META[USER_ROLES.ADMIN]
+];
 
-function validateStudentIdValue(rawValue) {
-  const value = rawValue.trim();
-  if (!value) {
-    return 'Please enter your Student ID.';
-  }
-  if (!STUDENT_ID_PATTERN.test(value)) {
-    return 'Enter a valid Student ID (3–32 characters using letters, numbers, -, _, or /).';
+function validateUserIdValue(rawValue, roleMeta) {
+  if (!rawValue.trim()) {
+    return `Please enter your ${roleMeta.idTypeLabel}.`;
   }
   return '';
 }
 
 function validatePasswordValue(value) {
-  if (!value) {
-    return 'Please enter your ERP password.';
-  }
-  if (value.length < 4) {
-    return 'Password must be at least 4 characters long.';
+  if (!value || !value.trim()) {
+    return 'Please enter your password.';
   }
   return '';
 }
 
-function StudentLoginPage() {
-  const [studentId, setStudentId] = useState(getRememberedStudentId);
+function StudentLoginPage({ onLoginSuccess, initialNotice = null }) {
+  const initialRemembered = getRememberedCredentials();
+  const [selectedRole, setSelectedRole] = useState(initialRemembered.role);
+  const [userId, setUserId] = useState(initialRemembered.userId);
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(() => Boolean(studentId));
+  const [rememberMe, setRememberMe] = useState(() =>
+    Boolean(initialRemembered.userId)
+  );
   const [fieldErrors, setFieldErrors] = useState({
-    studentId: '',
+    userId: '',
     password: ''
   });
-  const [statusMessage, setStatusMessage] = useState(null);
+  const [statusMessage, setStatusMessage] = useState(() =>
+    initialNotice ? { type: 'error', text: initialNotice } : null
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isForgotModalOpen, setIsForgotModalOpen] = useState(false);
 
-  const studentIdInputRef = useRef(null);
+  const userIdInputRef = useRef(null);
   const passwordInputRef = useRef(null);
   const forgotPasswordLinkRef = useRef(null);
+
+  const activeRoleMeta = ROLE_META[selectedRole] || ROLE_META.student;
+
+  useEffect(() => {
+    if (initialNotice) {
+      setStatusMessage({ type: 'error', text: initialNotice });
+    }
+  }, [initialNotice]);
 
   function clearFieldFeedback(field) {
     if (fieldErrors[field]) {
@@ -55,16 +68,25 @@ function StudentLoginPage() {
     }
   }
 
-  function handleStudentIdChange(event) {
-    setStudentId(event.target.value);
-    clearFieldFeedback('studentId');
+  function handleRoleSelect(nextRole) {
+    if (isSubmitting || nextRole === selectedRole) return;
+    setSelectedRole(nextRole);
+    setFieldErrors({ userId: '', password: '' });
+    if (statusMessage) {
+      setStatusMessage(null);
+    }
   }
 
-  function handleStudentIdBlur() {
-    if (studentId.trim().length > 0) {
+  function handleUserIdChange(event) {
+    setUserId(event.target.value);
+    clearFieldFeedback('userId');
+  }
+
+  function handleUserIdBlur() {
+    if (userId.trim().length > 0) {
       setFieldErrors((prev) => ({
         ...prev,
-        studentId: validateStudentIdValue(studentId)
+        userId: validateUserIdValue(userId, activeRoleMeta)
       }));
     }
   }
@@ -93,42 +115,53 @@ function StudentLoginPage() {
 
     setStatusMessage(null);
 
-    const studentIdError = validateStudentIdValue(studentId);
+    const userIdError = validateUserIdValue(userId, activeRoleMeta);
     const passwordError = validatePasswordValue(password);
 
-    if (studentIdError || passwordError) {
+    if (userIdError || passwordError) {
       setFieldErrors({
-        studentId: studentIdError,
+        userId: userIdError,
         password: passwordError
       });
 
-      if (studentIdError) {
-        studentIdInputRef.current?.focus();
+      if (userIdError) {
+        userIdInputRef.current?.focus();
       } else {
         passwordInputRef.current?.focus();
       }
       return;
     }
 
-    const trimmedStudentId = studentId.trim();
+    const trimmedUserId = userId.trim();
     setIsSubmitting(true);
 
     try {
       const result = await authenticateWithERP({
-        studentId: trimmedStudentId,
+        role: selectedRole,
+        userId: trimmedUserId,
         password,
         rememberMe
       });
 
-      syncRememberedStudentId(trimmedStudentId, rememberMe);
+      syncRememberedCredentials(selectedRole, result.userId || trimmedUserId, rememberMe);
+      const roleLabel = ROLE_META[result.role]?.label || activeRoleMeta.label;
+      const modePrefix =
+        result.authMode === 'demo'
+          ? 'Temporary demo login successful'
+          : 'ERP verification successful';
+
       setStatusMessage({
         type: 'success',
-        text: 'ERP verification successful. Redirecting to your examination dashboard...'
+        text: `${modePrefix} (${roleLabel}). Redirecting to your dashboard...`
       });
 
       setTimeout(() => {
-        window.location.assign(result.redirectUrl);
-      }, 650);
+        if (onLoginSuccess) {
+          onLoginSuccess(result);
+        } else {
+          window.location.assign(result.redirectUrl);
+        }
+      }, 550);
     } catch (error) {
       setIsSubmitting(false);
       setStatusMessage({
@@ -144,7 +177,7 @@ function StudentLoginPage() {
       <main className="page-wrapper">
         <section
           className="login-container"
-          aria-label="Student Examination Portal Login"
+          aria-label="StreamLine Tech Examination Portal Login"
         >
           <aside className="brand-panel">
             <div className="brand-name" aria-label="StreamLine Tech">
@@ -174,7 +207,7 @@ function StudentLoginPage() {
                   Welcome back
                 </h2>
                 <p className="login-subtitle">
-                  Sign in with your ERP student credentials to continue.
+                  Sign in with your ERP credentials to continue.
                 </p>
               </header>
 
@@ -190,37 +223,65 @@ function StudentLoginPage() {
 
               <form className="login-form" onSubmit={handleSubmit} noValidate>
                 <div className="form-group">
-                  <label htmlFor="student-id" className="form-label">
-                    Student ID
+                  <span id="role-select-label" className="form-label">
+                    Select Your Role
+                  </span>
+                  <div
+                    className="role-selector-grid"
+                    role="radiogroup"
+                    aria-labelledby="role-select-label"
+                  >
+                    {ROLE_OPTIONS.map((roleOpt) => {
+                      const isSelected = selectedRole === roleOpt.id;
+                      return (
+                        <button
+                          key={roleOpt.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={isSelected}
+                          className={`role-option-btn${isSelected ? ' is-selected' : ''}`}
+                          onClick={() => handleRoleSelect(roleOpt.id)}
+                          disabled={isSubmitting}
+                        >
+                          {roleOpt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="user-id" className="form-label">
+                    User ID
                   </label>
                   <input
-                    ref={studentIdInputRef}
+                    ref={userIdInputRef}
                     type="text"
-                    id="student-id"
-                    name="studentId"
+                    id="user-id"
+                    name="userId"
                     className={`form-input${
-                      fieldErrors.studentId ? ' is-invalid' : ''
+                      fieldErrors.userId ? ' is-invalid' : ''
                     }`}
-                    placeholder="Enter your student ID."
-                    value={studentId}
-                    onChange={handleStudentIdChange}
-                    onBlur={handleStudentIdBlur}
+                    placeholder={activeRoleMeta.placeholder}
+                    value={userId}
+                    onChange={handleUserIdChange}
+                    onBlur={handleUserIdBlur}
                     autoComplete="username"
                     spellCheck={false}
                     disabled={isSubmitting}
                     required
-                    aria-invalid={fieldErrors.studentId ? 'true' : undefined}
+                    aria-invalid={fieldErrors.userId ? 'true' : undefined}
                     aria-describedby={
-                      fieldErrors.studentId ? 'student-id-error' : undefined
+                      fieldErrors.userId ? 'user-id-error' : undefined
                     }
                   />
-                  {fieldErrors.studentId && (
+                  {fieldErrors.userId && (
                     <p
-                      id="student-id-error"
+                      id="user-id-error"
                       className="field-error"
                       role="alert"
                     >
-                      {fieldErrors.studentId}
+                      {fieldErrors.userId}
                     </p>
                   )}
                 </div>
@@ -312,11 +373,7 @@ function StudentLoginPage() {
               </form>
 
               <footer className="login-footer">
-                <p className="erp-notice">
-                  Use the same Student ID and password provided by your
-                  institution. Your login will be verified through the ERP
-                  system.
-                </p>
+                <p className="erp-notice">{activeRoleMeta.footerNotice}</p>
               </footer>
             </div>
           </section>

@@ -61,14 +61,14 @@ function ForgotPasswordModal({ isOpen, onClose }) {
 
         <div className="modal-body">
           <p>
-            Student credentials are managed centrally by your institution&apos;s
-            StreamLine Tech ERP system and cannot be reset directly on the
-            examination portal.
+            Student, Faculty, and Admin credentials are managed centrally by
+            your institution&apos;s StreamLine Tech ERP system and cannot be
+            reset directly on the examination portal.
           </p>
           <p>
             To recover or reset your password, please use the self-service
-            password reset option on your institution&apos;s ERP portal or contact
-            your Examination Cell / ERP Administrator with your Student ID.
+            password reset option on your institution&apos;s ERP portal or
+            contact your Examination Cell / ERP Administrator with your User ID.
           </p>
         </div>
 

@@ -271,7 +271,7 @@ export default function TeacherReports({ state, showToast }) {
         <div className="btn-group">
           <button
             type="button"
-            className="btn btn-secondary"
+            className="btn btn-view"
             onClick={() => {
               downloadCsvFile(
                 `streamline-teacher-${tab.toLowerCase()}-report.csv`,
@@ -285,7 +285,7 @@ export default function TeacherReports({ state, showToast }) {
           </button>
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-view"
             onClick={() => {
               openPrintDocument(
                 report.title,

@@ -29,7 +29,6 @@ export default function TeacherProfile({ state, openModal }) {
   const personalFields = [
     { label: 'Full Name', value: t.name },
     { label: 'Faculty ERP ID', value: t.erpId },
-    { label: 'Department', value: t.department },
     { label: 'Joining Date', value: formatDate(t.joiningDate) },
     { label: 'Institutional Email', value: t.email },
     { label: 'Contact Number', value: t.phone }
@@ -63,7 +62,7 @@ export default function TeacherProfile({ state, openModal }) {
             automatic redirection to your institution&apos;s ERP portal.
           </p>
           <div className="modal-footer">
-            <button type="button" className="btn btn-primary" onClick={close}>
+            <button type="button" className="btn btn-cancel" onClick={close}>
               Close
             </button>
           </div>
@@ -94,7 +93,7 @@ export default function TeacherProfile({ state, openModal }) {
                   fontWeight: 500
                 }}
               >
-                {t.designation} &bull; {t.department}
+                {t.designation}
               </p>
               <div className="btn-group">
                 <span className="badge badge-blue">ERP ID: {t.erpId}</span>
@@ -113,7 +112,7 @@ export default function TeacherProfile({ state, openModal }) {
           <h2 className="panel-title">Personal &amp; Contact Information</h2>
           <span className="badge badge-slate">Read-Only</span>
         </div>
-        <div className="profile-info-grid">
+        <div className="profile-info-grid profile-info-grid--balanced-5">
           {personalFields.map((field) => (
             <div key={field.label} className="profile-info-field">
               <div>

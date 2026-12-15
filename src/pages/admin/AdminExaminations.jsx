@@ -185,7 +185,7 @@ export default function AdminExaminations({
                 <th>Date &amp; Time</th>
                 <th>Total / Pass</th>
                 <th>Question Paper</th>
-                <th>Admin Actions</th>
+                <th className="table-actions-col">Admin Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -223,30 +223,30 @@ export default function AdminExaminations({
                       <td>
                         <button
                           type="button"
-                          className="btn btn-secondary btn-sm"
+                          className="btn btn-view btn-sm"
                           onClick={() => openPreview(exam)}
                         >
                           {exam.questionPaperName || 'Preview'}
                         </button>
                       </td>
-                      <td>
+                      <td className="table-actions-col">
                         <div className="btn-group">
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
+                            className="btn btn-view btn-sm"
                             onClick={() => openDetails(exam)}
                           >
                             View
                           </button>
                           <button
                             type="button"
-                            className="btn btn-success btn-sm"
+                            className="btn btn-primary btn-sm"
                             onClick={() =>
                               confirmAction({
                                 title: 'Approve Examination',
                                 message: `Approve "${exam.name}" for Batch ${exam.batch} (${formatDate(exam.date)})? Once approved, students in ${exam.batch} will see the schedule and gain access during the scheduled window.`,
                                 confirmLabel: 'Approve & Schedule',
-                                confirmVariant: 'btn-success',
+                                confirmVariant: 'btn-primary',
                                 onConfirm: () => {
                                   mutateBoth((erpDraft, admDraft) => {
                                     const target = erpDraft.erpExaminations.find(
@@ -294,7 +294,7 @@ export default function AdminExaminations({
                           </button>
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
+                            className="btn btn-edit btn-sm"
                             onClick={() =>
                               openModal({
                                 title: 'Request Changes / Return Examination',
@@ -432,7 +432,7 @@ export default function AdminExaminations({
                 <th>Time</th>
                 <th>Total Marks</th>
                 <th>Status</th>
-                <th>Actions</th>
+                <th className="table-actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -462,11 +462,11 @@ export default function AdminExaminations({
                       <td>
                         <StatusBadge status={exam.status} />
                       </td>
-                      <td>
+                      <td className="table-actions-col">
                         <div className="btn-group">
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
+                            className="btn btn-view btn-sm"
                             onClick={() => openDetails(exam)}
                           >
                             Details
@@ -475,7 +475,7 @@ export default function AdminExaminations({
                             <>
                               <button
                                 type="button"
-                                className="btn btn-primary btn-sm"
+                                className="btn btn-edit btn-sm"
                                 onClick={() =>
                                   openModal({
                                     title: `Reschedule Examination — ${exam.name}`,
@@ -547,7 +547,7 @@ export default function AdminExaminations({
                               </button>
                               <button
                                 type="button"
-                                className="btn btn-danger btn-sm"
+                                className="btn btn-cancel btn-sm"
                                 onClick={() =>
                                   confirmAction({
                                     title: 'Cancel Approved Examination',
@@ -627,7 +627,7 @@ export default function AdminExaminations({
                 <th>Decision</th>
                 <th>Admin Reason / Remarks</th>
                 <th>Resubmission</th>
-                <th>Actions</th>
+                <th className="table-actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -661,10 +661,10 @@ export default function AdminExaminations({
                           status={wasResubmitted ? 'Submitted' : 'Pending'}
                         />
                       </td>
-                      <td>
+                      <td className="table-actions-col">
                         <button
                           type="button"
-                          className="btn btn-secondary btn-sm"
+                          className="btn btn-view btn-sm"
                           onClick={() => openDetails(exam)}
                         >
                           View Details
@@ -698,7 +698,7 @@ export default function AdminExaminations({
                 <th>Absent</th>
                 <th>Submitted</th>
                 <th>Status</th>
-                <th>Actions</th>
+                <th className="table-actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -725,11 +725,11 @@ export default function AdminExaminations({
                         <StatusBadge status={exam.status} />{' '}
                         <StatusBadge status={exam.resultStatus || 'Draft'} />
                       </td>
-                      <td>
+                      <td className="table-actions-col">
                         <div className="btn-group">
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
+                            className="btn btn-view btn-sm"
                             onClick={() =>
                               navigateTo('monitoring', {
                                 monitoringExamId: exam.id

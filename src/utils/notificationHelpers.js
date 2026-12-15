@@ -15,7 +15,7 @@ function classifyNotification(item, role = 'teacher') {
   if (fullText.includes('certificate')) {
     return {
       type: 'certificate',
-      targetSection: role === 'teacher' ? 'certificates' : 'notifications'
+      targetSection: role === 'teacher' ? 'certificates' : 'certificates'
     };
   }
   if (fullText.includes('result') || fullText.includes('grade')) {

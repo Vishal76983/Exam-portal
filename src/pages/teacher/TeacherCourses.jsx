@@ -67,7 +67,7 @@ export default function TeacherCourses({ state, initialFilter }) {
             {(filter.courseId !== 'ALL' || filter.subjectId !== 'ALL') && (
               <button
                 type="button"
-                className="btn btn-secondary btn-sm"
+                className="btn btn-view btn-sm"
                 onClick={() =>
                   setFilter({ courseId: 'ALL', subjectId: 'ALL', search: '' })
                 }
@@ -176,7 +176,7 @@ export default function TeacherCourses({ state, initialFilter }) {
                     <div className="course-card-footer">
                       <button
                         type="button"
-                        className={`btn ${isSelected ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                        className={`btn ${isSelected ? 'btn-primary' : 'btn-view'} btn-sm`}
                         onClick={() =>
                           setFilter((prev) => ({
                             ...prev,
@@ -214,7 +214,7 @@ export default function TeacherCourses({ state, initialFilter }) {
                 <th>Course &amp; Batch</th>
                 <th>Credits</th>
                 <th>Enrolled</th>
-                <th>Action</th>
+                <th className="table-actions-col">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -234,10 +234,10 @@ export default function TeacherCourses({ state, initialFilter }) {
                       </td>
                       <td>{sub.credits}</td>
                       <td>{count}</td>
-                      <td>
+                      <td className="table-actions-col">
                         <button
                           type="button"
-                          className="btn btn-secondary btn-sm"
+                          className="btn btn-view btn-sm"
                           onClick={() =>
                             setFilter((prev) => ({
                               ...prev,

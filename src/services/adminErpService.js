@@ -67,26 +67,54 @@ export const ADMIN_STORAGE_KEY = 'streamline_admin_portal_state_v1';
   ];
 
   /**
-   * Additional ERP student records for courses assigned to other faculty
-   * (kept separate from Teacher state.students to preserve Teacher isolation).
+   * Demo ERP student records for courses assigned to other faculty
+   * (kept separate from Teacher state.students to preserve Teacher isolation;
+   * includes students above and below 80% attendance eligibility).
    */
   const EXTRA_ERP_STUDENTS = [
+    // Batch JAVA-01 (Java Programming)
     { id: 'STU2026501', name: 'Harshita Verma', courseId: 'CRS-105', batch: 'JAVA-01', email: 'harshita.v@student.streamlinetech.edu', attendance: 93, subjects: ['SUB-JAVA101', 'SUB-JAVA102'] },
     { id: 'STU2026502', name: 'Kunal Deshpande', courseId: 'CRS-105', batch: 'JAVA-01', email: 'kunal.d@student.streamlinetech.edu', attendance: 88, subjects: ['SUB-JAVA101', 'SUB-JAVA102'] },
     { id: 'STU2026503', name: 'Rhea Fernandes', courseId: 'CRS-105', batch: 'JAVA-01', email: 'rhea.f@student.streamlinetech.edu', attendance: 95, subjects: ['SUB-JAVA101', 'SUB-JAVA102'] },
+    { id: 'STU2026504', name: 'Siddhesh Pawar', courseId: 'CRS-105', batch: 'JAVA-01', email: 'siddhesh.p@student.streamlinetech.edu', attendance: 89, subjects: ['SUB-JAVA101', 'SUB-JAVA102'] },
+    { id: 'STU2026505', name: 'Payal Kulkarni', courseId: 'CRS-105', batch: 'JAVA-01', email: 'payal.k@student.streamlinetech.edu', attendance: 77, subjects: ['SUB-JAVA101', 'SUB-JAVA102'] },
 
+    // Batch AIML-01 (Artificial Intelligence & Machine Learning)
     { id: 'STU2026601', name: 'Varun Chawla', courseId: 'CRS-106', batch: 'AIML-01', email: 'varun.c@student.streamlinetech.edu', attendance: 91, subjects: ['SUB-AIML101', 'SUB-AIML102'] },
     { id: 'STU2026602', name: 'Aishwarya Iyer', courseId: 'CRS-106', batch: 'AIML-01', email: 'aishwarya.i@student.streamlinetech.edu', attendance: 96, subjects: ['SUB-AIML101', 'SUB-AIML102'] },
     { id: 'STU2026603', name: 'Sameer Qureshi', courseId: 'CRS-106', batch: 'AIML-01', email: 'sameer.q@student.streamlinetech.edu', attendance: 84, subjects: ['SUB-AIML101', 'SUB-AIML102'] },
+    { id: 'STU2026604', name: 'Nandini Rao', courseId: 'CRS-106', batch: 'AIML-01', email: 'nandini.r@student.streamlinetech.edu', attendance: 73, subjects: ['SUB-AIML101', 'SUB-AIML102'] },
 
+    // Batch SEC-01 (Cyber Security)
     { id: 'STU2026701', name: 'Nikhil Menon', courseId: 'CRS-107', batch: 'SEC-01', email: 'nikhil.m@student.streamlinetech.edu', attendance: 90, subjects: ['SUB-CS101', 'SUB-CS102'] },
     { id: 'STU2026702', name: 'Tanya Bhat', courseId: 'CRS-107', batch: 'SEC-01', email: 'tanya.b@student.streamlinetech.edu', attendance: 87, subjects: ['SUB-CS101', 'SUB-CS102'] },
+    { id: 'STU2026703', name: 'Deepak Nair', courseId: 'CRS-107', batch: 'SEC-01', email: 'deepak.n@student.streamlinetech.edu', attendance: 72, subjects: ['SUB-CS101', 'SUB-CS102'] },
+    { id: 'STU2026704', name: 'Shruti Kulkarni', courseId: 'CRS-107', batch: 'SEC-01', email: 'shruti.k@student.streamlinetech.edu', attendance: 93, subjects: ['SUB-CS101', 'SUB-CS102'] },
 
+    // Batch CLD-02 (Cloud Computing)
     { id: 'STU2026801', name: 'Gaurav Sinha', courseId: 'CRS-108', batch: 'CLD-02', email: 'gaurav.s@student.streamlinetech.edu', attendance: 92, subjects: ['SUB-CL401', 'SUB-CL402'] },
     { id: 'STU2026802', name: 'Mitali Joshi', courseId: 'CRS-108', batch: 'CLD-02', email: 'mitali.j@student.streamlinetech.edu', attendance: 89, subjects: ['SUB-CL401', 'SUB-CL402'] },
+    { id: 'STU2026803', name: 'Tejas Shinde', courseId: 'CRS-108', batch: 'CLD-02', email: 'tejas.s@student.streamlinetech.edu', attendance: 94, subjects: ['SUB-CL401', 'SUB-CL402'] },
+    { id: 'STU2026804', name: 'Aakanksha Dubey', courseId: 'CRS-108', batch: 'CLD-02', email: 'aakanksha.d@student.streamlinetech.edu', attendance: 78, subjects: ['SUB-CL401', 'SUB-CL402'] },
 
+    // Batch MOB-01 (Mobile App Development)
+    { id: 'STU2026951', name: 'Rehan Shaikh', courseId: 'CRS-109', batch: 'MOB-01', email: 'rehan.s@student.streamlinetech.edu', attendance: 91, subjects: ['SUB-MB301', 'SUB-MB302'] },
+    { id: 'STU2026952', name: 'Jhanvi Parekh', courseId: 'CRS-109', batch: 'MOB-01', email: 'jhanvi.p@student.streamlinetech.edu', attendance: 85, subjects: ['SUB-MB301', 'SUB-MB302'] },
+    { id: 'STU2026953', name: 'Vivek Shetty', courseId: 'CRS-109', batch: 'MOB-01', email: 'vivek.s@student.streamlinetech.edu', attendance: 74, subjects: ['SUB-MB301', 'SUB-MB302'] },
+
+    // Batch UX-01 (UI/UX Design)
+    { id: 'STU2026961', name: 'Radhika Bose', courseId: 'CRS-110', batch: 'UX-01', email: 'radhika.b@student.streamlinetech.edu', attendance: 92, subjects: ['SUB-UX101', 'SUB-UX102'] },
+    { id: 'STU2026962', name: 'Arnav Chauhan', courseId: 'CRS-110', batch: 'UX-01', email: 'arnav.c@student.streamlinetech.edu', attendance: 75, subjects: ['SUB-UX101', 'SUB-UX102'] },
+    { id: 'STU2026963', name: 'Simran Kaur', courseId: 'CRS-110', batch: 'UX-01', email: 'simran.k@student.streamlinetech.edu', attendance: 89, subjects: ['SUB-UX101', 'SUB-UX102'] },
+
+    // Batch QA-02 (Software Testing)
+    { id: 'STU2026971', name: 'Pratiksha More', courseId: 'CRS-111', batch: 'QA-02', email: 'pratiksha.m@student.streamlinetech.edu', attendance: 88, subjects: ['SUB-QA201', 'SUB-QA202'] },
+    { id: 'STU2026972', name: 'Farhan Siddiqui', courseId: 'CRS-111', batch: 'QA-02', email: 'farhan.s@student.streamlinetech.edu', attendance: 79, subjects: ['SUB-QA201', 'SUB-QA202'] },
+
+    // Batch DBM-01 (Database Management)
     { id: 'STU2026901', name: 'Saurabh Tiwari', courseId: 'CRS-112', batch: 'DBM-01', email: 'saurabh.t@student.streamlinetech.edu', attendance: 94, subjects: ['SUB-DB101', 'SUB-DB102'] },
-    { id: 'STU2026902', name: 'Pallavi Kulkarni', courseId: 'CRS-112', batch: 'DBM-01', email: 'pallavi.k@student.streamlinetech.edu', attendance: 86, subjects: ['SUB-DB101', 'SUB-DB102'] }
+    { id: 'STU2026902', name: 'Pallavi Kulkarni', courseId: 'CRS-112', batch: 'DBM-01', email: 'pallavi.k@student.streamlinetech.edu', attendance: 86, subjects: ['SUB-DB101', 'SUB-DB102'] },
+    { id: 'STU2026903', name: 'Uday Kiran', courseId: 'CRS-112', batch: 'DBM-01', email: 'uday.k@student.streamlinetech.edu', attendance: 76, subjects: ['SUB-DB101', 'SUB-DB102'] }
   ];
 
   const SAMPLE_ADMIN_PROFILE = {

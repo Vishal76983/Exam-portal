@@ -425,12 +425,66 @@ export default function TeacherResults({
           </table>
         </div>
 
-        <div className="btn-group">
+        <div className="panel-actions">
+          <div className="btn-group">
+            <button
+              type="button"
+              className="btn btn-view"
+              onClick={() => {
+                downloadCsvFile(
+                  `${exam.id}-teacher-results.csv`,
+                  [
+                    'Student ID',
+                    'Student Name',
+                    'Marks',
+                    'Total Marks',
+                    'Percentage',
+                    'Grade',
+                    'Status',
+                    'Remarks'
+                  ],
+                  visibleRows.map((r) => [
+                    r.stu.id,
+                    r.stu.name,
+                    r.attStatus === 'Absent' ? 'Absent' : r.rawMarks || 'Pending',
+                    exam.totalMarks,
+                    r.percentText,
+                    r.grade,
+                    r.result,
+                    r.remarks
+                  ])
+                );
+                showToast('success', 'Result report CSV exported.');
+              }}
+            >
+              Export Report (CSV)
+            </button>
+            <button
+              type="button"
+              className="btn btn-view"
+              onClick={() => {
+                openPrintDocument(
+                  `Results — ${exam.name}`,
+                  `<table>
+                  <thead><tr><th>Student ID</th><th>Name</th><th>Marks</th><th>Total</th><th>%</th><th>Grade</th><th>Status</th></tr></thead>
+                  <tbody>${visibleRows
+                    .map(
+                      (r) =>
+                        `<tr><td>${escapeHtml(r.stu.id)}</td><td>${escapeHtml(r.stu.name)}</td><td>${escapeHtml(r.attStatus === 'Absent' ? 'Absent' : r.rawMarks || '—')}</td><td>${exam.totalMarks}</td><td>${escapeHtml(r.percentText)}</td><td>${escapeHtml(r.grade)}</td><td>${escapeHtml(r.result)}</td></tr>`
+                    )
+                    .join('')}</tbody>
+                </table>`
+                );
+              }}
+            >
+              Print / PDF Report
+            </button>
+          </div>
           {isEditable && (
-            <>
+            <div className="btn-group">
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-primary"
                 onClick={() => {
                   if (persistDraftMarks('Draft', 'Draft Saved by Teacher')) {
                     showToast('success', 'Marks saved as Draft.');
@@ -476,60 +530,8 @@ export default function TeacherResults({
               >
                 Submit Results to Admin
               </button>
-            </>
+            </div>
           )}
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => {
-              downloadCsvFile(
-                `${exam.id}-teacher-results.csv`,
-                [
-                  'Student ID',
-                  'Student Name',
-                  'Marks',
-                  'Total Marks',
-                  'Percentage',
-                  'Grade',
-                  'Status',
-                  'Remarks'
-                ],
-                visibleRows.map((r) => [
-                  r.stu.id,
-                  r.stu.name,
-                  r.attStatus === 'Absent' ? 'Absent' : r.rawMarks || 'Pending',
-                  exam.totalMarks,
-                  r.percentText,
-                  r.grade,
-                  r.result,
-                  r.remarks
-                ])
-              );
-              showToast('success', 'Result report CSV exported.');
-            }}
-          >
-            Export Report (CSV)
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => {
-              openPrintDocument(
-                `Results — ${exam.name}`,
-                `<table>
-                  <thead><tr><th>Student ID</th><th>Name</th><th>Marks</th><th>Total</th><th>%</th><th>Grade</th><th>Status</th></tr></thead>
-                  <tbody>${visibleRows
-                    .map(
-                      (r) =>
-                        `<tr><td>${escapeHtml(r.stu.id)}</td><td>${escapeHtml(r.stu.name)}</td><td>${escapeHtml(r.attStatus === 'Absent' ? 'Absent' : r.rawMarks || '—')}</td><td>${exam.totalMarks}</td><td>${escapeHtml(r.percentText)}</td><td>${escapeHtml(r.grade)}</td><td>${escapeHtml(r.result)}</td></tr>`
-                    )
-                    .join('')}</tbody>
-                </table>`
-              );
-            }}
-          >
-            Print / PDF Report
-          </button>
         </div>
       </article>
     </>

@@ -153,7 +153,7 @@ export default function TeacherDashboard({ state, navigateTo, onSelectCourse }) 
                 </div>
                 <button
                   type="button"
-                  className="btn btn-secondary btn-sm"
+                  className="btn btn-view btn-sm"
                   onClick={() => onSelectCourse(crs.courseId)}
                 >
                   View Details

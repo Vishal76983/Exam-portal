@@ -119,7 +119,7 @@ function StudentDetailModal({ state, student, onClose }) {
       )}
 
       <div className="modal-footer">
-        <button type="button" className="btn btn-primary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Close
         </button>
       </div>
@@ -212,7 +212,7 @@ export default function AdminStudents({ state, openModal }) {
                 <th>Assigned Course</th>
                 <th>Batch</th>
                 <th>Attendance</th>
-                <th>Action</th>
+                <th className="table-actions-col">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -236,10 +236,10 @@ export default function AdminStudents({ state, openModal }) {
                       <td>
                         <StatusBadge status={`${stu.attendance}%`} />
                       </td>
-                      <td>
+                      <td className="table-actions-col">
                         <button
                           type="button"
-                          className="btn btn-secondary btn-sm"
+                          className="btn btn-view btn-sm"
                           onClick={() =>
                             openModal({
                               title: `Student Record – ${stu.name} (${stu.id})`,

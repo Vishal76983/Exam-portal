@@ -181,7 +181,7 @@ function LectureFormModal({ state, existingLecture, onClose, onSave, showToast }
       </div>
 
       <div className="modal-footer">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Cancel
         </button>
         <button type="submit" className="btn btn-primary">
@@ -322,7 +322,7 @@ export default function TeacherLectures({
                 <th>Topic</th>
                 <th>Classroom / Online Link</th>
                 <th>Status</th>
-                <th>Actions</th>
+                <th className="table-actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -372,20 +372,20 @@ export default function TeacherLectures({
                       <td>
                         <StatusBadge status={lec.status} />
                       </td>
-                      <td>
+                      <td className="table-actions-col">
                         <div className="btn-group">
                           {lec.status === 'Scheduled' ? (
                             <>
                               <button
                                 type="button"
-                                className="btn btn-secondary btn-sm"
+                                className="btn btn-edit btn-sm"
                                 onClick={() => handleOpenModal(lec)}
                               >
                                 Edit
                               </button>
                               <button
                                 type="button"
-                                className="btn btn-success btn-sm"
+                                className="btn btn-primary btn-sm"
                                 onClick={() => {
                                   mutateState((draft) => {
                                     const target = draft.lectures.find(
@@ -400,7 +400,7 @@ export default function TeacherLectures({
                               </button>
                               <button
                                 type="button"
-                                className="btn btn-danger btn-sm"
+                                className="btn btn-cancel btn-sm"
                                 onClick={() =>
                                   confirmAction({
                                     title: 'Cancel Lecture',

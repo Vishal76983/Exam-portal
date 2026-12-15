@@ -132,7 +132,7 @@ export function ExamDetailsModal({ state, exam, onClose }) {
       </div>
 
       <div className="modal-footer">
-        <button type="button" className="btn btn-primary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Close
         </button>
       </div>
@@ -219,7 +219,7 @@ export function QuestionPaperPreviewModal({ state, exam, onClose }) {
         </ol>
       </div>
       <div className="modal-footer">
-        <button type="button" className="btn btn-primary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Close
         </button>
       </div>
@@ -263,7 +263,7 @@ export function RemarksModal({ exam, isReject, onClose, onSubmit, showToast }) {
         />
       </div>
       <div className="modal-footer">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Cancel
         </button>
         <button
@@ -349,7 +349,7 @@ export function RescheduleModal({ exam, onClose, onSubmit, showToast }) {
         />
       </div>
       <div className="modal-footer">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Cancel
         </button>
         <button type="submit" className="btn btn-primary">
@@ -422,7 +422,7 @@ export function RetestModal({ state, exam, onClose, onSubmit }) {
         </p>
       )}
       <div className="modal-footer">
-        <button type="button" className="btn btn-secondary" onClick={onClose}>
+        <button type="button" className="btn btn-cancel" onClick={onClose}>
           Close
         </button>
         {eligible.length > 0 && (

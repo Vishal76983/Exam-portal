@@ -6,7 +6,6 @@ import {
   CalendarIcon,
   CheckCircleIcon,
   ClockIcon,
-  LayersIcon,
   MailIcon,
   PhoneIcon,
   ShieldCheckIcon,
@@ -49,7 +48,6 @@ export default function AdminProfile({ adminState, openModal }) {
   const professionalFields = [
     { icon: UserRoundIcon, label: 'Designation', value: profile.designation },
     { icon: ShieldCheckIcon, label: 'Role', value: profile.role },
-    { icon: LayersIcon, label: 'Department', value: profile.department },
     { icon: BuildingIcon, label: 'Institution Name', value: profile.institutionName },
     { icon: CalendarIcon, label: 'Academic Session', value: profile.academicSession }
   ];
@@ -83,7 +81,7 @@ export default function AdminProfile({ adminState, openModal }) {
             <code>erpPortalUrl</code>) to connect your live ERP portal.
           </p>
           <div className="modal-footer">
-            <button type="button" className="btn btn-primary" onClick={close}>
+            <button type="button" className="btn btn-cancel" onClick={close}>
               Close
             </button>
           </div>
@@ -117,7 +115,7 @@ export default function AdminProfile({ adminState, openModal }) {
                   fontWeight: 500
                 }}
               >
-                {profile.designation} &bull; {profile.department}
+                {profile.designation}
               </p>
               <div className="btn-group">
                 <span className="badge badge-blue">
@@ -140,7 +138,7 @@ export default function AdminProfile({ adminState, openModal }) {
           <h2 className="panel-title">Personal Information</h2>
           <span className="badge badge-slate">Read-Only</span>
         </div>
-        <div className="profile-info-grid">
+        <div className="profile-info-grid profile-info-grid--balanced-5">
           {personalFields.map((field) => (
             <ProfileFieldCard
               key={field.label}
@@ -158,7 +156,7 @@ export default function AdminProfile({ adminState, openModal }) {
           <h2 className="panel-title">Professional Information</h2>
           <span className="badge badge-slate">ERP Synchronized</span>
         </div>
-        <div className="profile-info-grid">
+        <div className="profile-info-grid profile-info-grid--cols-4">
           {professionalFields.map((field) => (
             <ProfileFieldCard
               key={field.label}

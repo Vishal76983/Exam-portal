@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import useToast from '../../hooks/useToast.js';
+import { clearAuthSession } from '../../services/erpAuthService.js';
 import {
   STORAGE_KEY,
   TeacherERPService,
@@ -105,6 +106,7 @@ export default function TeacherPanel({ onNavigatePath }) {
       confirmLabel: 'Logout',
       confirmVariant: 'btn-danger',
       onConfirm: () => {
+        clearAuthSession();
         showToast('info', 'Signing out from Teacher Panel...');
         setTimeout(() => {
           if (onNavigatePath) onNavigatePath('/');
@@ -236,7 +238,7 @@ export default function TeacherPanel({ onNavigatePath }) {
           </span>
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-edit btn-sm"
             disabled={unreadCount === 0}
             onClick={handleMarkAllRead}
           >
@@ -268,7 +270,7 @@ export default function TeacherPanel({ onNavigatePath }) {
                   {n.targetSection && (
                     <button
                       type="button"
-                      className="btn btn-primary btn-sm"
+                      className="btn btn-view btn-sm"
                       onClick={() => {
                         setAllNotifsOpen(false);
                         handleSelectNotification(n);
@@ -280,7 +282,7 @@ export default function TeacherPanel({ onNavigatePath }) {
                   {n.unread && (
                     <button
                       type="button"
-                      className="btn btn-secondary btn-sm"
+                      className="btn btn-edit btn-sm"
                       onClick={() => markNotificationRead(n.rawId)}
                     >
                       Mark Read
@@ -296,7 +298,7 @@ export default function TeacherPanel({ onNavigatePath }) {
         <div className="modal-footer">
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-cancel"
             onClick={() => setAllNotifsOpen(false)}
           >
             Close

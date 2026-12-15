@@ -61,7 +61,7 @@ export default function AdminBatches({ state, openModal }) {
             </p>
           )}
           <div className="modal-footer">
-            <button type="button" className="btn btn-primary" onClick={close}>
+            <button type="button" className="btn btn-cancel" onClick={close}>
               Close
             </button>
           </div>
@@ -109,7 +109,7 @@ export default function AdminBatches({ state, openModal }) {
                 <th>Assigned Teacher</th>
                 <th>Academic Session</th>
                 <th>Batch Strength</th>
-                <th>Roster</th>
+                <th className="table-actions-col">Roster</th>
               </tr>
             </thead>
             <tbody>
@@ -139,10 +139,10 @@ export default function AdminBatches({ state, openModal }) {
                           {rosterCount} active sample records
                         </small>
                       </td>
-                      <td>
+                      <td className="table-actions-col">
                         <button
                           type="button"
-                          className="btn btn-secondary btn-sm"
+                          className="btn btn-view btn-sm"
                           onClick={() => handleViewBatchStudents(crs)}
                         >
                           Enrolled Students

@@ -6,7 +6,8 @@
  * subjects, batches, students, and examinations assigned to the logged-in teacher.
  */
 
-  export const STORAGE_KEY = 'streamline_teacher_portal_state_v5';
+  // Prototype local storage key (bumped cleanly when demo seed expands; replaced by live ERP API in production)
+  export const STORAGE_KEY = 'streamline_teacher_portal_state_v6';
   const TODAY = '2026-12-09';
   const LOGGED_IN_TEACHER_ID = 'TCH-2026-0412';
 
@@ -705,9 +706,9 @@
       { day: 'Friday', time: '01:30 PM – 02:30 PM', subjectCode: 'WD102', subjectName: 'JavaScript & DOM Integration', batch: 'WD-02', room: 'Room C-102' }
     ],
 
-    // 8 distinct students per assigned batch (strictly isolated by course & batch)
+    // Demo student roster (40 students across assigned batches, including above & below 80% eligibility)
     students: [
-      // Batch DS-01 (Data Science)
+      // Batch DS-01 (Data Science - 10 students)
       { id: 'STU2026001', name: 'Aarav Sharma', courseId: 'CRS-101', batch: 'DS-01', email: 'aarav.sharma@student.streamlinetech.edu', attendance: 92, subjects: ['SUB-DS101', 'SUB-DS102'] },
       { id: 'STU2026002', name: 'Priya Nair', courseId: 'CRS-101', batch: 'DS-01', email: 'priya.nair@student.streamlinetech.edu', attendance: 96, subjects: ['SUB-DS101', 'SUB-DS102'] },
       { id: 'STU2026003', name: 'Rohan Kulkarni', courseId: 'CRS-101', batch: 'DS-01', email: 'rohan.k@student.streamlinetech.edu', attendance: 84, subjects: ['SUB-DS101', 'SUB-DS102'] },
@@ -716,8 +717,10 @@
       { id: 'STU2026006', name: 'Nidhi Deshpande', courseId: 'CRS-101', batch: 'DS-01', email: 'nidhi.d@student.streamlinetech.edu', attendance: 91, subjects: ['SUB-DS101', 'SUB-DS102'] },
       { id: 'STU2026007', name: 'Vikramaditya Sen', courseId: 'CRS-101', batch: 'DS-01', email: 'vikram.sen@student.streamlinetech.edu', attendance: 86, subjects: ['SUB-DS101', 'SUB-DS102'] },
       { id: 'STU2026008', name: 'Ritika Agarwal', courseId: 'CRS-101', batch: 'DS-01', email: 'ritika.a@student.streamlinetech.edu', attendance: 94, subjects: ['SUB-DS101', 'SUB-DS102'] },
+      { id: 'STU2026009', name: 'Sahil Bhardwaj', courseId: 'CRS-101', batch: 'DS-01', email: 'sahil.b@student.streamlinetech.edu', attendance: 71, subjects: ['SUB-DS101', 'SUB-DS102'] },
+      { id: 'STU2026010', name: 'Ananya Ghosh', courseId: 'CRS-101', batch: 'DS-01', email: 'ananya.g@student.streamlinetech.edu', attendance: 88, subjects: ['SUB-DS101', 'SUB-DS102'] },
 
-      // Batch WD-02 (Web Development)
+      // Batch WD-02 (Web Development - 10 students)
       { id: 'STU2026101', name: 'Ishita Patel', courseId: 'CRS-102', batch: 'WD-02', email: 'ishita.patel@student.streamlinetech.edu', attendance: 94, subjects: ['SUB-WD101', 'SUB-WD102'] },
       { id: 'STU2026102', name: 'Devansh Rao', courseId: 'CRS-102', batch: 'WD-02', email: 'devansh.rao@student.streamlinetech.edu', attendance: 88, subjects: ['SUB-WD101', 'SUB-WD102'] },
       { id: 'STU2026103', name: 'Neha Deshmukh', courseId: 'CRS-102', batch: 'WD-02', email: 'neha.d@student.streamlinetech.edu', attendance: 91, subjects: ['SUB-WD101', 'SUB-WD102'] },
@@ -726,8 +729,10 @@
       { id: 'STU2026106', name: 'Pooja Chauhan', courseId: 'CRS-102', batch: 'WD-02', email: 'pooja.c@student.streamlinetech.edu', attendance: 90, subjects: ['SUB-WD101', 'SUB-WD102'] },
       { id: 'STU2026107', name: 'Manav Tiwari', courseId: 'CRS-102', batch: 'WD-02', email: 'manav.tiwari@student.streamlinetech.edu', attendance: 85, subjects: ['SUB-WD101', 'SUB-WD102'] },
       { id: 'STU2026108', name: 'Shreya Chatterjee', courseId: 'CRS-102', batch: 'WD-02', email: 'shreya.c@student.streamlinetech.edu', attendance: 93, subjects: ['SUB-WD101', 'SUB-WD102'] },
+      { id: 'STU2026109', name: 'Mohit Chawla', courseId: 'CRS-102', batch: 'WD-02', email: 'mohit.c@student.streamlinetech.edu', attendance: 75, subjects: ['SUB-WD101', 'SUB-WD102'] },
+      { id: 'STU2026110', name: 'Lavanya Hegde', courseId: 'CRS-102', batch: 'WD-02', email: 'lavanya.h@student.streamlinetech.edu', attendance: 97, subjects: ['SUB-WD101', 'SUB-WD102'] },
 
-      // Batch PY-01 (Python Programming)
+      // Batch PY-01 (Python Programming - 10 students)
       { id: 'STU2026201', name: 'Tanvi Kapoor', courseId: 'CRS-104', batch: 'PY-01', email: 'tanvi.kapoor@student.streamlinetech.edu', attendance: 95, subjects: ['SUB-PY101', 'SUB-PY102'] },
       { id: 'STU2026202', name: 'Arjun Malhotra', courseId: 'CRS-104', batch: 'PY-01', email: 'arjun.m@student.streamlinetech.edu', attendance: 87, subjects: ['SUB-PY101', 'SUB-PY102'] },
       { id: 'STU2026203', name: 'Meera Krishnan', courseId: 'CRS-104', batch: 'PY-01', email: 'meera.k@student.streamlinetech.edu', attendance: 93, subjects: ['SUB-PY101', 'SUB-PY102'] },
@@ -736,8 +741,10 @@
       { id: 'STU2026206', name: 'Nikhil Bhatia', courseId: 'CRS-104', batch: 'PY-01', email: 'nikhil.b@student.streamlinetech.edu', attendance: 76, subjects: ['SUB-PY101', 'SUB-PY102'] },
       { id: 'STU2026207', name: 'Sanya Mirza', courseId: 'CRS-104', batch: 'PY-01', email: 'sanya.m@student.streamlinetech.edu', attendance: 92, subjects: ['SUB-PY101', 'SUB-PY102'] },
       { id: 'STU2026208', name: 'Harshit Pandey', courseId: 'CRS-104', batch: 'PY-01', email: 'harshit.p@student.streamlinetech.edu', attendance: 88, subjects: ['SUB-PY101', 'SUB-PY102'] },
+      { id: 'STU2026209', name: 'Bhavna Sood', courseId: 'CRS-104', batch: 'PY-01', email: 'bhavna.s@student.streamlinetech.edu', attendance: 69, subjects: ['SUB-PY101', 'SUB-PY102'] },
+      { id: 'STU2026210', name: 'Chirag Mehta', courseId: 'CRS-104', batch: 'PY-01', email: 'chirag.m@student.streamlinetech.edu', attendance: 90, subjects: ['SUB-PY101', 'SUB-PY102'] },
 
-      // Batch FSD-01 (Full Stack Development)
+      // Batch FSD-01 (Full Stack Development - 10 students)
       { id: 'STU2026301', name: 'Anjali Menon', courseId: 'CRS-103', batch: 'FSD-01', email: 'anjali.menon@student.streamlinetech.edu', attendance: 97, subjects: ['SUB-FSD101', 'SUB-FSD102'] },
       { id: 'STU2026302', name: 'Raghavendra Singh', courseId: 'CRS-103', batch: 'FSD-01', email: 'raghav.singh@student.streamlinetech.edu', attendance: 90, subjects: ['SUB-FSD101', 'SUB-FSD102'] },
       { id: 'STU2026303', name: 'Zoya Khan', courseId: 'CRS-103', batch: 'FSD-01', email: 'zoya.khan@student.streamlinetech.edu', attendance: 86, subjects: ['SUB-FSD101', 'SUB-FSD102'] },
@@ -745,7 +752,9 @@
       { id: 'STU2026305', name: 'Divya Subramanian', courseId: 'CRS-103', batch: 'FSD-01', email: 'divya.s@student.streamlinetech.edu', attendance: 95, subjects: ['SUB-FSD101', 'SUB-FSD102'] },
       { id: 'STU2026306', name: 'Omkar Sawant', courseId: 'CRS-103', batch: 'FSD-01', email: 'omkar.sawant@student.streamlinetech.edu', attendance: 83, subjects: ['SUB-FSD101', 'SUB-FSD102'] },
       { id: 'STU2026307', name: 'Kriti Sengupta', courseId: 'CRS-103', batch: 'FSD-01', email: 'kriti.s@student.streamlinetech.edu', attendance: 91, subjects: ['SUB-FSD101', 'SUB-FSD102'] },
-      { id: 'STU2026308', name: 'Aryan Dwivedi', courseId: 'CRS-103', batch: 'FSD-01', email: 'aryan.d@student.streamlinetech.edu', attendance: 84, subjects: ['SUB-FSD101', 'SUB-FSD102'] }
+      { id: 'STU2026308', name: 'Aryan Dwivedi', courseId: 'CRS-103', batch: 'FSD-01', email: 'aryan.d@student.streamlinetech.edu', attendance: 84, subjects: ['SUB-FSD101', 'SUB-FSD102'] },
+      { id: 'STU2026309', name: 'Tushar Salunkhe', courseId: 'CRS-103', batch: 'FSD-01', email: 'tushar.s@student.streamlinetech.edu', attendance: 73, subjects: ['SUB-FSD101', 'SUB-FSD102'] },
+      { id: 'STU2026310', name: 'Roshni Nambiar', courseId: 'CRS-103', batch: 'FSD-01', email: 'roshni.n@student.streamlinetech.edu', attendance: 94, subjects: ['SUB-FSD101', 'SUB-FSD102'] }
     ],
 
     lectures: [
@@ -1046,26 +1055,358 @@
       ]
     },
 
+    // Demo certificate recommendations across all courses, faculty, batches, and statuses
     certificates: [
       {
         id: 'CERT-501',
         studentId: 'STU2026203',
         courseId: 'CRS-104',
         subjectId: 'SUB-PY101',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
         certificateType: 'Academic Merit Certificate',
         remarks: 'Scored 96% in Unit Evaluation I with 93% attendance in Python Programming.',
         requestedAt: '2026-11-25',
-        status: 'Approved & Issued',
-        certificateNumber: 'SLT-2026-PY-019'
+        status: 'Issued',
+        certificateNumber: 'SLT-2026-PY-019',
+        issuedAt: '2026-11-28',
+        issuedBy: 'Dr. Arvind Kulkarni',
+        authorizedSignatory: 'Dr. Arvind Kulkarni',
+        institutionName: 'StreamLine Tech Institute of Technology',
+        academicSession: '2026–27'
       },
       {
         id: 'CERT-502',
         studentId: 'STU2026002',
         courseId: 'CRS-101',
         subjectId: 'SUB-DS101',
-        certificateType: 'Subject Excellence Recommendation',
-        remarks: 'Consistent top score across Data Science EDA assignments and attendance.',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Subject Excellence Certificate',
+        remarks: 'Consistent top score across Data Science EDA assignments and 96% attendance.',
         requestedAt: '2026-12-05',
+        status: 'Pending Admin Approval',
+        certificateNumber: ''
+      },
+      {
+        id: 'CERT-503',
+        studentId: 'STU2026101',
+        courseId: 'CRS-102',
+        subjectId: 'SUB-WD101',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Course Completion Certificate',
+        remarks: 'Completed all responsive web design labs and practical evaluations with 94% attendance.',
+        requestedAt: '2026-12-06',
+        status: 'Approved',
+        certificateNumber: '',
+        adminRemarks: 'Verified by Examination Cell; ready for certificate generation.'
+      },
+      {
+        id: 'CERT-504',
+        studentId: 'STU2026005',
+        courseId: 'CRS-101',
+        subjectId: 'SUB-DS101',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Academic Merit Certificate',
+        remarks: 'Recommended based on lab participation.',
+        requestedAt: '2026-12-03',
+        status: 'Rejected',
+        certificateNumber: '',
+        adminRemarks: 'Attendance (74%) and mid-semester score fall below the 80% merit requirement.'
+      },
+      {
+        id: 'CERT-505',
+        studentId: 'STU2026001',
+        courseId: 'CRS-101',
+        subjectId: 'SUB-DS102',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Practical Project Distinction',
+        remarks: 'Delivered exemplary Python cohort pipeline and achieved 90% in DS102 practicals.',
+        requestedAt: '2026-11-30',
+        status: 'Issued',
+        certificateNumber: 'SLT-2026-DS-011',
+        issuedAt: '2026-12-02',
+        issuedBy: 'Dr. Arvind Kulkarni',
+        authorizedSignatory: 'Dr. Arvind Kulkarni',
+        institutionName: 'StreamLine Tech Institute of Technology',
+        academicSession: '2026–27'
+      },
+      {
+        id: 'CERT-506',
+        studentId: 'STU2026301',
+        courseId: 'CRS-103',
+        subjectId: 'SUB-FSD101',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Academic Merit Certificate',
+        remarks: 'Highest capstone API architecture grade (95%) with 97% session attendance.',
+        requestedAt: '2026-12-01',
+        status: 'Issued',
+        certificateNumber: 'SLT-2026-FSD-004',
+        issuedAt: '2026-12-04',
+        issuedBy: 'Dr. Arvind Kulkarni',
+        authorizedSignatory: 'Dr. Arvind Kulkarni',
+        institutionName: 'StreamLine Tech Institute of Technology',
+        academicSession: '2026–27'
+      },
+      {
+        id: 'CERT-507',
+        studentId: 'STU2026008',
+        courseId: 'CRS-101',
+        subjectId: 'SUB-DS101',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Subject Excellence Certificate',
+        remarks: 'Ranked top 3 in DS101 mid-semester hypothesis modeling assessment.',
+        requestedAt: '2026-12-07',
+        status: 'Certificate Generated',
+        certificateNumber: 'SLT-2026-DS101-0507',
+        adminRemarks: 'Draft PDF generated; pending final issuance check.'
+      },
+      {
+        id: 'CERT-508',
+        studentId: 'STU2026201',
+        courseId: 'CRS-104',
+        subjectId: 'SUB-PY102',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Subject Excellence Certificate',
+        remarks: 'Built automated unit-testing suite and scored 95% attendance in PY-01.',
+        requestedAt: '2026-12-07',
+        status: 'Certificate Generated',
+        certificateNumber: 'SLT-2026-PY102-0508',
+        adminRemarks: 'Certificate PDF prepared for Admin release.'
+      },
+      {
+        id: 'CERT-509',
+        studentId: 'STU2026108',
+        courseId: 'CRS-102',
+        subjectId: 'SUB-WD102',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Practical Project Distinction',
+        remarks: 'Outstanding accessible JavaScript DOM project and 93% attendance.',
+        requestedAt: '2026-12-08',
+        status: 'Pending Admin Approval',
+        certificateNumber: ''
+      },
+      {
+        id: 'CERT-510',
+        studentId: 'STU2026305',
+        courseId: 'CRS-103',
+        subjectId: 'SUB-FSD102',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Course Completion Certificate',
+        remarks: 'Completed full backend deployment lab series with 95% attendance.',
+        requestedAt: '2026-12-08',
+        status: 'Approved',
+        certificateNumber: '',
+        adminRemarks: 'Approved for Course Completion Certificate generation.'
+      },
+      {
+        id: 'CERT-511',
+        studentId: 'STU2026206',
+        courseId: 'CRS-104',
+        subjectId: 'SUB-PY101',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Course Completion Certificate',
+        remarks: 'Submitted practical workbook late; attendance at 76%.',
+        requestedAt: '2026-12-04',
+        status: 'Rejected',
+        certificateNumber: '',
+        adminRemarks: 'Attendance below 80% minimum eligibility requirement.'
+      },
+      {
+        id: 'CERT-512',
+        studentId: 'STU2026501',
+        courseId: 'CRS-105',
+        subjectId: 'SUB-JAVA101',
+        teacherId: 'TCH-2026-0218',
+        teacherName: 'Prof. Meenakshi Iyer',
+        certificateType: 'Academic Merit Certificate',
+        remarks: 'Top rank in Core Java OOP practicals with 93% attendance in JAVA-01.',
+        requestedAt: '2026-11-29',
+        status: 'Issued',
+        certificateNumber: 'SLT-2026-JAVA-008',
+        issuedAt: '2026-12-03',
+        issuedBy: 'Dr. Arvind Kulkarni',
+        authorizedSignatory: 'Dr. Arvind Kulkarni',
+        institutionName: 'StreamLine Tech Institute of Technology',
+        academicSession: '2026–27'
+      },
+      {
+        id: 'CERT-513',
+        studentId: 'STU2026503',
+        courseId: 'CRS-105',
+        subjectId: 'SUB-JAVA102',
+        teacherId: 'TCH-2026-0218',
+        teacherName: 'Prof. Meenakshi Iyer',
+        certificateType: 'Subject Excellence Certificate',
+        remarks: 'Demonstrated mastery in Java Streams and JDBC database connectivity (95% attendance).',
+        requestedAt: '2026-12-06',
+        status: 'Pending Admin Approval',
+        certificateNumber: ''
+      },
+      {
+        id: 'CERT-514',
+        studentId: 'STU2026504',
+        courseId: 'CRS-105',
+        subjectId: 'SUB-JAVA101',
+        teacherId: 'TCH-2026-0218',
+        teacherName: 'Prof. Meenakshi Iyer',
+        certificateType: 'Course Completion Certificate',
+        remarks: 'Completed all enterprise OOP design assessments with 89% attendance.',
+        requestedAt: '2026-12-07',
+        status: 'Approved',
+        certificateNumber: '',
+        adminRemarks: 'Eligible and approved for certificate generation.'
+      },
+      {
+        id: 'CERT-515',
+        studentId: 'STU2026602',
+        courseId: 'CRS-106',
+        subjectId: 'SUB-AIML101',
+        teacherId: 'TCH-2026-0309',
+        teacherName: 'Prof. Vikram Deshmukh',
+        certificateType: 'Academic Merit Certificate',
+        remarks: 'Achieved 96% attendance and highest F1-score in supervised ML benchmark.',
+        requestedAt: '2026-12-05',
+        status: 'Certificate Generated',
+        certificateNumber: 'SLT-2026-AIML101-0515',
+        adminRemarks: 'Generated certificate preview awaiting final sign-off.'
+      },
+      {
+        id: 'CERT-516',
+        studentId: 'STU2026601',
+        courseId: 'CRS-106',
+        subjectId: 'SUB-AIML102',
+        teacherId: 'TCH-2026-0309',
+        teacherName: 'Prof. Vikram Deshmukh',
+        certificateType: 'Practical Project Distinction',
+        remarks: 'Delivered end-to-end neural network evaluation pipeline with 91% attendance.',
+        requestedAt: '2026-12-08',
+        status: 'Pending Admin Approval',
+        certificateNumber: ''
+      },
+      {
+        id: 'CERT-517',
+        studentId: 'STU2026701',
+        courseId: 'CRS-107',
+        subjectId: 'SUB-CS101',
+        teacherId: 'TCH-2026-0514',
+        teacherName: 'Dr. Rajesh Nair',
+        certificateType: 'Subject Excellence Certificate',
+        remarks: 'Ranked 1st in Cryptography & Network Security lab audit (90% attendance).',
+        requestedAt: '2026-12-07',
+        status: 'Pending Admin Approval',
+        certificateNumber: ''
+      },
+      {
+        id: 'CERT-518',
+        studentId: 'STU2026703',
+        courseId: 'CRS-107',
+        subjectId: 'SUB-CS102',
+        teacherId: 'TCH-2026-0514',
+        teacherName: 'Dr. Rajesh Nair',
+        certificateType: 'Course Completion Certificate',
+        remarks: 'Submitted OWASP assessment report.',
+        requestedAt: '2026-12-02',
+        status: 'Rejected',
+        certificateNumber: '',
+        adminRemarks: 'Attendance recorded at 72%; minimum 80% required for certification.'
+      },
+      {
+        id: 'CERT-519',
+        studentId: 'STU2026801',
+        courseId: 'CRS-108',
+        subjectId: 'SUB-CL401',
+        teacherId: 'TCH-2026-0309',
+        teacherName: 'Prof. Vikram Deshmukh',
+        certificateType: 'Course Completion Certificate',
+        remarks: 'Successfully deployed multi-container cloud cluster with 92% attendance.',
+        requestedAt: '2026-11-27',
+        status: 'Issued',
+        certificateNumber: 'SLT-2026-CLD-014',
+        issuedAt: '2026-12-01',
+        issuedBy: 'Dr. Arvind Kulkarni',
+        authorizedSignatory: 'Dr. Arvind Kulkarni',
+        institutionName: 'StreamLine Tech Institute of Technology',
+        academicSession: '2026–27'
+      },
+      {
+        id: 'CERT-520',
+        studentId: 'STU2026803',
+        courseId: 'CRS-108',
+        subjectId: 'SUB-CL402',
+        teacherId: 'TCH-2026-0309',
+        teacherName: 'Prof. Vikram Deshmukh',
+        certificateType: 'Subject Excellence Certificate',
+        remarks: 'Built automated CI/CD Kubernetes workflow with 94% attendance.',
+        requestedAt: '2026-12-06',
+        status: 'Approved',
+        certificateNumber: '',
+        adminRemarks: 'Verified by Admin; ready to generate PDF.'
+      },
+      {
+        id: 'CERT-521',
+        studentId: 'STU2026951',
+        courseId: 'CRS-109',
+        subjectId: 'SUB-MB301',
+        teacherId: 'TCH-2026-0218',
+        teacherName: 'Prof. Meenakshi Iyer',
+        certificateType: 'Practical Project Distinction',
+        remarks: 'Built responsive offline-first mobile application (91% attendance).',
+        requestedAt: '2026-12-09',
+        status: 'Pending Admin Approval',
+        certificateNumber: ''
+      },
+      {
+        id: 'CERT-522',
+        studentId: 'STU2026962',
+        courseId: 'CRS-110',
+        subjectId: 'SUB-UX101',
+        teacherId: 'TCH-2026-0602',
+        teacherName: 'Ms. Kavya Kulkarni',
+        certificateType: 'Academic Merit Certificate',
+        remarks: 'Recommended after mid-term wireframe critique.',
+        requestedAt: '2026-12-01',
+        status: 'Rejected',
+        certificateNumber: '',
+        adminRemarks: 'Student attendance (75%) does not satisfy certification threshold.'
+      },
+      {
+        id: 'CERT-523',
+        studentId: 'STU2026901',
+        courseId: 'CRS-112',
+        subjectId: 'SUB-DB101',
+        teacherId: 'TCH-2026-0514',
+        teacherName: 'Dr. Rajesh Nair',
+        certificateType: 'Subject Excellence Certificate',
+        remarks: 'Zero-defect SQL indexing & ACID transaction benchmark (94% attendance).',
+        requestedAt: '2026-11-26',
+        status: 'Issued',
+        certificateNumber: 'SLT-2026-DB-022',
+        issuedAt: '2026-11-30',
+        issuedBy: 'Dr. Arvind Kulkarni',
+        authorizedSignatory: 'Dr. Arvind Kulkarni',
+        institutionName: 'StreamLine Tech Institute of Technology',
+        academicSession: '2026–27'
+      },
+      {
+        id: 'CERT-524',
+        studentId: 'STU2026110',
+        courseId: 'CRS-102',
+        subjectId: 'SUB-WD102',
+        teacherId: 'TCH-2026-0412',
+        teacherName: 'Dr. Ananya Sharma',
+        certificateType: 'Subject Excellence Certificate',
+        remarks: 'Achieved 97% attendance and highest DOM scripting lab average in WD-02.',
+        requestedAt: '2026-12-09',
         status: 'Pending Admin Approval',
         certificateNumber: ''
       }
