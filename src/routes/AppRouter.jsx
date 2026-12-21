@@ -124,6 +124,7 @@ export default function AppRouter() {
       <StudentPanel
         onNavigatePath={navigatePath}
         authenticatedStudentId={routeState.session?.userId}
+        session={routeState.session}
       />
     );
   }
