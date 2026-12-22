@@ -261,13 +261,7 @@ export default function TeacherReports({ state, showToast }) {
 
   return (
     <>
-      <div className="section-header-row">
-        <div>
-          <p className="section-subtitle">
-            Generate performance analytics across assignments, examinations,
-            students, subjects, and batches.
-          </p>
-        </div>
+      <div className="section-header-row section-header-row--end">
         <div className="btn-group">
           <button
             type="button"

@@ -208,33 +208,8 @@ export default function TeacherResults({
     return true;
   };
 
-  const steps = [
-    '1. Teacher Enters Marks',
-    '2. Draft Saved',
-    '3. Submitted to Admin',
-    '4. Admin Verified & Approved',
-    '5. Published to Students'
-  ];
-  const stepIndex =
-    exam.resultStatus === 'Draft'
-      ? 1
-      : exam.resultStatus === 'Submitted for Approval' ||
-          exam.resultStatus === 'Returned for Correction'
-        ? 2
-        : exam.resultStatus === 'Approved'
-          ? 3
-          : 4;
-
   return (
-    <>
-      <div className="role-banner is-warning">
-        <strong>Result Workflow:</strong> Teacher enters &amp; saves marks &rarr;
-        Teacher submits results to Admin &rarr; Admin verifies &amp; approves &rarr;
-        Admin publishes results &rarr; Students view results. Teachers cannot publish
-        final results.
-      </div>
-
-      <article className="panel-card">
+    <article className="panel-card">
         <div className="filter-bar">
           <select
             className="form-select"
@@ -270,17 +245,6 @@ export default function TeacherResults({
             <option value="Pending">Pending</option>
             <option value="Absent">Absent</option>
           </select>
-        </div>
-
-        <div className="workflow-bar" style={{ marginBottom: '16px' }}>
-          {steps.map((label, idx) => (
-            <span
-              key={label}
-              className={`workflow-step ${idx < stepIndex ? 'done' : idx === stepIndex ? 'current' : ''}`}
-            >
-              {label}
-            </span>
-          ))}
         </div>
 
         <div className="exam-info-grid" style={{ marginBottom: '16px' }}>
@@ -534,6 +498,5 @@ export default function TeacherResults({
           )}
         </div>
       </article>
-    </>
   );
 }

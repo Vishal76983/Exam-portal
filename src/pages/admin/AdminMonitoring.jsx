@@ -84,10 +84,6 @@ export default function AdminMonitoring({
           <h2 className="panel-title">
             Live &amp; Batch-Wise Examination Attendance
           </h2>
-          <p className="section-subtitle">
-            Not-attempted students are marked Absent automatically only after
-            the examination window closes.
-          </p>
         </div>
         <div className="btn-group">
           <button

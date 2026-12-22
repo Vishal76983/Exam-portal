@@ -274,7 +274,6 @@ export default function StudentPanel({ onNavigatePath, authenticatedStudentId })
   const activeAttemptExam = attemptExamId
     ? approvedExams.find((ex) => ex.id === attemptExamId)
     : null;
-  const crs = findCourse(student.courseId);
 
   const handleLogout = () => {
     setConfirmState({
@@ -437,13 +436,6 @@ export default function StudentPanel({ onNavigatePath, authenticatedStudentId })
     >
       {activeSection === 'exams' ? (
         <>
-          <div className="role-banner">
-            Showing Admin-approved examinations for{' '}
-            <strong>{crs?.name || ''}</strong> (Batch{' '}
-            <strong>{student.batch}</strong>). Pending or rejected examinations
-            are not visible.
-          </div>
-
           <div className="dash-stats-grid" style={{ marginBottom: '20px' }}>
             <article className="dash-stat-card">
               <div>
@@ -569,9 +561,6 @@ export default function StudentPanel({ onNavigatePath, authenticatedStudentId })
           <div className="panel-header">
             <div>
               <h2 className="panel-title">Published Examination Results</h2>
-              <p className="section-subtitle">
-                Only results verified and published by Admin are shown here.
-              </p>
             </div>
             <span className="badge badge-blue">Batch {student.batch}</span>
           </div>
@@ -665,10 +654,6 @@ export default function StudentPanel({ onNavigatePath, authenticatedStudentId })
           <div className="panel-header">
             <div>
               <h2 className="panel-title">My Issued Certificates</h2>
-              <p className="section-subtitle">
-                Official certificates approved and issued by StreamLine Tech
-                Examination Cell.
-              </p>
             </div>
             <span className="badge badge-green">
               {issuedCertificates.length} Issued

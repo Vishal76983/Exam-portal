@@ -149,23 +149,12 @@ export default function AdminStudents({ state, openModal }) {
   });
 
   return (
-    <>
-      <div className="role-banner">
-        Student records are synchronized from the central StreamLine Tech ERP
-        directory. Separate student registration is disabled on the Examination
-        Portal.
-      </div>
-
-      <article className="panel-card">
+    <article className="panel-card">
         <div className="panel-header">
           <div>
             <h2 className="panel-title">
               Registered ERP Students ({filtered.length})
             </h2>
-            <p className="section-subtitle">
-              Inspect assigned course, batch, attendance, examination history,
-              and published results.
-            </p>
           </div>
         </div>
 
@@ -271,6 +260,5 @@ export default function AdminStudents({ state, openModal }) {
           </table>
         </div>
       </article>
-    </>
   );
 }

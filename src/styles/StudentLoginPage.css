@@ -306,7 +306,12 @@ body {
 }
 
 .form-input-password {
-  padding-right: 68px;
+  padding-right: 46px;
+}
+
+.form-input-password::-ms-reveal,
+.form-input-password::-ms-clear {
+  display: none;
 }
 
 .toggle-password-btn {
@@ -314,18 +319,25 @@ body {
   right: 8px;
   top: 50%;
   transform: translateY(-50%);
-  padding: 6px 10px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   border: none;
   border-radius: 6px;
   background: transparent;
-  font-family: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--text-muted);
   cursor: pointer;
   transition:
     color var(--transition-fast),
     background-color var(--transition-fast);
+}
+
+.toggle-password-icon {
+  display: block;
+  flex-shrink: 0;
 }
 
 .toggle-password-btn:hover:not(:disabled) {

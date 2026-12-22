@@ -21,22 +21,12 @@ export default function AdminCourses({ state }) {
   });
 
   return (
-    <>
-      <div className="role-banner">
-        Courses and subjects are synchronized directly from StreamLine Tech ERP.
-        Duplicate course creation is prevented.
-      </div>
-
-      <article className="panel-card">
+    <article className="panel-card">
         <div className="panel-header">
           <div>
             <h2 className="panel-title">
               ERP Courses &amp; Subjects ({courses.length})
             </h2>
-            <p className="section-subtitle">
-              Overview of all institutional courses, mapped subjects, assigned
-              teachers, and batches.
-            </p>
           </div>
           <span className="badge badge-blue">Session 2026&ndash;27</span>
         </div>
@@ -124,6 +114,5 @@ export default function AdminCourses({ state }) {
           </table>
         </div>
       </article>
-    </>
   );
 }

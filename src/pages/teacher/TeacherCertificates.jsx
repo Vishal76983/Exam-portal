@@ -140,16 +140,6 @@ export default function TeacherCertificates({
 
   return (
     <>
-      <div className="role-banner is-warning">
-        <strong>Role Permission Notice:</strong> Teachers can review eligible
-        students and recommend/submit certificate requests. Only Admin can approve
-        and issue final official certificates.{' '}
-        <span style={{ color: 'var(--text-muted)' }}>
-          (Demo ERP roster: {eligibleStudents.length} eligible /{' '}
-          {allStudents.length} total assigned students.)
-        </span>
-      </div>
-
       <div className="two-col-grid">
         <article className="panel-card">
           <div className="panel-header">
