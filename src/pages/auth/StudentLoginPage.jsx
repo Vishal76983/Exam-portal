@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import ForgotPasswordModal from './ForgotPasswordModal.jsx';
+import { EyeIcon, EyeOffIcon } from '../../components/common/Icons.jsx';
 import {
   ROLE_META,
   USER_ROLES,
@@ -318,9 +319,14 @@ function StudentLoginPage({ onLoginSuccess, initialNotice = null }) {
                       aria-label={
                         showPassword ? 'Hide password' : 'Show password'
                       }
+                      title={showPassword ? 'Hide password' : 'Show password'}
                       aria-pressed={showPassword}
                     >
-                      {showPassword ? 'Hide' : 'Show'}
+                      {showPassword ? (
+                        <EyeOffIcon className="toggle-password-icon" size={18} />
+                      ) : (
+                        <EyeIcon className="toggle-password-icon" size={18} />
+                      )}
                     </button>
                   </div>
                   {fieldErrors.password && (

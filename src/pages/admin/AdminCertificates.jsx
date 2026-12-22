@@ -414,16 +414,6 @@ export default function AdminCertificates({
 
   return (
     <>
-      <div className="role-banner">
-        <strong>Governance Policy:</strong> Faculty members submit eligible
-        student recommendations. Only Admin can review, approve, generate
-        official PDFs, and issue final certificates to the Student Portal.
-        <span style={{ color: 'var(--text-muted)', marginLeft: '6px' }}>
-          (Showing prototype ERP demo records across {allStudents.length}{' '}
-          enrolled students.)
-        </span>
-      </div>
-
       {/* Top Summary Cards */}
       <section
         className="results-summary-grid"
@@ -453,10 +443,6 @@ export default function AdminCertificates({
             <h2 className="panel-title">
               Certificate Recommendations ({filteredRecommendations.length})
             </h2>
-            <p className="section-subtitle">
-              Review teacher recommendations, verify student performance, and
-              generate official certificates after approval.
-            </p>
           </div>
         </div>
 
@@ -618,10 +604,6 @@ export default function AdminCertificates({
             <h2 className="panel-title">
               Issued Certificates ({filteredIssued.length})
             </h2>
-            <p className="section-subtitle">
-              Official certificates released to students and available for PDF
-              download.
-            </p>
           </div>
         </div>
 

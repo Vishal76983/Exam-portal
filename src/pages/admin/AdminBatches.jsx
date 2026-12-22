@@ -71,22 +71,12 @@ export default function AdminBatches({ state, openModal }) {
   };
 
   return (
-    <>
-      <div className="role-banner">
-        Batch assignments, rosters, and academic sessions are synchronized from
-        StreamLine Tech ERP.
-      </div>
-
-      <article className="panel-card">
+    <article className="panel-card">
         <div className="panel-header">
           <div>
             <h2 className="panel-title">
               Academic Batches ({batches.length})
             </h2>
-            <p className="section-subtitle">
-              Review Batch IDs, mapped courses, assigned teachers, sessions, and
-              batch strengths.
-            </p>
           </div>
         </div>
 
@@ -162,6 +152,5 @@ export default function AdminBatches({ state, openModal }) {
           </table>
         </div>
       </article>
-    </>
   );
 }

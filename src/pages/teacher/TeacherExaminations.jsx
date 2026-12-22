@@ -453,13 +453,7 @@ export default function TeacherExaminations({
 
   return (
     <>
-      <div className="section-header-row">
-        <div>
-          <p className="section-subtitle">
-            Create examinations, submit them for Admin approval, and track student
-            examination attendance.
-          </p>
-        </div>
+      <div className="section-header-row section-header-row--end">
         <button
           type="button"
           className="btn btn-primary"

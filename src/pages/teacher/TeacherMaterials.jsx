@@ -215,13 +215,7 @@ export default function TeacherMaterials({
 
   return (
     <>
-      <div className="section-header-row">
-        <div>
-          <p className="section-subtitle">
-            Upload PDF, PPT, and DOC study materials organized subject-wise for your
-            assigned batches.
-          </p>
-        </div>
+      <div className="section-header-row section-header-row--end">
         <button
           type="button"
           className="btn btn-primary"

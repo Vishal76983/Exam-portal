@@ -47,21 +47,12 @@ export default function TeacherCourses({ state, initialFilter }) {
 
   return (
     <>
-      <div className="role-banner">
-        Showing only the <strong>{state.courses.length}</strong> courses assigned to{' '}
-        <strong>{state.teacher.name}</strong> ({state.teacher.erpId}) from the
-        institutional ERP catalog. Courses assigned to other faculty are hidden.
-      </div>
-
       <article className="panel-card">
         <div className="panel-header">
           <div>
             <h2 className="panel-title">
               My Assigned Courses ({filteredCourses.length})
             </h2>
-            <p className="section-subtitle">
-              Select a course card to inspect its subjects and enrolled students.
-            </p>
           </div>
           <div className="btn-group">
             {(filter.courseId !== 'ALL' || filter.subjectId !== 'ALL') && (

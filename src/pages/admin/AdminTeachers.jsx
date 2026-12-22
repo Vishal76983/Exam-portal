@@ -154,20 +154,10 @@ export default function AdminTeachers({ state, openModal }) {
   });
 
   return (
-    <>
-      <div className="role-banner">
-        Faculty profiles and course assignments are synchronized with
-        StreamLine Tech ERP.
-      </div>
-
-      <article className="panel-card">
+    <article className="panel-card">
         <div className="panel-header">
           <div>
             <h2 className="panel-title">Faculty Directory ({filtered.length})</h2>
-            <p className="section-subtitle">
-              View assigned courses, subjects, batches, examination requests, and
-              result submissions per teacher.
-            </p>
           </div>
         </div>
 
@@ -254,6 +244,5 @@ export default function AdminTeachers({ state, openModal }) {
           </table>
         </div>
       </article>
-    </>
   );
 }

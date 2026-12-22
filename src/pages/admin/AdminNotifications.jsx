@@ -98,9 +98,6 @@ export default function AdminNotifications({
         <div className="panel-header">
           <div>
             <h2 className="panel-title">Send Announcement</h2>
-            <p className="section-subtitle">
-              Broadcast examination updates to faculty members and students.
-            </p>
           </div>
         </div>
 
@@ -183,9 +180,6 @@ export default function AdminNotifications({
         <div className="panel-header">
           <div>
             <h2 className="panel-title">Notification History</h2>
-            <p className="section-subtitle">
-              Sent announcements and faculty examination alerts.
-            </p>
           </div>
           <button
             type="button"

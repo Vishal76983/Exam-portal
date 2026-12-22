@@ -255,13 +255,7 @@ export default function TeacherLectures({
 
   return (
     <>
-      <div className="section-header-row">
-        <div>
-          <p className="section-subtitle">
-            Schedule, update, or cancel lectures across your assigned subjects and
-            batches.
-          </p>
-        </div>
+      <div className="section-header-row section-header-row--end">
         <button
           type="button"
           className="btn btn-primary"

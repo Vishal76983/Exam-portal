@@ -466,13 +466,7 @@ export default function TeacherAssignments({
 
   return (
     <>
-      <div className="section-header-row">
-        <div>
-          <p className="section-subtitle">
-            Create assignments, review student submissions, download files, and
-            assign marks &amp; feedback.
-          </p>
-        </div>
+      <div className="section-header-row section-header-row--end">
         <button
           type="button"
           className="btn btn-primary"

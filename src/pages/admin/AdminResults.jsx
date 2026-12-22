@@ -154,25 +154,6 @@ export default function AdminResults({
       .includes(q);
   });
 
-  const workflowStepIndex =
-    resultStatus === 'Draft'
-      ? 0
-      : resultStatus === 'Submitted for Approval' ||
-          resultStatus === 'Returned for Correction' ||
-          resultStatus === 'Rejected'
-        ? 2
-        : resultStatus === 'Approved'
-          ? 3
-          : 4;
-
-  const workflowSteps = [
-    '1. Teacher Enters Marks',
-    '2. Submitted to Admin',
-    '3. Admin Verification',
-    '4. Admin Approved',
-    '5. Published to Students'
-  ];
-
   const pushTeacherNotice = (erpDraft, category, message) => {
     erpDraft.notifications = erpDraft.notifications || [];
     erpDraft.notifications.unshift({
@@ -248,10 +229,6 @@ export default function AdminResults({
       <div className="panel-header">
         <div>
           <h2 className="panel-title">Results Review &amp; Publication</h2>
-          <p className="section-subtitle">
-            Students cannot view results until Admin verifies, approves, and
-            publishes them.
-          </p>
         </div>
         <div className="btn-group">
           <button
@@ -345,17 +322,6 @@ export default function AdminResults({
             </option>
           ))}
         </select>
-      </div>
-
-      <div className="workflow-bar" style={{ marginBottom: '16px' }}>
-        {workflowSteps.map((label, idx) => (
-          <span
-            key={label}
-            className={`workflow-step ${idx < workflowStepIndex ? 'done' : idx === workflowStepIndex ? 'current' : ''}`}
-          >
-            {label}
-          </span>
-        ))}
       </div>
 
       <div className="exam-info-grid" style={{ marginBottom: '16px' }}>
