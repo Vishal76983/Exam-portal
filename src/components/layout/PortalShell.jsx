@@ -203,6 +203,16 @@ export default function PortalShell({
           <main ref={mainRef} className="main-content" tabIndex={-1}>
             {children}
           </main>
+
+          <footer className="portal-footer">
+            <div className="portal-footer-inner">
+              <p>
+                &copy; 2026{' '}
+                <span className="portal-footer-brand">Streamline Tech Erp</span>
+              </p>
+              <p>Pune Main &bull; Mumbai &bull; Bangalore</p>
+            </div>
+          </footer>
         </div>
       </div>
       {overlays}

@@ -23,9 +23,15 @@ export default function MainLayout() {
           <Outlet />
         </main>
 
-        <footer className="bg-navy text-slate-300 text-xs py-4 px-6 border-t border-navy-900/20">
-          <div className="max-w-[1440px] mx-auto flex items-center justify-center text-center">
-            <p className="font-medium text-white">Streamline Tech</p>
+        <footer className="bg-navy text-slate-300 text-xs py-3.5 px-6 border-t border-white/10 border-l border-white/10">
+          <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>
+              &copy; 2026{' '}
+              <span className="font-semibold text-[#60A5FA]">
+                Streamline Tech Erp
+              </span>
+            </p>
+            <p className="text-slate-300">Pune Main &bull; Mumbai &bull; Bangalore</p>
           </div>
         </footer>
       </div>
