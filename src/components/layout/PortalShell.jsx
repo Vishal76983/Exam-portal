@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Bell } from 'lucide-react';
 import { LogOutIcon } from '../common/Icons.jsx';
 import NotificationDropdown from '../notifications/NotificationDropdown.jsx';
 
@@ -142,14 +143,14 @@ export default function PortalShell({
                   <button
                     type="button"
                     className="topbar-icon-btn"
-                    aria-label="View notifications"
+                    aria-label="Open notifications"
                     aria-expanded={notifOpen}
                     onClick={(e) => {
                       e.stopPropagation();
                       setNotifOpen((prev) => !prev);
                     }}
                   >
-                    Notifications
+                    <Bell size={20} strokeWidth={2} />
                     {unreadCount > 0 && (
                       <span className="notif-badge">{unreadCount}</span>
                     )}
@@ -167,9 +168,9 @@ export default function PortalShell({
                       onViewAll={
                         onViewAllNotifications
                           ? () => {
-                              setNotifOpen(false);
-                              onViewAllNotifications();
-                            }
+                            setNotifOpen(false);
+                            onViewAllNotifications();
+                          }
                           : undefined
                       }
                     />
@@ -202,6 +203,16 @@ export default function PortalShell({
           <main ref={mainRef} className="main-content" tabIndex={-1}>
             {children}
           </main>
+
+          <footer className="portal-footer">
+            <div className="portal-footer-inner">
+              <p>
+                &copy; 2026{' '}
+                <span className="portal-footer-brand">Streamline Tech Erp</span>
+              </p>
+              <p>Pune Main &bull; Mumbai &bull; Bangalore</p>
+            </div>
+          </footer>
         </div>
       </div>
       {overlays}
