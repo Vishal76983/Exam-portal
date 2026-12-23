@@ -9,6 +9,10 @@ import {
   formatNowTimestamp,
   openPrintDocument
 } from '../../utils/formatters.js';
+import {
+  hasExamAttemptsOrSubmissions,
+  isOnlineExaminationRecord
+} from '../../utils/examEvaluation.js';
 import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 function ResultRemarksModal({ exam, mode, onClose, onSubmit, showToast }) {
@@ -61,8 +65,15 @@ export default function AdminResults({
   confirmAction,
   showToast
 }) {
+  const assignmentIdSet = new Set(
+    (state.assignments || []).map((a) => String(a.id || '').trim().toUpperCase())
+  );
   const candidateExams = (state.erpExaminations || []).filter(
-    (e) => e.approvalStatus === 'Approved'
+    (e) =>
+      isOnlineExaminationRecord(e, assignmentIdSet) &&
+      e.moduleType === 'exam' &&
+      e.approvalStatus === 'Approved' &&
+      hasExamAttemptsOrSubmissions(e, state)
   );
 
   const [selectedExamId, setSelectedExamId] = useState(() => {

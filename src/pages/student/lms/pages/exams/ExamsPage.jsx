@@ -44,6 +44,9 @@ export default function ExamsPage() {
 
   useEffect(() => {
     loadExams();
+    const handleStorage = () => loadExams();
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
   const filtered = useMemo(() => {
@@ -111,7 +114,7 @@ export default function ExamsPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-brand">
-                      {course?.code}
+                      {exam.courseCode || course?.code}
                     </span>
                     <Badge variant={statusVariant(exam.status)}>{exam.status}</Badge>
                   </div>
@@ -119,7 +122,10 @@ export default function ExamsPage() {
                   <h3 className="font-bold text-base text-navy mt-2 line-clamp-2">
                     {exam.title}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">{course?.title}</p>
+                  <p className="text-xs text-slate-500 mt-1">
+                    {exam.courseTitle || course?.title}
+                    {exam.subjectName ? ` • ${exam.subjectName}` : ''}
+                  </p>
 
                   <div className="mt-4 space-y-2 text-xs text-slate-600 bg-surface-bg p-3.5 rounded-xl">
                     <p className="flex items-center gap-2">

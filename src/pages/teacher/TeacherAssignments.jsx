@@ -14,9 +14,13 @@ function AssignmentFormModal({ state, existing, onClose, onSave }) {
     existing?.subjectId || initialSub?.id || ''
   );
   const [title, setTitle] = useState(existing?.title || '');
+  const [description, setDescription] = useState(existing?.description || '');
   const [instructions, setInstructions] = useState(existing?.instructions || '');
   const [maxMarks, setMaxMarks] = useState(existing?.maxMarks || 25);
-  const [dueDate, setDueDate] = useState(existing?.dueDate || '2026-12-20T23:59');
+  const [issueDate, setIssueDate] = useState(
+    existing?.issueDate || state.todayDate || '2026-12-23'
+  );
+  const [dueDate, setDueDate] = useState(existing?.dueDate || '2026-12-30T23:59');
   const [status, setStatus] = useState(existing?.status || 'Active');
   const [file, setFile] = useState(null);
 
@@ -31,8 +35,10 @@ function AssignmentFormModal({ state, existing, onClose, onSave }) {
       subjectId: sub.id,
       batch: sub.batch,
       title: title.trim(),
+      description: description.trim(),
       instructions: instructions.trim(),
       attachmentName: file ? file.name : existing?.attachmentName || '',
+      issueDate,
       dueDate,
       maxMarks: Number(maxMarks),
       status,
@@ -103,6 +109,19 @@ function AssignmentFormModal({ state, existing, onClose, onSave }) {
         </div>
 
         <div className="form-group is-full">
+          <label className="form-label" htmlFor="af-desc">
+            Short Description (Optional)
+          </label>
+          <input
+            id="af-desc"
+            className="form-input"
+            placeholder="Brief summary of the assignment objective"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
+
+        <div className="form-group is-full">
           <label className="form-label" htmlFor="af-inst">
             Instructions
           </label>
@@ -129,6 +148,20 @@ function AssignmentFormModal({ state, existing, onClose, onSave }) {
             value={maxMarks}
             required
             onChange={(e) => setMaxMarks(e.target.value)}
+          />
+        </div>
+
+        <div className="form-group">
+          <label className="form-label" htmlFor="af-issue">
+            Issue Date
+          </label>
+          <input
+            id="af-issue"
+            type="date"
+            className="form-input"
+            value={issueDate}
+            required
+            onChange={(e) => setIssueDate(e.target.value)}
           />
         </div>
 
@@ -192,6 +225,14 @@ function AssignmentFormModal({ state, existing, onClose, onSave }) {
   );
 }
 
+function isLateSubmission(submittedAt, dueDate) {
+  if (!submittedAt || !dueDate) return false;
+  const subTime = new Date(String(submittedAt).replace(' ', 'T')).getTime();
+  const dueTime = new Date(dueDate).getTime();
+  if (Number.isNaN(subTime) || Number.isNaN(dueTime)) return false;
+  return subTime > dueTime;
+}
+
 function SubmissionsModal({
   state,
   assignment,
@@ -211,18 +252,61 @@ function SubmissionsModal({
   });
 
   const sub = state.subjects.find((s) => s.id === assignment.subjectId);
+  const batchStudents = (state.students || []).filter(
+    (s) => s.batch === assignment.batch
+  );
+  const submittedIds = new Set(assignment.submissions.map((s) => s.studentId));
+  const pendingStudents = batchStudents.filter((s) => !submittedIds.has(s.id));
+  const lateCount = assignment.submissions.filter((s) =>
+    isLateSubmission(s.submittedAt, assignment.dueDate)
+  ).length;
+  const evaluatedItems = assignment.submissions.filter(
+    (s) => s.status === 'Evaluated' && s.marks !== null && s.marks !== undefined
+  );
+  const avgMarks = evaluatedItems.length
+    ? (
+        evaluatedItems.reduce((sum, s) => sum + (Number(s.marks) || 0), 0) /
+        evaluatedItems.length
+      ).toFixed(1)
+    : '—';
 
   return (
     <>
       <div
         style={{
-          marginBottom: '14px',
+          marginBottom: '12px',
           fontSize: '0.86rem',
           color: 'var(--text-muted)'
         }}
       >
-        <strong>{sub?.code || ''}</strong> &bull; Batch {assignment.batch} &bull; Max
-        Marks: {assignment.maxMarks}
+        <strong>{assignment.id}</strong> &bull; <strong>{sub?.code || ''}</strong>{' '}
+        &bull; Batch {assignment.batch} &bull; Max Marks: {assignment.maxMarks}{' '}
+        &bull; Due: {formatDate((assignment.dueDate || '').slice(0, 10))}
+      </div>
+
+      <div className="results-summary-grid" style={{ marginBottom: '14px' }}>
+        <div className="result-summary-card">
+          <span>Batch Students</span>
+          <strong>{batchStudents.length || assignment.submissions.length}</strong>
+        </div>
+        <div className="result-summary-card">
+          <span>Submitted</span>
+          <strong>{assignment.submissions.length}</strong>
+        </div>
+        <div className="result-summary-card">
+          <span>Pending</span>
+          <strong>{pendingStudents.length}</strong>
+        </div>
+        <div className="result-summary-card">
+          <span>Late</span>
+          <strong>{lateCount}</strong>
+        </div>
+        <div className="result-summary-card">
+          <span>Avg Marks</span>
+          <strong>
+            {avgMarks === '—' ? '—' : `${avgMarks}/${assignment.maxMarks}`}
+          </strong>
+        </div>
       </div>
 
       {assignment.submissions.length ? (
@@ -241,6 +325,7 @@ function SubmissionsModal({
             <tbody>
               {assignment.submissions.map((item) => {
                 const stu = state.students.find((s) => s.id === item.studentId);
+                const late = isLateSubmission(item.submittedAt, assignment.dueDate);
                 const draft = drafts[item.studentId] || {
                   marks: '',
                   feedback: ''
@@ -261,7 +346,7 @@ function SubmissionsModal({
                         onClick={() => {
                           downloadTextFile(
                             `${item.fileName}.txt`,
-                            `Student Submission\nAssignment: ${assignment.title}\nStudent: ${stu?.name || item.studentId} (${item.studentId})\nFile: ${item.fileName}\nSubmitted At: ${item.submittedAt}\n`
+                            `Student Submission\nAssignment ID: ${assignment.id}\nAssignment: ${assignment.title}\nStudent: ${stu?.name || item.studentId} (${item.studentId})\nFile: ${item.fileName}\nSubmitted At: ${item.submittedAt}\n`
                           );
                           showToast('info', `Downloaded ${item.fileName}.`);
                         }}
@@ -271,11 +356,11 @@ function SubmissionsModal({
                       <div
                         style={{
                           fontSize: '0.75rem',
-                          color: 'var(--text-muted)',
+                          color: late ? 'var(--error-text)' : 'var(--text-muted)',
                           marginTop: '3px'
                         }}
                       >
-                        {item.submittedAt}
+                        {item.submittedAt} {late ? '• Late' : ''}
                       </div>
                     </td>
                     <td>
@@ -376,13 +461,27 @@ export default function TeacherAssignments({
   const [search, setSearch] = useState('');
 
   const getAsgStats = (asg) => {
-    const pending = asg.submissions.filter(
-      (s) => s.status === 'Pending Evaluation'
+    const batchTotal = (state.students || []).filter(
+      (s) => s.batch === asg.batch
+    ).length;
+    const pendingEval = asg.submissions.filter(
+      (s) => s.status === 'Pending Evaluation' || s.status === 'Submitted'
     ).length;
     const evaluated = asg.submissions.filter(
       (s) => s.status === 'Evaluated'
     ).length;
-    return { pending, evaluated, total: asg.submissions.length };
+    const late = asg.submissions.filter((s) =>
+      isLateSubmission(s.submittedAt, asg.dueDate)
+    ).length;
+    const notSubmitted = Math.max(0, batchTotal - asg.submissions.length);
+    return {
+      pending: pendingEval,
+      evaluated,
+      late,
+      notSubmitted,
+      batchTotal,
+      total: asg.submissions.length
+    };
   };
 
   const filtered = state.assignments.filter((asg) => {
@@ -541,21 +640,31 @@ export default function TeacherAssignments({
                         <strong>{asg.title}</strong>
                         <br />
                         <small style={{ color: 'var(--text-muted)' }}>
-                          {asg.attachmentName || 'No attachment'}
+                          {asg.id} &bull; {asg.attachmentName || 'No attachment'}
                         </small>
                       </td>
                       <td>
                         <strong>{sub?.code || ''}</strong> &bull; {asg.batch}
                       </td>
-                      <td>{formatDate(asg.dueDate.slice(0, 10))}</td>
+                      <td>
+                        {asg.issueDate ? (
+                          <small style={{ color: 'var(--text-muted)', display: 'block' }}>
+                            Issued: {formatDate(asg.issueDate)}
+                          </small>
+                        ) : null}
+                        Due: {formatDate(asg.dueDate.slice(0, 10))}
+                      </td>
                       <td>{asg.maxMarks}</td>
                       <td>
                         {stats.evaluated}/{stats.total} Evaluated
-                        {stats.pending > 0 && (
+                        {(stats.notSubmitted > 0 || stats.late > 0 || stats.pending > 0) && (
                           <>
                             <br />
                             <small style={{ color: 'var(--warning-text)' }}>
-                              {stats.pending} Pending
+                              {stats.pending > 0 ? `${stats.pending} Pending Eval` : ''}
+                              {stats.pending > 0 && stats.notSubmitted > 0 ? ' • ' : ''}
+                              {stats.notSubmitted > 0 ? `${stats.notSubmitted} Unsubmitted` : ''}
+                              {stats.late > 0 ? ` • ${stats.late} Late` : ''}
                             </small>
                           </>
                         )}

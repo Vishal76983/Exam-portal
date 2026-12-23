@@ -109,8 +109,9 @@ export default function AdminExaminations({
   };
 
   const openPreview = (exam) => {
+    const qCount = Array.isArray(exam.questions) ? exam.questions.length : 0;
     openModal({
-      title: `Question Paper Preview — ${exam.questionPaperName || exam.id}`,
+      title: `Online Questions Preview — ${exam.name} (${qCount} Questions)`,
       wide: true,
       render: (close) => (
         <QuestionPaperPreviewModal state={state} exam={exam} onClose={close} />
@@ -184,7 +185,7 @@ export default function AdminExaminations({
                 <th>Teacher</th>
                 <th>Date &amp; Time</th>
                 <th>Total / Pass</th>
-                <th>Question Paper</th>
+                <th>Online Questions</th>
                 <th className="table-actions-col">Admin Actions</th>
               </tr>
             </thead>
@@ -226,7 +227,9 @@ export default function AdminExaminations({
                           className="btn btn-view btn-sm"
                           onClick={() => openPreview(exam)}
                         >
-                          {exam.questionPaperName || 'Preview'}
+                          {Array.isArray(exam.questions) && exam.questions.length > 0
+                            ? `${exam.questions.length} Questions`
+                            : 'Preview'}
                         </button>
                       </td>
                       <td className="table-actions-col">

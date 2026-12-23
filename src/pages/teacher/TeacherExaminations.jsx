@@ -2,13 +2,20 @@ import { useState } from 'react';
 import { TeacherERPService } from '../../services/erpPortalService.js';
 import {
   downloadCsvFile,
-  downloadTextFile,
   escapeHtml,
   formatDate,
   formatNowTimestamp,
   formatTimeRange,
   openPrintDocument
 } from '../../utils/formatters.js';
+import {
+  computeExamSummary,
+  validateExamQuestions
+} from '../../utils/examEvaluation.js';
+import {
+  ExamQuestionsEditor,
+  ExamStudentPreviewModal
+} from './ExamQuestionsEditor.jsx';
 import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
@@ -25,13 +32,18 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
   const [date, setDate] = useState(existing?.date || '2026-12-22');
   const [startTime, setStartTime] = useState(existing?.startTime || '10:00');
   const [endTime, setEndTime] = useState(existing?.endTime || '12:00');
-  const [totalMarks, setTotalMarks] = useState(existing?.totalMarks || 50);
-  const [passingMarks, setPassingMarks] = useState(existing?.passingMarks || 20);
+  const [passingMarks, setPassingMarks] = useState(existing?.passingMarks || 1);
   const [instructions, setInstructions] = useState(existing?.instructions || '');
-  const [qpFile, setQpFile] = useState(null);
+  const [questions, setQuestions] = useState(() =>
+    Array.isArray(existing?.questions) ? existing.questions : []
+  );
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   const courseSubjects = state.subjects.filter((s) => s.courseId === courseId);
   const activeSub = state.subjects.find((s) => s.id === subjectId);
+  const activeCourse = state.courses.find((c) => c.courseId === courseId);
+  const summary = computeExamSummary(questions, startTime, endTime);
+  const effectiveTotalMarks = summary.totalMarks;
 
   const savePayload = (submitForApproval) => {
     if (
@@ -49,18 +61,15 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
       showToast('error', 'End time must be after start time.');
       return;
     }
-    if (Number(passingMarks) > Number(totalMarks)) {
-      showToast('error', 'Passing marks cannot exceed total marks.');
-      return;
-    }
-    const questionPaperName = qpFile
-      ? qpFile.name
-      : existing?.questionPaperName || '';
-    if (submitForApproval && !questionPaperName) {
-      showToast(
-        'error',
-        'Please upload a Question Paper (PDF/DOC) before submitting for Admin approval.'
-      );
+
+    if (submitForApproval) {
+      const qErr = validateExamQuestions(questions, passingMarks);
+      if (qErr) {
+        showToast('error', qErr);
+        return;
+      }
+    } else if (effectiveTotalMarks > 0 && Number(passingMarks) > effectiveTotalMarks) {
+      showToast('error', `Passing marks cannot exceed total marks (${effectiveTotalMarks}).`);
       return;
     }
 
@@ -80,10 +89,12 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
         startTime,
         endTime,
         time: formatTimeRange(startTime, endTime),
-        totalMarks: Number(totalMarks),
+        durationMinutes: summary.durationMinutes || 60,
+        totalMarks: effectiveTotalMarks > 0 ? effectiveTotalMarks : Number(existing?.totalMarks || 0),
         passingMarks: Number(passingMarks),
         instructions: instructions.trim(),
-        questionPaperName,
+        mode: 'Online',
+        questions,
         approvalStatus,
         status: approvalStatus,
         adminRemarks: submitForApproval ? '' : existing?.adminRemarks || '',
@@ -94,6 +105,23 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
       submitForApproval
     );
   };
+
+  if (previewOpen) {
+    return (
+      <ExamStudentPreviewModal
+        examName={name}
+        courseLabel={activeCourse?.name || courseId}
+        subjectLabel={activeSub ? `${activeSub.code} – ${activeSub.name}` : ''}
+        batch={activeSub?.batch || ''}
+        durationLabel={summary.durationLabel}
+        totalMarks={effectiveTotalMarks}
+        passingMarks={passingMarks}
+        instructions={instructions}
+        questions={questions}
+        onClose={() => setPreviewOpen(false)}
+      />
+    );
+  }
 
   return (
     <form
@@ -118,7 +146,7 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
           <input
             id="ef-name"
             className="form-input"
-            placeholder="e.g., Data Science – End-Semester Examination"
+            placeholder="e.g., Data Science – End-Semester Online Examination"
             value={name}
             required
             onChange={(e) => setName(e.target.value)}
@@ -224,17 +252,15 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
 
         <div className="form-group">
           <label className="form-label" htmlFor="ef-total">
-            Total Marks
+            Total Marks (Auto-calculated from questions)
           </label>
           <input
             id="ef-total"
             type="number"
-            min="10"
-            max="200"
             className="form-input"
-            value={totalMarks}
-            required
-            onChange={(e) => setTotalMarks(e.target.value)}
+            value={effectiveTotalMarks}
+            readOnly
+            disabled
           />
         </div>
 
@@ -246,30 +272,12 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
             id="ef-pass"
             type="number"
             min="1"
-            max="200"
+            max={Math.max(1, effectiveTotalMarks || 200)}
             className="form-input"
             value={passingMarks}
             required
             onChange={(e) => setPassingMarks(e.target.value)}
           />
-        </div>
-
-        <div className="form-group is-full">
-          <label className="form-label" htmlFor="ef-qp">
-            Question Paper Upload (PDF/DOC)
-          </label>
-          <input
-            id="ef-qp"
-            type="file"
-            className="form-input"
-            accept=".pdf,.doc,.docx"
-            onChange={(e) => setQpFile(e.target.files?.[0] || null)}
-          />
-          {existing?.questionPaperName && (
-            <small style={{ color: 'var(--text-muted)' }}>
-              Current file: {existing.questionPaperName}
-            </small>
-          )}
         </div>
 
         <div className="form-group is-full">
@@ -287,19 +295,65 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
         </div>
       </div>
 
+      {/* Inline Question Builder */}
+      <ExamQuestionsEditor
+        questions={questions}
+        onChange={setQuestions}
+        showToast={showToast}
+      />
+
+      {/* Live Examination Summary */}
+      <div
+        className="results-summary-grid"
+        style={{ marginTop: '16px', marginBottom: '4px' }}
+        aria-label="Examination Summary"
+      >
+        <div className="result-summary-card">
+          <span>Total Questions</span>
+          <strong>{summary.totalQuestions}</strong>
+        </div>
+        <div className="result-summary-card">
+          <span>Total Marks</span>
+          <strong>{summary.totalMarks}</strong>
+        </div>
+        <div className="result-summary-card">
+          <span>Objective</span>
+          <strong>{summary.objectiveCount}</strong>
+        </div>
+        <div className="result-summary-card">
+          <span>Descriptive</span>
+          <strong>{summary.descriptiveCount}</strong>
+        </div>
+        <div className="result-summary-card">
+          <span>Duration</span>
+          <strong>{summary.durationLabel}</strong>
+        </div>
+        <div className="result-summary-card">
+          <span>Passing Marks</span>
+          <strong>{passingMarks}</strong>
+        </div>
+      </div>
+
       <div className="modal-footer">
         <button type="button" className="btn btn-cancel" onClick={onClose}>
           Cancel
         </button>
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btn-view"
+          onClick={() => setPreviewOpen(true)}
+        >
+          Preview Examination
+        </button>
+        <button
+          type="button"
+          className="btn btn-edit"
           onClick={() => savePayload(false)}
         >
-          Save Draft
+          Save as Draft
         </button>
         <button type="submit" className="btn btn-primary">
-          Submit for Approval
+          Submit to Admin for Approval
         </button>
       </div>
     </form>
@@ -532,7 +586,7 @@ export default function TeacherExaminations({
                   <th>Course, Subject &amp; Batch</th>
                   <th>Date &amp; Time</th>
                   <th>Marks (Pass / Total)</th>
-                  <th>Question Paper</th>
+                  <th>Online Questions</th>
                   <th>Approval &amp; Schedule Status</th>
                   <th className="table-actions-col">Actions</th>
                 </tr>
@@ -591,22 +645,37 @@ export default function TeacherExaminations({
                           {ex.passingMarks} / {ex.totalMarks}
                         </td>
                         <td>
-                          {ex.questionPaperName ? (
+                          {Array.isArray(ex.questions) && ex.questions.length > 0 ? (
                             <button
                               type="button"
                               className="btn btn-view btn-sm"
                               onClick={() => {
-                                downloadTextFile(
-                                  `${ex.questionPaperName}.txt`,
-                                  `Question Paper: ${ex.questionPaperName}\nExamination: ${ex.name}\nCourse: ${crs?.name || ''}\nBatch: ${ex.batch}\nInstructions: ${ex.instructions}\n`
+                                const sum = computeExamSummary(
+                                  ex.questions,
+                                  ex.startTime,
+                                  ex.endTime
                                 );
-                                showToast(
-                                  'info',
-                                  `Downloaded ${ex.questionPaperName}.`
-                                );
+                                openModal({
+                                  title: `Preview — ${ex.name}`,
+                                  wide: true,
+                                  render: (close) => (
+                                    <ExamStudentPreviewModal
+                                      examName={ex.name}
+                                      courseLabel={crs?.name || ex.courseId}
+                                      subjectLabel={`${ex.subjectCode || sub?.code || ''}`}
+                                      batch={ex.batch}
+                                      durationLabel={sum.durationLabel}
+                                      totalMarks={ex.totalMarks}
+                                      passingMarks={ex.passingMarks}
+                                      instructions={ex.instructions}
+                                      questions={ex.questions}
+                                      onClose={close}
+                                    />
+                                  )
+                                });
                               }}
                             >
-                              {ex.questionPaperName}
+                              {ex.questions.length} Question{ex.questions.length === 1 ? '' : 's'} • Preview
                             </button>
                           ) : (
                             <span
@@ -615,7 +684,7 @@ export default function TeacherExaminations({
                                 fontSize: '0.8rem'
                               }}
                             >
-                              Not uploaded
+                              No questions added
                             </span>
                           )}
                         </td>
