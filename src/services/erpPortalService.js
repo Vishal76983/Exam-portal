@@ -6,6 +6,9 @@
  * subjects, batches, students, and examinations assigned to the logged-in teacher.
  */
 
+import { hydrateDemoExamQuestions } from './demoExamQuestions.js';
+import { isAssignmentRecord } from '../utils/examEvaluation.js';
+
   // Prototype local storage key (bumped cleanly when demo seed expands; replaced by live ERP API in production)
   export const STORAGE_KEY = 'streamline_teacher_portal_state_v6';
   const TODAY = '2026-12-09';
@@ -1502,13 +1505,100 @@
     };
   }
 
+  /**
+   * Enforces strict structural separation between Examination Management (`moduleType: 'exam'`)
+   * and Assignment Management (`moduleType: 'assignment'`).
+   *
+   * - Never overwrites an assignment-classified record to an examination.
+   * - Moves any misclassified assignment record found in `erpExaminations` into `assignments`
+   *   (deduplicated by ID) and removes any stray entries from `examResults` / `examAttendance`.
+   * - Stamps canonical `moduleType`, `assessmentType`, `entityType`, `sourceModule`,
+   *   and `isAssignment` fields on both collections.
+   */
+  function enforceModuleSeparation(state) {
+    if (!state || typeof state !== 'object') return state;
+    if (!Array.isArray(state.assignments)) state.assignments = [];
+    if (!Array.isArray(state.erpExaminations)) state.erpExaminations = [];
+
+    const existingAssignmentIds = new Set(
+      state.assignments
+        .map((a) => String(a?.id || '').trim().toUpperCase())
+        .filter(Boolean)
+    );
+
+    const quarantinedIds = new Set();
+    const cleanExams = [];
+    state.erpExaminations.forEach((item) => {
+      if (!item || typeof item !== 'object') return;
+      const id = String(item.id || '').trim().toUpperCase();
+      if (isAssignmentRecord(item, existingAssignmentIds)) {
+        if (id) {
+          quarantinedIds.add(id);
+          if (!existingAssignmentIds.has(id)) {
+            existingAssignmentIds.add(id);
+            state.assignments.push({
+              ...item,
+              moduleType: 'assignment',
+              assessmentType: 'assignment',
+              entityType: 'assignment',
+              sourceModule: 'assignment_management',
+              isAssignment: true
+            });
+          }
+        }
+        return;
+      }
+      item.moduleType = 'exam';
+      item.assessmentType = 'online_exam';
+      item.entityType = 'examination';
+      item.sourceModule = 'examination_management';
+      item.isAssignment = false;
+      if (!item.mode && Array.isArray(item.questions) && item.questions.length > 0) {
+        item.mode = 'Online';
+      }
+      cleanExams.push(item);
+    });
+    state.erpExaminations = cleanExams;
+
+    state.assignments.forEach((asg) => {
+      if (!asg || typeof asg !== 'object') return;
+      asg.moduleType = 'assignment';
+      asg.assessmentType = 'assignment';
+      asg.entityType = 'assignment';
+      asg.sourceModule = 'assignment_management';
+      asg.isAssignment = true;
+    });
+
+    // Ensure assignment IDs can never pollute examResults or examAttendance
+    const blockedKeys = new Set([...existingAssignmentIds, ...quarantinedIds]);
+    if (state.examResults && typeof state.examResults === 'object') {
+      Object.keys(state.examResults).forEach((key) => {
+        const norm = String(key || '').trim().toUpperCase();
+        if (norm.startsWith('ASG-') || blockedKeys.has(norm)) {
+          delete state.examResults[key];
+        }
+      });
+    }
+    if (state.examAttendance && typeof state.examAttendance === 'object') {
+      Object.keys(state.examAttendance).forEach((key) => {
+        const norm = String(key || '').trim().toUpperCase();
+        if (norm.startsWith('ASG-') || blockedKeys.has(norm)) {
+          delete state.examAttendance[key];
+        }
+      });
+    }
+
+    return state;
+  }
+
   function syncExaminationLifecycle(state) {
+    enforceModuleSeparation(state);
     if (!state.examAttendance) state.examAttendance = {};
     if (!Array.isArray(state.adminNotifications)) state.adminNotifications = [];
     const now = new Date();
 
     (state.erpExaminations || []).forEach((exam) => {
-      if (exam.approvalStatus !== 'Approved') return;
+      if (exam.moduleType !== 'exam' || exam.approvalStatus !== 'Approved') return;
 
       const batchStudents = (state.students || []).filter(
         (s) => s.courseId === exam.courseId && s.batch === exam.batch
@@ -1542,6 +1632,8 @@
   }
 
   function hydrateTeacherScope(state) {
+    hydrateDemoExamQuestions(state);
+    enforceModuleSeparation(state);
     const teacherId = state.teacher?.erpId || LOGGED_IN_TEACHER_ID;
     if (Array.isArray(state.erpCourses)) {
       state.courses = getAssignedCourses(state.erpCourses, teacherId);
@@ -1568,6 +1660,7 @@
 
   function saveState(state) {
     try {
+      enforceModuleSeparation(state);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       // Ignore storage quota/restriction errors
@@ -1690,6 +1783,7 @@
     buildAssignedSubjects,
     getAssignedExaminations,
     getExamPhase,
+    enforceModuleSeparation,
     syncExaminationLifecycle,
     loadState,
     saveState,
@@ -1707,6 +1801,7 @@ export {
   buildAssignedSubjects,
   getAssignedExaminations,
   getExamPhase,
+  enforceModuleSeparation,
   syncExaminationLifecycle,
   loadState,
   saveState,

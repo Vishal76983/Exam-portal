@@ -6,6 +6,10 @@ import {
   getExamAttendanceStats
 } from '../../utils/adminHelpers.js';
 import { formatDate, formatTimeRange } from '../../utils/formatters.js';
+import {
+  computeExamSummary,
+  getQuestionTypeLabel
+} from '../../utils/examEvaluation.js';
 import StatusBadge from '../../components/common/StatusBadge.jsx';
 
 export function ExamDetailsModal({ state, exam, onClose }) {
@@ -65,9 +69,20 @@ export function ExamDetailsModal({ state, exam, onClose }) {
       </div>
 
       <div className="form-group">
-        <div className="form-label">Question Paper</div>
+        <div className="form-label">Online Examination Questions</div>
         <div className="info-banner" style={{ marginBottom: 0 }}>
-          <strong>{exam.questionPaperName || 'No question paper attached'}</strong>
+          {(() => {
+            const sum = computeExamSummary(exam.questions, exam.startTime, exam.endTime);
+            return sum.totalQuestions > 0 ? (
+              <strong>
+                {sum.totalQuestions} Question{sum.totalQuestions === 1 ? '' : 's'} (
+                {sum.objectiveCount} Objective, {sum.descriptiveCount} Descriptive) &bull;{' '}
+                Duration: {sum.durationLabel}
+              </strong>
+            ) : (
+              <strong>Online examination (no structured questions attached yet)</strong>
+            );
+          })()}
         </div>
       </div>
 
@@ -143,13 +158,17 @@ export function ExamDetailsModal({ state, exam, onClose }) {
 export function QuestionPaperPreviewModal({ state, exam, onClose }) {
   const course = findCourse(state, exam.courseId);
   const subject = findSubject(state, exam.subjectId);
+  const questions = Array.isArray(exam.questions) ? exam.questions : [];
+  const summary = computeExamSummary(questions, exam.startTime, exam.endTime);
 
   return (
     <>
       <div className="info-banner" style={{ marginBottom: '14px' }}>
-        <strong>File:</strong> {exam.questionPaperName || 'Untitled_Paper.pdf'}{' '}
-        &bull; <strong>Course:</strong> {course?.name || exam.courseId} &bull;{' '}
-        <strong>Subject:</strong> {subject?.code || exam.subjectCode || ''}
+        <strong>Online Examination:</strong> {exam.name} &bull;{' '}
+        <strong>Course:</strong> {course?.name || exam.courseId} &bull;{' '}
+        <strong>Subject:</strong> {subject?.code || exam.subjectCode || ''} &bull;{' '}
+        <strong>Questions:</strong> {summary.totalQuestions} ({summary.objectiveCount}{' '}
+        Obj / {summary.descriptiveCount} Desc)
       </div>
       <div
         style={{
@@ -173,50 +192,94 @@ export function QuestionPaperPreviewModal({ state, exam, onClose }) {
               fontSize: '15px'
             }}
           >
-            StreamLine Tech Examination Cell — Question Paper Verification Copy
+            StreamLine Tech Examination Cell — Admin Verification Copy
           </div>
           <div className="cell-sub">
-            {exam.name} &bull; Total Marks: {exam.totalMarks} &bull; Passing
-            Marks: {exam.passingMarks} &bull; Duration:{' '}
-            {formatTimeRange(exam.startTime, exam.endTime, exam.time)}
+            Total Marks: {exam.totalMarks} &bull; Passing Marks: {exam.passingMarks} &bull;
+            Duration: {summary.durationLabel}
           </div>
         </div>
         <p
           style={{
             fontSize: '13px',
             color: 'var(--text-body)',
-            marginBottom: '10px'
+            marginBottom: '12px'
           }}
         >
           <strong>Candidate Instructions:</strong>{' '}
           {exam.instructions || 'Answer all compulsory sections cleanly.'}
         </p>
-        <ol
-          style={{
-            margin: 0,
-            paddingLeft: '18px',
-            fontSize: '13px',
-            color: 'var(--text-body)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '8px'
-          }}
-        >
-          <li>
-            <strong>Section A (Short Conceptual Questions):</strong> Explain core
-            principles and architecture of{' '}
-            {subject?.name || course?.name || 'the subject'}.
-          </li>
-          <li>
-            <strong>Section B (Applied Problem Solving):</strong> Analyze the
-            provided specification and justify your implementation steps.
-          </li>
-          <li>
-            <strong>Section C (Practical Scenario):</strong> Design a structured
-            solution adhering to Session {exam.academicSession || '2026–27'}{' '}
-            rubric standards.
-          </li>
-        </ol>
+
+        {questions.length > 0 ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {questions.map((q, idx) => (
+              <div
+                key={q.id || idx}
+                style={{
+                  padding: '12px',
+                  borderRadius: '8px',
+                  background: '#ffffff',
+                  border: '1px solid var(--border-color)'
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    marginBottom: '6px'
+                  }}
+                >
+                  <span className="badge badge-blue">Q{idx + 1}</span>
+                  <span className="badge badge-slate">
+                    {getQuestionTypeLabel(q.type)} &bull; {q.marks} Marks
+                  </span>
+                </div>
+                <div style={{ fontWeight: 600, fontSize: '13px', marginBottom: '6px' }}>
+                  {q.text}
+                </div>
+                {(q.type === 'mcq' || q.type === 'msq' || q.type === 'true_false') && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                    {(q.options || []).map((opt, oi) => {
+                      const correct =
+                        q.type === 'msq'
+                          ? Array.isArray(q.correctAnswer) && q.correctAnswer.includes(opt)
+                          : q.correctAnswer === opt;
+                      return (
+                        <span
+                          key={oi}
+                          className={`badge ${correct ? 'badge-green' : 'badge-slate'}`}
+                        >
+                          {opt}
+                          {correct ? ' ✓' : ''}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+                {q.type === 'fill_blank' && (
+                  <small style={{ color: 'var(--text-muted)' }}>
+                    Correct Answer: <strong>{q.correctAnswer}</strong>
+                    {q.acceptedAnswers?.length
+                      ? ` (Also accepts: ${q.acceptedAnswers.join(', ')})`
+                      : ''}
+                  </small>
+                )}
+                {q.type === 'descriptive' && (q.modelAnswer || q.evaluationGuidelines) && (
+                  <small style={{ color: 'var(--text-muted)' }}>
+                    {q.modelAnswer ? `Model Answer: ${q.modelAnswer}` : ''}
+                    {q.modelAnswer && q.evaluationGuidelines ? ' • ' : ''}
+                    {q.evaluationGuidelines ? `Guidelines: ${q.evaluationGuidelines}` : ''}
+                  </small>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="empty-note">
+            No online questions attached to this examination yet.
+          </p>
+        )}
       </div>
       <div className="modal-footer">
         <button type="button" className="btn btn-cancel" onClick={onClose}>
