@@ -231,24 +231,13 @@ export default function MaterialsPage() {
                   <span className="text-[11px] text-slate-500">
                     {formatDate(mat.uploadedAt)}
                   </span>
-                  {mat.fileType === 'PDF' ? (
-                    <button
-                      type="button"
-                      onClick={() => setPreviewDoc(mat)}
-                      className="text-xs font-semibold text-brand hover:underline"
-                    >
-                      Preview
-                    </button>
-                  ) : (
-                    <a
-                      href={mat.fileUrl}
-                      download={mat.fileName}
-                      onClick={() => toast.success(`Downloading ${mat.fileName}`)}
-                      className="text-xs font-semibold text-brand hover:underline"
-                    >
-                      Download
-                    </a>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => setPreviewDoc(mat)}
+                    className="text-xs font-semibold text-brand hover:underline"
+                  >
+                    Preview
+                  </button>
                 </div>
               </div>
             ))}
@@ -582,7 +571,7 @@ export default function MaterialsPage() {
         </div>
       )}
 
-      {/* PDF Preview Modal */}
+      {/* Document Preview Modal */}
       <Modal
         isOpen={Boolean(previewDoc)}
         onClose={() => setPreviewDoc(null)}
@@ -606,21 +595,74 @@ export default function MaterialsPage() {
                 className="btn-primary"
               >
                 <Download className="w-4 h-4" />
-                Download PDF
+                Download {previewDoc.fileType || 'File'}
               </a>
             </>
           )
         }
       >
-        {previewDoc && (
-          <div className="w-full h-[65vh] rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-            <iframe
-              src={previewDoc.fileUrl}
-              title={previewDoc.title}
-              className="w-full h-full"
-            />
-          </div>
-        )}
+        {previewDoc &&
+          (previewDoc.fileType === 'PDF' ? (
+            <div className="w-full h-[65vh] rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+              <iframe
+                src={previewDoc.fileUrl}
+                title={previewDoc.title}
+                className="w-full h-full"
+              />
+            </div>
+          ) : (
+            (() => {
+              const meta = resolveHierarchy(previewDoc);
+              const Icon = getFileIcon(previewDoc.fileType);
+              return (
+                <div className="rounded-xl border border-slate-200 bg-surface-bg p-6 sm:p-8 text-center space-y-4">
+                  <div className="w-14 h-14 rounded-2xl bg-ice-soft text-brand flex items-center justify-center mx-auto">
+                    <Icon className="w-7 h-7" />
+                  </div>
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-center gap-2">
+                      <Badge variant={getTypeBadge(previewDoc.fileType)}>
+                        {previewDoc.fileType}
+                      </Badge>
+                      <span className="text-xs text-slate-500">
+                        {previewDoc.fileSize} • Uploaded {formatDate(previewDoc.uploadedAt)}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-navy pt-1">
+                      {previewDoc.title}
+                    </h3>
+                    <p className="text-xs font-mono text-slate-500">
+                      {previewDoc.fileName}
+                    </p>
+                  </div>
+                  <div className="max-w-md mx-auto rounded-xl bg-white border border-slate-200 p-4 text-xs text-slate-600 space-y-1 text-left">
+                    <p>
+                      <strong className="text-navy">Course:</strong> {meta.courseCode} —{' '}
+                      {meta.courseName}
+                    </p>
+                    <p>
+                      <strong className="text-navy">Subject:</strong> {meta.subjectName}
+                    </p>
+                    {meta.chapterTitle && (
+                      <p>
+                        <strong className="text-navy">Chapter:</strong> {meta.chapterTitle}
+                      </p>
+                    )}
+                    {meta.topicTitle && (
+                      <p>
+                        <strong className="text-navy">Topic:</strong> {meta.topicTitle}
+                      </p>
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-500 max-w-md mx-auto">
+                    In-browser inline rendering is supported for PDF files. Use the{' '}
+                    <strong>Download {previewDoc.fileType}</strong> button below to open this{' '}
+                    {previewDoc.fileType} file locally.
+                  </p>
+                </div>
+              );
+            })()
+          ))}
       </Modal>
     </div>
   );

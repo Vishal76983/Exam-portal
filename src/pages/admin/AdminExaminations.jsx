@@ -198,7 +198,8 @@ export default function AdminExaminations({
                       <td>
                         <div className="cell-strong">{exam.name}</div>
                         <div className="cell-sub">
-                          {exam.id} &bull; {exam.subjectCode || subject?.code || ''}
+                          {exam.id} &bull; {exam.subjectCode || subject?.code || ''} &bull;{' '}
+                          {exam.testFormat || 'Descriptive & Objective'}
                         </div>
                       </td>
                       <td>

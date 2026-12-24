@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   Calendar,
@@ -19,15 +19,43 @@ import ErrorState from '../../components/common/ErrorState';
 import { CardGridSkeleton } from '../../components/common/SkeletonLoader';
 import { formatDate, formatDateTime } from '../../utils/formatters';
 
-const EXAM_TABS = ['All', 'Available', 'Upcoming', 'Completed'];
+const EXAM_TABS = ['All', 'Descriptive', 'Objective', 'Available', 'Upcoming', 'Completed'];
+
+function getExamFormat(exam) {
+  if (exam?.testFormat) return exam.testFormat;
+  const qs = exam?.questions || [];
+  if (qs.length > 0) {
+    const hasDesc = qs.some((q) => q.type === 'descriptive');
+    const hasObj = qs.some((q) => q.type !== 'descriptive');
+    if (hasDesc && hasObj) return 'Descriptive & Objective';
+    if (hasDesc) return 'Descriptive';
+    return 'Objective';
+  }
+  return 'Descriptive & Objective';
+}
+
+function getFormatBadgeVariant(format) {
+  if (format === 'Descriptive') return 'amber';
+  if (format === 'Objective') return 'blue';
+  return 'navy';
+}
 
 export default function ExamsPage() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [exams, setExams] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [tab, setTab] = useState('All');
+  const [tab, setTab] = useState(
+    searchParams.get('format') === 'descriptive' ? 'Descriptive' : 'All'
+  );
   const [instructionExam, setInstructionExam] = useState(null);
+
+  useEffect(() => {
+    if (searchParams.get('format') === 'descriptive') {
+      setTab('Descriptive');
+    }
+  }, [searchParams]);
 
   const loadExams = async () => {
     setLoading(true);
@@ -47,8 +75,26 @@ export default function ExamsPage() {
   }, []);
 
   const filtered = useMemo(() => {
-    return tab === 'All' ? exams : exams.filter((e) => e.status === tab);
+    if (tab === 'All') return exams;
+    if (tab === 'Descriptive') {
+      return exams.filter((e) => getExamFormat(e).includes('Descriptive'));
+    }
+    if (tab === 'Objective') {
+      return exams.filter((e) => getExamFormat(e).includes('Objective'));
+    }
+    return exams.filter((e) => e.status === tab);
   }, [exams, tab]);
+
+  const getTabCount = (t) => {
+    if (t === 'All') return exams.length;
+    if (t === 'Descriptive') {
+      return exams.filter((e) => getExamFormat(e).includes('Descriptive')).length;
+    }
+    if (t === 'Objective') {
+      return exams.filter((e) => getExamFormat(e).includes('Objective')).length;
+    }
+    return exams.filter((e) => e.status === t).length;
+  };
 
   const statusVariant = (status) => {
     if (status === 'Available') return 'purple';
@@ -65,7 +111,7 @@ export default function ExamsPage() {
         <div>
           <h1 className="text-2xl font-bold text-navy">Online Examinations</h1>
           <p className="text-sm text-slate-500 mt-0.5">
-            Available assessments, upcoming exam schedules, and attempt history
+            Assessments include Descriptive, Objective, and Combined (Descriptive &amp; Objective) examinations
           </p>
         </div>
 
@@ -74,13 +120,20 @@ export default function ExamsPage() {
             <button
               key={t}
               type="button"
-              onClick={() => setTab(t)}
+              onClick={() => {
+                setTab(t);
+                if (t === 'Descriptive') {
+                  setSearchParams({ format: 'descriptive' });
+                } else {
+                  setSearchParams({});
+                }
+              }}
               className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${tab === t
                   ? 'bg-brand text-white border-brand shadow-sm'
                   : 'bg-white text-navy border-slate-200 hover:bg-ice-soft/60'
                 }`}
             >
-              {t} ({t === 'All' ? exams.length : exams.filter((e) => e.status === t).length})
+              {t} ({getTabCount(t)})
             </button>
           ))}
         </div>
@@ -100,6 +153,7 @@ export default function ExamsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {filtered.map((exam) => {
             const course = COURSES.find((c) => c.id === exam.courseId);
+            const examFormat = getExamFormat(exam);
             const canAttempt =
               exam.status === 'Available' && exam.attemptsUsed < exam.allowedAttempts;
 
@@ -113,7 +167,12 @@ export default function ExamsPage() {
                     <span className="text-xs font-bold text-brand">
                       {course?.code}
                     </span>
-                    <Badge variant={statusVariant(exam.status)}>{exam.status}</Badge>
+                    <div className="flex items-center flex-wrap justify-end gap-1.5">
+                      <Badge variant={getFormatBadgeVariant(examFormat)}>
+                        {examFormat}
+                      </Badge>
+                      <Badge variant={statusVariant(exam.status)}>{exam.status}</Badge>
+                    </div>
                   </div>
 
                   <h3 className="font-bold text-base text-navy mt-2 line-clamp-2">
@@ -133,7 +192,11 @@ export default function ExamsPage() {
                       </span>
                     </p>
                     <div className="flex items-center justify-between pt-1 border-t border-slate-200/70">
+                      <span>Type: <strong>{examFormat}</strong></span>
                       <span>Max Marks: {exam.maximumMarks}</span>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] text-slate-500">
+                      <span>Questions: {exam.questions?.length || 0}</span>
                       <span>
                         Attempts: {exam.attemptsUsed}/{exam.allowedAttempts}
                       </span>
@@ -225,6 +288,13 @@ export default function ExamsPage() {
       >
         {instructionExam && (
           <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-surface-bg border border-slate-200/80 text-xs">
+              <span className="font-semibold text-slate-600">Examination Pattern</span>
+              <Badge variant={getFormatBadgeVariant(getExamFormat(instructionExam))}>
+                {getExamFormat(instructionExam)}
+              </Badge>
+            </div>
+
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-ice-soft/50 border border-ice text-center">
               <div>
                 <p className="text-[11px] text-slate-500">Duration</p>
@@ -258,6 +328,13 @@ export default function ExamsPage() {
                 Important Guidelines
               </h4>
               <ul className="space-y-2 text-xs text-slate-600 list-disc pl-5">
+                <li>
+                  <strong>Exam Format:</strong> This examination is <strong>{getExamFormat(instructionExam)}</strong> ({getExamFormat(instructionExam) === 'Descriptive'
+                    ? 'long-form written answers'
+                    : getExamFormat(instructionExam) === 'Objective'
+                    ? 'MCQ, multiple-select, true/false & short objective items'
+                    : 'both Objective questions and Descriptive written questions'}).
+                </li>
                 {instructionExam.instructions?.map((line, i) => (
                   <li key={i}>{line}</li>
                 ))}

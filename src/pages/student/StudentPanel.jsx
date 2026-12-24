@@ -47,11 +47,12 @@ export default function StudentPanel({
     }
 
     return {
-      id: 'stu-101',
+      id: activeSession?.studentProfileId || 'stu-101',
       studentId: matchedStudent?.id || targetId,
       name: matchedStudent?.name || activeSession?.name,
       ...(matchedStudent?.email ? { email: matchedStudent.email } : {}),
       ...(matchedStudent?.batch ? { batch: matchedStudent.batch } : {}),
+      ...(activeSession?.token ? { token: activeSession.token } : {}),
       role: 'STUDENT'
     };
   }, [authenticatedStudentId, session, student, user]);

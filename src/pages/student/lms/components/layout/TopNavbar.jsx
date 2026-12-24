@@ -13,16 +13,16 @@ import {
   User,
   BookOpen,
   PlayCircle,
-  ClipboardList,
   FileText,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
 import { useTheme } from '../../context/ThemeContext';
-import { COURSES, LECTURES, STUDY_MATERIALS, ASSIGNMENTS } from '../../data/mockData';
+import { COURSES, LECTURES, STUDY_MATERIALS, EXAMS } from '../../data/mockData';
 import { getRelativeTime } from '../../utils/formatters';
-import { resetAllDemoData } from '../../utils/storage';
+import { IS_DEMO_MODE, apiPost } from '../../services/apiClient';
+import { STORAGE_KEYS, loadFromStorage, resetAllDemoData, saveToStorage } from '../../utils/storage';
 import ConfirmDialog from '../common/ConfirmDialog';
 
 export default function TopNavbar({ onOpenMobileMenu }) {
@@ -85,16 +85,16 @@ export default function TopNavbar({ onOpenMobileMenu }) {
         })
       );
 
-    ASSIGNMENTS.filter((a) => a.title.toLowerCase().includes(q))
+    EXAMS.filter((e) => e.title.toLowerCase().includes(q))
       .slice(0, 2)
-      .forEach((a) =>
+      .forEach((e) =>
         results.push({
-          id: a.id,
-          type: 'Assignment',
-          title: a.title,
-          sub: a.status,
-          to: `/assignments?id=${a.id}`,
-          icon: ClipboardList,
+          id: e.id,
+          type: e.testFormat === 'Descriptive' ? 'Descriptive Test' : 'Exam',
+          title: e.title,
+          sub: e.status,
+          to: `/exams${e.testFormat === 'Descriptive' ? '?format=descriptive' : ''}`,
+          icon: FileText,
         })
       );
 
@@ -121,11 +121,22 @@ export default function TopNavbar({ onOpenMobileMenu }) {
     navigate('/dashboard');
   };
 
-  const handleResetDemo = () => {
-    resetAllDemoData();
-    setResetConfirm(false);
-    toast.success('Demo data reset to initial state.');
-    window.location.reload();
+  const handleResetDemo = async () => {
+    try {
+      if (!IS_DEMO_MODE) {
+        await apiPost('/demo/reset');
+      }
+      const existingAuth = loadFromStorage(STORAGE_KEYS.AUTH_SESSION, null);
+      resetAllDemoData();
+      if (existingAuth) {
+        saveToStorage(STORAGE_KEYS.AUTH_SESSION, existingAuth);
+      }
+      setResetConfirm(false);
+      toast.success('Demo data reset to initial state.');
+      window.location.reload();
+    } catch (err) {
+      toast.error(err.message || 'Unable to reset demo data.');
+    }
   };
 
   return (
@@ -156,7 +167,7 @@ export default function TopNavbar({ onOpenMobileMenu }) {
                 setSearchOpen(true);
               }}
               onFocus={() => setSearchOpen(true)}
-              placeholder="Search courses, lectures, notes, assignments..."
+              placeholder="Search courses, lectures, notes, exams..."
               aria-label="Global search"
               className="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-bg border border-slate-200/80 text-sm text-navy placeholder:text-slate-400 focus:bg-white focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 transition-all"
             />
@@ -409,7 +420,7 @@ export default function TopNavbar({ onOpenMobileMenu }) {
         onClose={() => setResetConfirm(false)}
         onConfirm={handleResetDemo}
         title="Reset Demo Workspace"
-        message="This restores all courses, lecture progress, assignment submissions, exams, notifications, and doubts back to default sample records."
+        message="This restores all courses, lecture progress, exams, results, notifications, and doubts back to default sample records."
         confirmText="Reset Data"
         variant="danger"
       />

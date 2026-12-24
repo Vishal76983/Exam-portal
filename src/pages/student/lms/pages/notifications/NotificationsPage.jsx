@@ -13,11 +13,9 @@ const CATEGORIES = [
   'All',
   'Lecture',
   'Material',
-  'Assignment',
   'Exam',
   'Result',
   'Viva',
-  'Certificate',
   'Doubt',
   'Feedback',
 ];

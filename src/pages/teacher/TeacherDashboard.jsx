@@ -12,7 +12,9 @@ export default function TeacherDashboard({ state, navigateTo, onSelectCourse }) 
     assignedCourses: state.courses.length,
     totalStudents: state.courses.reduce((sum, c) => sum + (c.enrolledStudentsCount || 0), 0),
     todaysLectures: 3,
-    pendingAssignments: 8
+    scheduledExams: state.examinations.filter(
+      (e) => e.status === 'Scheduled' || e.approvalStatus === 'Pending Admin Approval'
+    ).length
   };
   const todaysSchedule = dash.todaysSchedule || [];
   const pendingTasks = dash.pendingTasks || [];
@@ -29,7 +31,15 @@ export default function TeacherDashboard({ state, navigateTo, onSelectCourse }) 
     { label: 'Assigned Courses', value: summary.assignedCourses, Icon: BookOpenIcon },
     { label: 'Total Students', value: summary.totalStudents, Icon: UsersIcon },
     { label: "Today's Lectures", value: summary.todaysLectures, Icon: ClipboardListIcon },
-    { label: 'Pending Assignments', value: summary.pendingAssignments, Icon: SquareCheckIcon }
+    {
+      label: 'Scheduled Exams',
+      value:
+        summary.scheduledExams ??
+        state.examinations.filter(
+          (e) => e.status === 'Scheduled' || e.approvalStatus === 'Pending Admin Approval'
+        ).length,
+      Icon: SquareCheckIcon
+    }
   ];
 
   return (

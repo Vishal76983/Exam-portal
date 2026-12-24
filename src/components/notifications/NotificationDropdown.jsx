@@ -1,17 +1,11 @@
 import {
-  AwardIcon,
   BellIcon,
   CalendarIcon,
-  ClipboardListIcon,
   GraduationCapIcon,
   LayersIcon
 } from '../common/Icons.jsx';
 
 const TYPE_CONFIG = {
-  assignment: {
-    Icon: ClipboardListIcon,
-    toneClass: 'is-assignment'
-  },
   schedule: {
     Icon: CalendarIcon,
     toneClass: 'is-schedule'
@@ -23,10 +17,6 @@ const TYPE_CONFIG = {
   result: {
     Icon: GraduationCapIcon,
     toneClass: 'is-result'
-  },
-  certificate: {
-    Icon: AwardIcon,
-    toneClass: 'is-certificate'
   },
   announcement: {
     Icon: BellIcon,

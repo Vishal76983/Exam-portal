@@ -6,18 +6,6 @@ function classifyNotification(item, role = 'teacher') {
   const titleCat = `${item?.category || ''} ${item?.title || ''}`.toLowerCase();
   const fullText = `${titleCat} ${item?.message || ''}`.toLowerCase();
 
-  if (fullText.includes('assignment') || fullText.includes('submission')) {
-    return {
-      type: 'assignment',
-      targetSection: role === 'teacher' ? 'assignments' : 'notifications'
-    };
-  }
-  if (fullText.includes('certificate')) {
-    return {
-      type: 'certificate',
-      targetSection: role === 'teacher' ? 'certificates' : 'certificates'
-    };
-  }
   if (fullText.includes('result') || fullText.includes('grade')) {
     return {
       type: 'result',

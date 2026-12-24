@@ -230,6 +230,7 @@
     {
       id: 'EXM-401',
       name: 'Data Science – Mid-Semester Examination',
+      testFormat: 'Descriptive & Objective',
       courseId: 'CRS-101',
       subjectId: 'SUB-DS101',
       subjectCode: 'DS101',
@@ -285,6 +286,7 @@
     {
       id: 'EXM-411',
       name: 'Data Science – Live Unit Assessment',
+      testFormat: 'Objective',
       courseId: 'CRS-101',
       subjectId: 'SUB-DS101',
       subjectCode: 'DS101',
@@ -328,6 +330,32 @@
       approvalStatus: 'Approved',
       status: 'Scheduled',
       adminRemarks: 'Approved and scheduled on student dashboard.',
+      retestStudents: [],
+      resultStatus: 'Draft',
+      approvalHistory: []
+    },
+    {
+      id: 'EXM-415',
+      name: 'Data Science – Descriptive Theory & Case Study Test',
+      testFormat: 'Descriptive',
+      courseId: 'CRS-101',
+      subjectId: 'SUB-DS101',
+      subjectCode: 'DS101',
+      batch: 'DS-01',
+      assignedTeacherId: 'TCH-2026-0412',
+      assignedTeacherName: 'Dr. Ananya Sharma',
+      academicSession: '2026–27',
+      date: TODAY,
+      startTime: '11:00',
+      endTime: '12:30',
+      time: '11:00 AM – 12:30 PM',
+      totalMarks: 50,
+      passingMarks: 20,
+      instructions: 'Long-form descriptive examination covering hypothesis testing, feature engineering, and model interpretability.',
+      questionPaperName: 'DS101_Descriptive_Test_QP.pdf',
+      approvalStatus: 'Approved',
+      status: 'Scheduled',
+      adminRemarks: 'Approved descriptive examination.',
       retestStudents: [],
       resultStatus: 'Draft',
       approvalHistory: []
@@ -678,7 +706,7 @@
         assignedCourses: 4,
         totalStudents: 120,
         todaysLectures: 3,
-        pendingAssignments: 8
+        scheduledExams: 4
       },
       todaysSchedule: [
         { subject: 'Data Analysis', course: 'Data Science', batch: 'DS-01', time: '10:00 AM', status: 'Upcoming' },
@@ -686,10 +714,9 @@
         { subject: 'Python', course: 'Data Science', batch: 'DS-01', time: '02:00 PM', status: 'Upcoming' }
       ],
       pendingTasks: [
-        { id: 'PT-1', label: '8 assignments waiting for evaluation.', status: 'Pending', indicator: 'amber', section: 'assignments' },
+        { id: 'PT-1', label: '2 descriptive tests awaiting evaluation.', status: 'Pending', indicator: 'amber', section: 'examinations' },
         { id: 'PT-2', label: '2 examination results waiting for submission.', status: 'Due Soon', indicator: 'amber', section: 'results' },
-        { id: 'PT-3', label: '3 upcoming lectures.', status: 'Today', indicator: 'blue', section: 'lectures' },
-        { id: 'PT-4', label: '2 certificate requests.', status: 'Awaiting', indicator: 'slate', section: 'certificates' }
+        { id: 'PT-3', label: '3 upcoming lectures.', status: 'Today', indicator: 'blue', section: 'lectures' }
       ]
     },
 
@@ -856,57 +883,6 @@
       }
     ],
 
-    assignments: [
-      {
-        id: 'ASG-301',
-        subjectId: 'SUB-DS101',
-        batch: 'DS-01',
-        title: 'Exploratory Data Analysis on Retail Cohort Dataset',
-        instructions: 'Perform missing-value imputation, outlier detection, and statistical summary tables in a structured report.',
-        attachmentName: 'DS101_EDA_Assignment_Spec.pdf',
-        dueDate: '2026-12-14T23:59',
-        maxMarks: 25,
-        status: 'Active',
-        submissions: [
-          { studentId: 'STU2026001', submittedAt: '2026-12-07 16:40', fileName: 'Aarav_DS101_EDA.pdf', marks: null, feedback: '', status: 'Pending Evaluation' },
-          { studentId: 'STU2026002', submittedAt: '2026-12-07 18:15', fileName: 'Priya_DS101_EDA.pdf', marks: 24, feedback: 'Clear distribution summary and thorough statistical reasoning.', status: 'Evaluated' },
-          { studentId: 'STU2026003', submittedAt: '2026-12-08 10:05', fileName: 'Rohan_DS101_EDA.pdf', marks: null, feedback: '', status: 'Pending Evaluation' },
-          { studentId: 'STU2026004', submittedAt: '2026-12-08 14:22', fileName: 'Sneha_DS101_EDA.pdf', marks: null, feedback: '', status: 'Pending Evaluation' }
-        ]
-      },
-      {
-        id: 'ASG-302',
-        subjectId: 'SUB-WD102',
-        batch: 'WD-02',
-        title: 'Responsive Client-Server Validation Prototype',
-        instructions: 'Build an accessible split-screen login prototype with Vanilla JS validation and error banners.',
-        attachmentName: 'WD102_Lab_Task.docx',
-        dueDate: '2026-12-16T18:00',
-        maxMarks: 20,
-        status: 'Active',
-        submissions: [
-          { studentId: 'STU2026101', submittedAt: '2026-12-08 09:50', fileName: 'Ishita_WD102_Task.zip', marks: null, feedback: '', status: 'Pending Evaluation' },
-          { studentId: 'STU2026102', submittedAt: '2026-12-08 20:10', fileName: 'Devansh_WD102_Task.pdf', marks: 17, feedback: 'Clean layout; refine aria-live error announcements.', status: 'Evaluated' }
-        ]
-      },
-      {
-        id: 'ASG-303',
-        subjectId: 'SUB-PY101',
-        batch: 'PY-01',
-        title: 'Python Log Parser & CLI Reporting Utility',
-        instructions: 'Parse CSV/JSON logs using Python standard library modules and output formatted summary statistics.',
-        attachmentName: 'PY101_CLI_Guide.pdf',
-        dueDate: '2026-12-04T23:59',
-        maxMarks: 20,
-        status: 'Closed',
-        submissions: [
-          { studentId: 'STU2026201', submittedAt: '2026-12-03 19:30', fileName: 'Tanvi_LogParser.pdf', marks: 19, feedback: 'Clean modular functions and strong error handling.', status: 'Evaluated' },
-          { studentId: 'STU2026202', submittedAt: '2026-12-04 15:10', fileName: 'Arjun_LogParser.pdf', marks: 16, feedback: 'Good logic; add edge-case unit tests.', status: 'Evaluated' },
-          { studentId: 'STU2026203', submittedAt: '2026-12-04 21:05', fileName: 'Meera_LogParser.pdf', marks: 20, feedback: 'Exemplary CLI design and documentation.', status: 'Evaluated' }
-        ]
-      }
-    ],
-
     erpExaminations: ERP_EXAMINATIONS_CATALOG,
     examinations: getAssignedExaminations(ERP_EXAMINATIONS_CATALOG, LOGGED_IN_TEACHER_ID),
 
@@ -1055,369 +1031,12 @@
       ]
     },
 
-    // Demo certificate recommendations across all courses, faculty, batches, and statuses
-    certificates: [
-      {
-        id: 'CERT-501',
-        studentId: 'STU2026203',
-        courseId: 'CRS-104',
-        subjectId: 'SUB-PY101',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Academic Merit Certificate',
-        remarks: 'Scored 96% in Unit Evaluation I with 93% attendance in Python Programming.',
-        requestedAt: '2026-11-25',
-        status: 'Issued',
-        certificateNumber: 'SLT-2026-PY-019',
-        issuedAt: '2026-11-28',
-        issuedBy: 'Dr. Arvind Kulkarni',
-        authorizedSignatory: 'Dr. Arvind Kulkarni',
-        institutionName: 'StreamLine Tech Institute of Technology',
-        academicSession: '2026–27'
-      },
-      {
-        id: 'CERT-502',
-        studentId: 'STU2026002',
-        courseId: 'CRS-101',
-        subjectId: 'SUB-DS101',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Subject Excellence Certificate',
-        remarks: 'Consistent top score across Data Science EDA assignments and 96% attendance.',
-        requestedAt: '2026-12-05',
-        status: 'Pending Admin Approval',
-        certificateNumber: ''
-      },
-      {
-        id: 'CERT-503',
-        studentId: 'STU2026101',
-        courseId: 'CRS-102',
-        subjectId: 'SUB-WD101',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Course Completion Certificate',
-        remarks: 'Completed all responsive web design labs and practical evaluations with 94% attendance.',
-        requestedAt: '2026-12-06',
-        status: 'Approved',
-        certificateNumber: '',
-        adminRemarks: 'Verified by Examination Cell; ready for certificate generation.'
-      },
-      {
-        id: 'CERT-504',
-        studentId: 'STU2026005',
-        courseId: 'CRS-101',
-        subjectId: 'SUB-DS101',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Academic Merit Certificate',
-        remarks: 'Recommended based on lab participation.',
-        requestedAt: '2026-12-03',
-        status: 'Rejected',
-        certificateNumber: '',
-        adminRemarks: 'Attendance (74%) and mid-semester score fall below the 80% merit requirement.'
-      },
-      {
-        id: 'CERT-505',
-        studentId: 'STU2026001',
-        courseId: 'CRS-101',
-        subjectId: 'SUB-DS102',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Practical Project Distinction',
-        remarks: 'Delivered exemplary Python cohort pipeline and achieved 90% in DS102 practicals.',
-        requestedAt: '2026-11-30',
-        status: 'Issued',
-        certificateNumber: 'SLT-2026-DS-011',
-        issuedAt: '2026-12-02',
-        issuedBy: 'Dr. Arvind Kulkarni',
-        authorizedSignatory: 'Dr. Arvind Kulkarni',
-        institutionName: 'StreamLine Tech Institute of Technology',
-        academicSession: '2026–27'
-      },
-      {
-        id: 'CERT-506',
-        studentId: 'STU2026301',
-        courseId: 'CRS-103',
-        subjectId: 'SUB-FSD101',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Academic Merit Certificate',
-        remarks: 'Highest capstone API architecture grade (95%) with 97% session attendance.',
-        requestedAt: '2026-12-01',
-        status: 'Issued',
-        certificateNumber: 'SLT-2026-FSD-004',
-        issuedAt: '2026-12-04',
-        issuedBy: 'Dr. Arvind Kulkarni',
-        authorizedSignatory: 'Dr. Arvind Kulkarni',
-        institutionName: 'StreamLine Tech Institute of Technology',
-        academicSession: '2026–27'
-      },
-      {
-        id: 'CERT-507',
-        studentId: 'STU2026008',
-        courseId: 'CRS-101',
-        subjectId: 'SUB-DS101',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Subject Excellence Certificate',
-        remarks: 'Ranked top 3 in DS101 mid-semester hypothesis modeling assessment.',
-        requestedAt: '2026-12-07',
-        status: 'Certificate Generated',
-        certificateNumber: 'SLT-2026-DS101-0507',
-        adminRemarks: 'Draft PDF generated; pending final issuance check.'
-      },
-      {
-        id: 'CERT-508',
-        studentId: 'STU2026201',
-        courseId: 'CRS-104',
-        subjectId: 'SUB-PY102',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Subject Excellence Certificate',
-        remarks: 'Built automated unit-testing suite and scored 95% attendance in PY-01.',
-        requestedAt: '2026-12-07',
-        status: 'Certificate Generated',
-        certificateNumber: 'SLT-2026-PY102-0508',
-        adminRemarks: 'Certificate PDF prepared for Admin release.'
-      },
-      {
-        id: 'CERT-509',
-        studentId: 'STU2026108',
-        courseId: 'CRS-102',
-        subjectId: 'SUB-WD102',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Practical Project Distinction',
-        remarks: 'Outstanding accessible JavaScript DOM project and 93% attendance.',
-        requestedAt: '2026-12-08',
-        status: 'Pending Admin Approval',
-        certificateNumber: ''
-      },
-      {
-        id: 'CERT-510',
-        studentId: 'STU2026305',
-        courseId: 'CRS-103',
-        subjectId: 'SUB-FSD102',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Course Completion Certificate',
-        remarks: 'Completed full backend deployment lab series with 95% attendance.',
-        requestedAt: '2026-12-08',
-        status: 'Approved',
-        certificateNumber: '',
-        adminRemarks: 'Approved for Course Completion Certificate generation.'
-      },
-      {
-        id: 'CERT-511',
-        studentId: 'STU2026206',
-        courseId: 'CRS-104',
-        subjectId: 'SUB-PY101',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Course Completion Certificate',
-        remarks: 'Submitted practical workbook late; attendance at 76%.',
-        requestedAt: '2026-12-04',
-        status: 'Rejected',
-        certificateNumber: '',
-        adminRemarks: 'Attendance below 80% minimum eligibility requirement.'
-      },
-      {
-        id: 'CERT-512',
-        studentId: 'STU2026501',
-        courseId: 'CRS-105',
-        subjectId: 'SUB-JAVA101',
-        teacherId: 'TCH-2026-0218',
-        teacherName: 'Prof. Meenakshi Iyer',
-        certificateType: 'Academic Merit Certificate',
-        remarks: 'Top rank in Core Java OOP practicals with 93% attendance in JAVA-01.',
-        requestedAt: '2026-11-29',
-        status: 'Issued',
-        certificateNumber: 'SLT-2026-JAVA-008',
-        issuedAt: '2026-12-03',
-        issuedBy: 'Dr. Arvind Kulkarni',
-        authorizedSignatory: 'Dr. Arvind Kulkarni',
-        institutionName: 'StreamLine Tech Institute of Technology',
-        academicSession: '2026–27'
-      },
-      {
-        id: 'CERT-513',
-        studentId: 'STU2026503',
-        courseId: 'CRS-105',
-        subjectId: 'SUB-JAVA102',
-        teacherId: 'TCH-2026-0218',
-        teacherName: 'Prof. Meenakshi Iyer',
-        certificateType: 'Subject Excellence Certificate',
-        remarks: 'Demonstrated mastery in Java Streams and JDBC database connectivity (95% attendance).',
-        requestedAt: '2026-12-06',
-        status: 'Pending Admin Approval',
-        certificateNumber: ''
-      },
-      {
-        id: 'CERT-514',
-        studentId: 'STU2026504',
-        courseId: 'CRS-105',
-        subjectId: 'SUB-JAVA101',
-        teacherId: 'TCH-2026-0218',
-        teacherName: 'Prof. Meenakshi Iyer',
-        certificateType: 'Course Completion Certificate',
-        remarks: 'Completed all enterprise OOP design assessments with 89% attendance.',
-        requestedAt: '2026-12-07',
-        status: 'Approved',
-        certificateNumber: '',
-        adminRemarks: 'Eligible and approved for certificate generation.'
-      },
-      {
-        id: 'CERT-515',
-        studentId: 'STU2026602',
-        courseId: 'CRS-106',
-        subjectId: 'SUB-AIML101',
-        teacherId: 'TCH-2026-0309',
-        teacherName: 'Prof. Vikram Deshmukh',
-        certificateType: 'Academic Merit Certificate',
-        remarks: 'Achieved 96% attendance and highest F1-score in supervised ML benchmark.',
-        requestedAt: '2026-12-05',
-        status: 'Certificate Generated',
-        certificateNumber: 'SLT-2026-AIML101-0515',
-        adminRemarks: 'Generated certificate preview awaiting final sign-off.'
-      },
-      {
-        id: 'CERT-516',
-        studentId: 'STU2026601',
-        courseId: 'CRS-106',
-        subjectId: 'SUB-AIML102',
-        teacherId: 'TCH-2026-0309',
-        teacherName: 'Prof. Vikram Deshmukh',
-        certificateType: 'Practical Project Distinction',
-        remarks: 'Delivered end-to-end neural network evaluation pipeline with 91% attendance.',
-        requestedAt: '2026-12-08',
-        status: 'Pending Admin Approval',
-        certificateNumber: ''
-      },
-      {
-        id: 'CERT-517',
-        studentId: 'STU2026701',
-        courseId: 'CRS-107',
-        subjectId: 'SUB-CS101',
-        teacherId: 'TCH-2026-0514',
-        teacherName: 'Dr. Rajesh Nair',
-        certificateType: 'Subject Excellence Certificate',
-        remarks: 'Ranked 1st in Cryptography & Network Security lab audit (90% attendance).',
-        requestedAt: '2026-12-07',
-        status: 'Pending Admin Approval',
-        certificateNumber: ''
-      },
-      {
-        id: 'CERT-518',
-        studentId: 'STU2026703',
-        courseId: 'CRS-107',
-        subjectId: 'SUB-CS102',
-        teacherId: 'TCH-2026-0514',
-        teacherName: 'Dr. Rajesh Nair',
-        certificateType: 'Course Completion Certificate',
-        remarks: 'Submitted OWASP assessment report.',
-        requestedAt: '2026-12-02',
-        status: 'Rejected',
-        certificateNumber: '',
-        adminRemarks: 'Attendance recorded at 72%; minimum 80% required for certification.'
-      },
-      {
-        id: 'CERT-519',
-        studentId: 'STU2026801',
-        courseId: 'CRS-108',
-        subjectId: 'SUB-CL401',
-        teacherId: 'TCH-2026-0309',
-        teacherName: 'Prof. Vikram Deshmukh',
-        certificateType: 'Course Completion Certificate',
-        remarks: 'Successfully deployed multi-container cloud cluster with 92% attendance.',
-        requestedAt: '2026-11-27',
-        status: 'Issued',
-        certificateNumber: 'SLT-2026-CLD-014',
-        issuedAt: '2026-12-01',
-        issuedBy: 'Dr. Arvind Kulkarni',
-        authorizedSignatory: 'Dr. Arvind Kulkarni',
-        institutionName: 'StreamLine Tech Institute of Technology',
-        academicSession: '2026–27'
-      },
-      {
-        id: 'CERT-520',
-        studentId: 'STU2026803',
-        courseId: 'CRS-108',
-        subjectId: 'SUB-CL402',
-        teacherId: 'TCH-2026-0309',
-        teacherName: 'Prof. Vikram Deshmukh',
-        certificateType: 'Subject Excellence Certificate',
-        remarks: 'Built automated CI/CD Kubernetes workflow with 94% attendance.',
-        requestedAt: '2026-12-06',
-        status: 'Approved',
-        certificateNumber: '',
-        adminRemarks: 'Verified by Admin; ready to generate PDF.'
-      },
-      {
-        id: 'CERT-521',
-        studentId: 'STU2026951',
-        courseId: 'CRS-109',
-        subjectId: 'SUB-MB301',
-        teacherId: 'TCH-2026-0218',
-        teacherName: 'Prof. Meenakshi Iyer',
-        certificateType: 'Practical Project Distinction',
-        remarks: 'Built responsive offline-first mobile application (91% attendance).',
-        requestedAt: '2026-12-09',
-        status: 'Pending Admin Approval',
-        certificateNumber: ''
-      },
-      {
-        id: 'CERT-522',
-        studentId: 'STU2026962',
-        courseId: 'CRS-110',
-        subjectId: 'SUB-UX101',
-        teacherId: 'TCH-2026-0602',
-        teacherName: 'Ms. Kavya Kulkarni',
-        certificateType: 'Academic Merit Certificate',
-        remarks: 'Recommended after mid-term wireframe critique.',
-        requestedAt: '2026-12-01',
-        status: 'Rejected',
-        certificateNumber: '',
-        adminRemarks: 'Student attendance (75%) does not satisfy certification threshold.'
-      },
-      {
-        id: 'CERT-523',
-        studentId: 'STU2026901',
-        courseId: 'CRS-112',
-        subjectId: 'SUB-DB101',
-        teacherId: 'TCH-2026-0514',
-        teacherName: 'Dr. Rajesh Nair',
-        certificateType: 'Subject Excellence Certificate',
-        remarks: 'Zero-defect SQL indexing & ACID transaction benchmark (94% attendance).',
-        requestedAt: '2026-11-26',
-        status: 'Issued',
-        certificateNumber: 'SLT-2026-DB-022',
-        issuedAt: '2026-11-30',
-        issuedBy: 'Dr. Arvind Kulkarni',
-        authorizedSignatory: 'Dr. Arvind Kulkarni',
-        institutionName: 'StreamLine Tech Institute of Technology',
-        academicSession: '2026–27'
-      },
-      {
-        id: 'CERT-524',
-        studentId: 'STU2026110',
-        courseId: 'CRS-102',
-        subjectId: 'SUB-WD102',
-        teacherId: 'TCH-2026-0412',
-        teacherName: 'Dr. Ananya Sharma',
-        certificateType: 'Subject Excellence Certificate',
-        remarks: 'Achieved 97% attendance and highest DOM scripting lab average in WD-02.',
-        requestedAt: '2026-12-09',
-        status: 'Pending Admin Approval',
-        certificateNumber: ''
-      }
-    ],
-
     notifications: [
       {
         id: 'NOTIF-1',
         category: 'Student Submission',
-        title: 'New student assignment submitted.',
-        message: 'Sneha Verma (DS-01) submitted Exploratory Data Analysis on Retail Cohort Dataset.',
+        title: 'Descriptive test submission received.',
+        message: 'Sneha Verma (DS-01) submitted Data Science Descriptive Theory & Case Study Test.',
         time: '1 hour ago',
         read: false
       },
@@ -1435,14 +1054,6 @@
         title: 'New batch assigned.',
         message: 'Batch FSD-01 (Full Stack Development) has been synced to your faculty timetable.',
         time: 'Yesterday',
-        read: true
-      },
-      {
-        id: 'NOTIF-4',
-        category: 'Certificate Update',
-        title: 'Certificate request received.',
-        message: 'Merit certificate recommendation logged for Priya Nair (DS-01).',
-        time: '2 days ago',
         read: true
       }
     ]
@@ -1566,11 +1177,34 @@
     return hydrateTeacherScope(clone(INITIAL_DATA));
   }
 
-  function saveState(state) {
+  function saveState(state, syncRemote = true) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (syncRemote && typeof window !== 'undefined' && typeof fetch === 'function') {
+        fetch('/api/erp/state', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        }).catch(() => {});
+      }
     } catch {
       // Ignore storage quota/restriction errors
+    }
+  }
+
+  async function syncStateFromBackend() {
+    try {
+      const res = await fetch('/api/erp/state', {
+        headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) return null;
+      const remote = await res.json();
+      if (!remote || typeof remote !== 'object') return null;
+      const hydrated = hydrateTeacherScope(remote);
+      saveState(hydrated, false);
+      return hydrated;
+    } catch {
+      return null;
     }
   }
 
@@ -1663,10 +1297,8 @@
       profile: '/api/erp/teacher/profile',
       lectures: '/api/erp/teacher/lectures',
       materials: '/api/erp/teacher/materials',
-      assignments: '/api/erp/teacher/assignments',
       examinations: '/api/erp/teacher/examinations',
       submitResults: '/api/erp/teacher/results/submit',
-      certificates: '/api/erp/teacher/certificates/request',
       logout: '/api/erp/auth/logout'
     },
     getErpPortalUrl() {
@@ -1710,6 +1342,7 @@ export {
   syncExaminationLifecycle,
   loadState,
   saveState,
+  syncStateFromBackend,
   resetDemoState,
   getTeacherAccountInfo,
   fetchTeacherAccountInfo

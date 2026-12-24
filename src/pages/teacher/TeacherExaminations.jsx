@@ -27,6 +27,9 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
   const [endTime, setEndTime] = useState(existing?.endTime || '12:00');
   const [totalMarks, setTotalMarks] = useState(existing?.totalMarks || 50);
   const [passingMarks, setPassingMarks] = useState(existing?.passingMarks || 20);
+  const [testFormat, setTestFormat] = useState(
+    existing?.testFormat || 'Descriptive & Objective'
+  );
   const [instructions, setInstructions] = useState(existing?.instructions || '');
   const [qpFile, setQpFile] = useState(null);
 
@@ -82,6 +85,7 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
         time: formatTimeRange(startTime, endTime),
         totalMarks: Number(totalMarks),
         passingMarks: Number(passingMarks),
+        testFormat,
         instructions: instructions.trim(),
         questionPaperName,
         approvalStatus,
@@ -178,6 +182,23 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
             value={activeSub?.batch || ''}
             disabled
           />
+        </div>
+
+        <div className="form-group">
+          <label className="form-label" htmlFor="ef-format">
+            Examination Format
+          </label>
+          <select
+            id="ef-format"
+            className="form-select"
+            value={testFormat}
+            onChange={(e) => setTestFormat(e.target.value)}
+          >
+            <option value="Descriptive & Objective">Descriptive &amp; Objective</option>
+            <option value="Descriptive">Descriptive</option>
+            <option value="Objective">Objective</option>
+            <option value="Practical Assessment">Practical Assessment</option>
+          </select>
         </div>
 
         <div className="form-group">
@@ -552,6 +573,29 @@ export default function TeacherExaminations({
                       <tr key={ex.id}>
                         <td>
                           <strong>{ex.name}</strong>
+                          <span
+                            className="badge"
+                            style={{
+                              marginLeft: '8px',
+                              background:
+                                (ex.testFormat || '').startsWith('Descriptive') &&
+                                ex.testFormat !== 'Descriptive & Objective'
+                                  ? '#fff7ed'
+                                  : ex.testFormat === 'Objective'
+                                    ? '#e9f3fd'
+                                    : '#eef2ff',
+                              color:
+                                (ex.testFormat || '').startsWith('Descriptive') &&
+                                ex.testFormat !== 'Descriptive & Objective'
+                                  ? '#b45309'
+                                  : ex.testFormat === 'Objective'
+                                    ? '#1d4ed8'
+                                    : '#3730a3',
+                              fontSize: '0.7rem'
+                            }}
+                          >
+                            {ex.testFormat || 'Descriptive & Objective'}
+                          </span>
                           <br />
                           <small style={{ color: 'var(--text-muted)' }}>
                             {ex.instructions.slice(0, 68)}

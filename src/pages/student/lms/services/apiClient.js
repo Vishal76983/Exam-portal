@@ -17,9 +17,19 @@ export const apiClient = axios.create({
 
 apiClient.interceptors.request.use(
   (config) => {
-    const session = loadFromStorage(STORAGE_KEYS.AUTH_SESSION, null);
-    if (session?.token) {
-      config.headers.Authorization = `Bearer ${session.token}`;
+    let token = loadFromStorage(STORAGE_KEYS.AUTH_SESSION, null)?.token;
+    if (!token && typeof sessionStorage !== 'undefined') {
+      try {
+        const erpSession = JSON.parse(
+          sessionStorage.getItem('streamline_auth_session') || 'null'
+        );
+        token = erpSession?.token || null;
+      } catch {
+        // Ignore sessionStorage read errors
+      }
+    }
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },

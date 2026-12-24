@@ -11,6 +11,7 @@ import {
   TeacherERPService,
   loadState,
   saveState,
+  syncStateFromBackend,
   syncExaminationLifecycle
 } from '../../services/erpPortalService.js';
 import { getInitials } from '../../utils/formatters.js';
@@ -20,7 +21,6 @@ import StatusBadge from '../../components/common/StatusBadge.jsx';
 import { ConfirmDialog, Modal } from '../../components/common/Modal.jsx';
 import ToastContainer from '../../components/common/ToastContainer.jsx';
 import {
-  AwardIcon,
   BookOpenIcon,
   ClipboardListIcon,
   FileBarChartIcon,
@@ -36,10 +36,8 @@ import TeacherProfile from './TeacherProfile.jsx';
 import TeacherCourses from './TeacherCourses.jsx';
 import TeacherLectures from './TeacherLectures.jsx';
 import TeacherMaterials from './TeacherMaterials.jsx';
-import TeacherAssignments from './TeacherAssignments.jsx';
 import TeacherExaminations from './TeacherExaminations.jsx';
 import TeacherResults from './TeacherResults.jsx';
-import TeacherCertificates from './TeacherCertificates.jsx';
 import TeacherReports from './TeacherReports.jsx';
 
 const MENU_ITEMS = [
@@ -48,10 +46,8 @@ const MENU_ITEMS = [
   { id: 'courses', label: 'My Courses & Subjects', icon: BookOpenIcon },
   { id: 'lectures', label: 'Lecture Management', icon: PresentationIcon },
   { id: 'materials', label: 'Study Materials', icon: FolderOpenIcon },
-  { id: 'assignments', label: 'Assignment Management', icon: ClipboardListIcon },
   { id: 'examinations', label: 'Examination Management', icon: FileTextIcon },
   { id: 'results', label: 'Results & Grades', icon: SquareCheckIcon },
-  { id: 'certificates', label: 'Certificate Management', icon: AwardIcon },
   { id: 'reports', label: 'Reports', icon: FileBarChartIcon }
 ];
 
@@ -89,13 +85,20 @@ export default function TeacherPanel({ onNavigatePath }) {
   }, []);
 
   useEffect(() => {
+    let active = true;
+    syncStateFromBackend().then((remote) => {
+      if (active && remote) setState(remote);
+    });
     const onStorage = (e) => {
       if (!e.key || e.key === STORAGE_KEY) {
         setState(loadState());
       }
     };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    return () => {
+      active = false;
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
 
   const handleLogout = () => {
@@ -193,14 +196,10 @@ export default function TeacherPanel({ onNavigatePath }) {
         return <TeacherLectures {...commonProps} />;
       case 'materials':
         return <TeacherMaterials {...commonProps} />;
-      case 'assignments':
-        return <TeacherAssignments {...commonProps} />;
       case 'examinations':
         return <TeacherExaminations {...commonProps} />;
       case 'results':
         return <TeacherResults {...commonProps} />;
-      case 'certificates':
-        return <TeacherCertificates {...commonProps} />;
       case 'reports':
         return <TeacherReports {...commonProps} />;
       default:

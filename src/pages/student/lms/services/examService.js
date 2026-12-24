@@ -9,6 +9,25 @@ function getStoredExams() {
     saveToStorage(STORAGE_KEYS.EXAMS, EXAMS);
     return EXAMS;
   }
+  const defaultById = new Map(EXAMS.map((item) => [item.id, item]));
+  const storedById = new Map(stored.map((item) => [item.id, item]));
+  let changed = false;
+
+  const updatedExisting = stored.map((item) => {
+    const def = defaultById.get(item.id);
+    if (def && !item.testFormat && def.testFormat) {
+      changed = true;
+      return { ...item, testFormat: def.testFormat };
+    }
+    return item;
+  });
+
+  const missingDefaults = EXAMS.filter((item) => !storedById.has(item.id));
+  if (missingDefaults.length > 0 || changed) {
+    const merged = [...missingDefaults, ...updatedExisting];
+    saveToStorage(STORAGE_KEYS.EXAMS, merged);
+    return merged;
+  }
   return stored;
 }
 
@@ -51,7 +70,10 @@ export const examService = {
     return draftState;
   },
 
-  getDraft(examId) {
+  async getDraft(examId) {
+    if (!IS_DEMO_MODE) {
+      return apiGet(`/exams/${examId}/draft`);
+    }
     const drafts = loadFromStorage(STORAGE_KEYS.EXAM_DRAFTS, {});
     return drafts[examId] || null;
   },

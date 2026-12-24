@@ -50,9 +50,10 @@ export function ExamDetailsModal({ state, exam, onClose }) {
           </span>
         </div>
         <div className="detail-item">
-          <span className="detail-label">Marks Policy</span>
+          <span className="detail-label">Marks &amp; Exam Format</span>
           <span className="detail-value">
-            Total: {exam.totalMarks} | Passing: {exam.passingMarks}
+            Total: {exam.totalMarks} | Passing: {exam.passingMarks} &bull;{' '}
+            {exam.testFormat || 'Descriptive & Objective'}
           </span>
         </div>
         <div className="detail-item">

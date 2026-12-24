@@ -6,7 +6,6 @@ import {
 } from '../../utils/formatters.js';
 
 const REPORT_TABS = [
-  ['ASSIGNMENTS', 'Assignment Performance'],
   ['EXAMINATIONS', 'Examination Reports'],
   ['STUDENT_PROGRESS', 'Student Progress'],
   ['SUBJECT_WISE', 'Subject-wise Performance'],
@@ -14,56 +13,12 @@ const REPORT_TABS = [
 ];
 
 export default function TeacherReports({ state, showToast }) {
-  const [tab, setTab] = useState('ASSIGNMENTS');
+  const [tab, setTab] = useState('EXAMINATIONS');
   const [subjectId, setSubjectId] = useState('ALL');
   const [search, setSearch] = useState('');
 
   const buildReportData = () => {
     const q = search.trim().toLowerCase();
-
-    if (tab === 'ASSIGNMENTS') {
-      const headers = [
-        'Assignment',
-        'Subject',
-        'Batch',
-        'Submissions',
-        'Evaluated',
-        'Average Marks (%)'
-      ];
-      const rows = state.assignments
-        .filter((a) => subjectId === 'ALL' || a.subjectId === subjectId)
-        .filter(
-          (a) =>
-            !q ||
-            a.title.toLowerCase().includes(q) ||
-            a.batch.toLowerCase().includes(q)
-        )
-        .map((a) => {
-          const sub = state.subjects.find((s) => s.id === a.subjectId);
-          const evaluated = a.submissions.filter((s) => s.marks !== null);
-          const avgPct = evaluated.length
-            ? Math.round(
-                (evaluated.reduce((sum, s) => sum + s.marks, 0) /
-                  (evaluated.length * a.maxMarks)) *
-                  100
-              )
-            : 0;
-          return [
-            a.title,
-            `${sub?.code || ''} – ${sub?.name || ''}`,
-            a.batch,
-            a.submissions.length,
-            evaluated.length,
-            avgPct
-          ];
-        });
-      return {
-        title: 'Assignment Performance Report',
-        headers,
-        rows,
-        pctColIndex: 5
-      };
-    }
 
     if (tab === 'EXAMINATIONS') {
       const headers = [
@@ -119,7 +74,7 @@ export default function TeacherReports({ state, showToast }) {
         'Student Name',
         'Batch',
         'Attendance (%)',
-        'Assignments Evaluated',
+        'Exams Graded',
         'Avg Exam Score (%)'
       ];
       const rows = state.students
@@ -134,10 +89,10 @@ export default function TeacherReports({ state, showToast }) {
         )
         .map((stu) => {
           let evalCount = 0;
-          state.assignments.forEach((a) => {
+          state.examinations.forEach((ex) => {
             if (
-              a.submissions.some(
-                (s) => s.studentId === stu.id && s.status === 'Evaluated'
+              (state.examResults[ex.id] || []).some(
+                (r) => r.studentId === stu.id
               )
             ) {
               evalCount += 1;
