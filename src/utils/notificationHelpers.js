@@ -6,6 +6,12 @@ function classifyNotification(item, role = 'teacher') {
   const titleCat = `${item?.category || ''} ${item?.title || ''}`.toLowerCase();
   const fullText = `${titleCat} ${item?.message || ''}`.toLowerCase();
 
+  if (role === 'teacher' && fullText.includes('doubt')) {
+    return {
+      type: 'announcement',
+      targetSection: 'doubts'
+    };
+  }
   if (fullText.includes('result') || fullText.includes('grade')) {
     return {
       type: 'result',
@@ -54,7 +60,8 @@ export function normalizeTeacherNotifications(list = []) {
       time: n.time || '',
       unread: isUnread,
       type: meta.type,
-      targetSection: n.targetSection || meta.targetSection
+      targetSection: n.targetSection || meta.targetSection,
+      doubtId: n.doubtId || null
     };
   });
 }
@@ -72,7 +79,8 @@ export function normalizeAdminNotifications(adminNotifs = [], announcements = []
       time: n.time || '',
       unread: isUnread,
       type: meta.type,
-      targetSection: n.targetSection || meta.targetSection
+      targetSection: n.targetSection || meta.targetSection,
+      doubtId: n.doubtId || null
     };
   });
 

@@ -104,7 +104,8 @@ export function getBadgeVariant(status) {
       'pass',
       'eligible',
       'active',
-      'submitted'
+      'submitted',
+      'present'
     ].includes(normalized)
   ) {
     return 'badge-green';
@@ -119,7 +120,8 @@ export function getBadgeVariant(status) {
       'submitted for approval',
       'in progress',
       'live',
-      'retest authorized'
+      'retest authorized',
+      'uploaded'
     ].includes(normalized)
   ) {
     return 'badge-blue';
@@ -133,7 +135,9 @@ export function getBadgeVariant(status) {
       'submitted for admin approval',
       'more info requested',
       'draft',
-      'awaiting'
+      'awaiting',
+      'processing',
+      'late'
     ].includes(normalized)
   ) {
     return 'badge-amber';

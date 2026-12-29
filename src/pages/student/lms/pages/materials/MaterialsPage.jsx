@@ -26,6 +26,7 @@ import ErrorState from '../../components/common/ErrorState';
 import Pagination from '../../components/common/Pagination';
 import { CardGridSkeleton } from '../../components/common/SkeletonLoader';
 import { formatDate } from '../../utils/formatters';
+import ErpLectureMaterialsBrowser from './ErpLectureMaterialsBrowser';
 
 function resolveHierarchy(material) {
   const course = COURSES.find((c) => c.id === material.courseId);
@@ -56,6 +57,7 @@ function getTypeBadge(type) {
 export default function MaterialsPage() {
   const [searchParams] = useSearchParams();
   const [materials, setMaterials] = useState([]);
+  const [facultyMaterials, setFacultyMaterials] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [search, setSearch] = useState(searchParams.get('search') || '');
@@ -70,8 +72,12 @@ export default function MaterialsPage() {
     setLoading(true);
     setError('');
     try {
-      const data = await materialService.getMaterials();
+      const [data, facultyData] = await Promise.all([
+        materialService.getMaterials(),
+        materialService.getFacultyLectureMaterials(),
+      ]);
       setMaterials(data);
+      setFacultyMaterials(facultyData);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -204,6 +210,14 @@ export default function MaterialsPage() {
           </select>
         </div>
       </div>
+
+      {/* Faculty Lecture-wise Materials (synced from Teacher Panel -> Published only) */}
+      {!loading && !error && !debouncedSearch && facultyMaterials.length > 0 && (
+        <ErpLectureMaterialsBrowser
+          items={facultyMaterials}
+          onPreview={(doc) => setPreviewDoc(doc)}
+        />
+      )}
 
       {/* Recently Uploaded Materials (shown at top level) */}
       {!loading && !debouncedSearch && selectedCourseId === 'all' && recentMaterials.length > 0 && (

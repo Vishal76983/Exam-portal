@@ -7,6 +7,7 @@
  */
 
 import { hydrateDemoExamQuestions } from './demoExamQuestions.js';
+import { hydrateDemoSessionsAndVivas } from './demoSessionData.js';
 import { isAssignmentRecord } from '../utils/examEvaluation.js';
 
   // Prototype local storage key (bumped cleanly when demo seed expands; replaced by live ERP API in production)
@@ -853,38 +854,105 @@ import { isAssignmentRecord } from '../utils/examEvaluation.js';
     materials: [
       {
         id: 'MAT-201',
+        courseId: 'CRS-101',
         subjectId: 'SUB-DS101',
+        lectureId: 'LEC-101',
         title: 'Unit 4: Hypothesis Testing & Parametric Distributions',
         description: 'Lecture slides covering p-values, t-tests, chi-square tests, and sampling errors.',
+        materialType: 'PDF',
         fileName: 'DS101_Unit4_HypothesisTesting.pdf',
+        fileUrl: '/samples/DBMS_BCNF_Solved_Examples.pdf',
         fileType: 'PDF',
         fileSize: '2.4 MB',
         batches: ['DS-01'],
+        status: 'Published',
         uploadedAt: '2026-12-01'
       },
       {
         id: 'MAT-202',
+        courseId: 'CRS-103',
         subjectId: 'SUB-FSD101',
+        lectureId: 'LEC-104',
         title: 'Full Stack REST & State Architecture Deck',
         description: 'Comparison slides for client-server workflows, caching, and API validation.',
+        materialType: 'PPT',
         fileName: 'FSD101_Architecture_Deck.pptx',
+        fileUrl: '/samples/Spring_Boot_REST_Slides.pptx',
         fileType: 'PPT',
         fileSize: '4.1 MB',
         batches: ['FSD-01'],
+        status: 'Published',
         uploadedAt: '2026-12-03'
       },
       {
         id: 'MAT-203',
+        courseId: 'CRS-102',
         subjectId: 'SUB-WD101',
+        lectureId: 'LEC-102',
         title: 'Responsive CSS Grid & Accessibility Workbook',
         description: 'Step-by-step lab guide for semantic HTML5 forms and responsive layouts.',
+        materialType: 'DOC/DOCX',
         fileName: 'WD101_Responsive_Workbook.docx',
+        fileUrl: '/samples/React_Router_Lab_Manual.doc',
         fileType: 'DOC',
         fileSize: '860 KB',
         batches: ['WD-02'],
+        status: 'Published',
         uploadedAt: '2026-12-05'
+      },
+      {
+        id: 'MAT-204',
+        courseId: 'CRS-101',
+        subjectId: 'SUB-DS102',
+        lectureId: 'LEC-103',
+        title: 'Pandas Data Wrangling & Vectorization Guide',
+        description: 'Hands-on notes covering DataFrames, indexing, GroupBy aggregations, and missing values.',
+        materialType: 'Notes',
+        fileName: 'Pandas_Data_Wrangling_Guide.docx',
+        fileUrl: '/samples/Pandas_Data_Wrangling_Guide.docx',
+        fileType: 'DOC',
+        fileSize: '1.1 MB',
+        batches: ['DS-01'],
+        status: 'Published',
+        uploadedAt: '2026-12-09'
+      },
+      {
+        id: 'MAT-205',
+        courseId: 'CRS-104',
+        subjectId: 'SUB-PY101',
+        lectureId: 'LEC-105',
+        title: 'Python Decorators & Generators Workbook',
+        description: 'Reference workbook with annotated examples of comprehensions, yield, and decorators.',
+        materialType: 'Reference Material',
+        fileName: 'Python_Decorators_Workbook.pdf',
+        fileUrl: '/samples/Python_Decorators_Workbook.pdf',
+        fileType: 'PDF',
+        fileSize: '1.8 MB',
+        batches: ['PY-01'],
+        status: 'Published',
+        uploadedAt: '2026-12-06'
+      },
+      {
+        id: 'MAT-206',
+        courseId: 'CRS-101',
+        subjectId: 'SUB-DS102',
+        lectureId: 'LEC-LIVE-102',
+        title: 'Live Session Visualization Cheat Sheet (Draft)',
+        description: 'Unpublished draft reference sheet prepared for the upcoming Pandas & Visualization live class.',
+        materialType: 'Reference Material',
+        fileName: 'Async_JS_Event_Loop.pdf',
+        fileUrl: '/samples/Async_JS_Event_Loop.pdf',
+        fileType: 'PDF',
+        fileSize: '640 KB',
+        batches: ['DS-01'],
+        status: 'Draft',
+        uploadedAt: '2026-12-22'
       }
     ],
+
+    // Kept empty in Teacher Panel (Assignment Management removed from Teacher Panel);
+    // retained structurally only so exam/assignment separation guards stay intact.
+    assignments: [],
 
     erpExaminations: ERP_EXAMINATIONS_CATALOG,
     examinations: getAssignedExaminations(ERP_EXAMINATIONS_CATALOG, LOGGED_IN_TEACHER_ID),
@@ -1242,9 +1310,67 @@ import { isAssignmentRecord } from '../utils/examEvaluation.js';
     return state;
   }
 
+  function hydrateDemoOnlineSubmissions(state) {
+    // Seed realistic online responses for EXM-411 submitted demo students ONLY when
+    // no `answers` map exists yet, so live objective auto-grading and manual descriptive
+    // evaluation (with reference/model answers) work immediately without overwriting real submissions.
+    const att411 = state.examAttendance?.['EXM-411'];
+    if (!att411) return;
+
+    const demoAnswersByStudent = {
+      STU2026002: {
+        answers: {
+          'exm411-q1': 'Median',
+          'exm411-q2': 'Right-skewed (positively skewed)',
+          'exm411-q3': ['Customer city', 'Order status (Pending/Shipped)', 'Payment method'],
+          'exm411-q4': 'True',
+          'exm411-q5': 'deviation',
+          'exm411-q6': 'Random sampling ensures every individual in the population has an equal chance of being chosen. This prevents over-representing one convenient subgroup and keeps the sample mean closer to the true population metric.'
+        }
+      },
+      STU2026004: {
+        answers: {
+          'exm411-q1': 'Mean',
+          'exm411-q2': 'Right-skewed (positively skewed)',
+          'exm411-q3': ['Customer city', 'Order status (Pending/Shipped)'],
+          'exm411-q4': 'True',
+          'exm411-q5': '',
+          'exm411-q6': 'When we pick randomly, bias goes down because we are not selecting only easy-to-reach respondents, so findings generalize more reliably.'
+        }
+      }
+    };
+
+    Object.entries(demoAnswersByStudent).forEach(([stuId, payload]) => {
+      const rec = att411[stuId];
+      if (rec && rec.status === 'Submitted' && !rec.answers) {
+        rec.answers = payload.answers;
+      }
+    });
+  }
+
   function hydrateTeacherScope(state) {
     hydrateDemoExamQuestions(state);
+    hydrateDemoOnlineSubmissions(state);
+    hydrateDemoSessionsAndVivas(state);
     enforceModuleSeparation(state);
+    // Strip stale cached assignment & certificate tasks/notifications from Teacher Panel state
+    if (Array.isArray(state.dashboard?.pendingTasks)) {
+      state.dashboard.pendingTasks = state.dashboard.pendingTasks.filter(
+        (task) => task?.section !== 'assignments' && task?.section !== 'certificates'
+      );
+    }
+    if (state.dashboard?.summary && 'pendingAssignments' in state.dashboard.summary) {
+      delete state.dashboard.summary.pendingAssignments;
+    }
+    if (Array.isArray(state.notifications)) {
+      state.notifications = state.notifications.filter((n) => {
+        if (n?.targetSection === 'doubts') return true;
+        if (n?.targetSection === 'assignments' || n?.targetSection === 'certificates') {
+          return false;
+        }
+        return !/assignment|certificate/i.test(`${n?.title || ''} ${n?.message || ''}`);
+      });
+    }
     const teacherId = state.teacher?.erpId || LOGGED_IN_TEACHER_ID;
     if (Array.isArray(state.erpCourses)) {
       state.courses = getAssignedCourses(state.erpCourses, teacherId);

@@ -56,7 +56,8 @@ export function createEmptyQuestion(type = 'mcq') {
       text: '',
       marks: 4,
       options: ['', '', '', ''],
-      correctAnswer: []
+      correctAnswer: [],
+      allowPartialMarks: false
     };
   }
   if (type === 'descriptive') {
@@ -291,33 +292,81 @@ export function stripAnswersForStudent(questions = []) {
 }
 
 /**
+ * Validates a teacher-entered score (descriptive or Fill-in-the-Blanks override) against [0, maxMarks].
+ */
+export function validateQuestionScore(rawValue, maxMarks) {
+  if (rawValue === undefined || rawValue === null || String(rawValue).trim() === '') {
+    return { valid: true, empty: true, value: null, error: '' };
+  }
+  const num = Number(rawValue);
+  const max = Number(maxMarks) || 0;
+  if (Number.isNaN(num)) {
+    return { valid: false, empty: false, value: null, error: 'Enter a valid numeric mark.' };
+  }
+  if (num < 0) {
+    return { valid: false, empty: false, value: null, error: 'Marks cannot be negative.' };
+  }
+  if (num > max) {
+    return {
+      valid: false,
+      empty: false,
+      value: null,
+      error: `Marks cannot exceed maximum (${max}).`
+    };
+  }
+  return { valid: true, empty: false, value: Math.round(num * 100) / 100, error: '' };
+}
+
+export const validateDescriptiveScore = validateQuestionScore;
+
+/**
  * Evaluates all objective questions automatically against the authoritative question list.
- * Descriptive questions are left pending manual faculty evaluation unless `descriptiveScores`
- * are supplied by the teacher.
+ * Supports optional partial credit for MSQ ONLY when `q.allowPartialMarks === true`.
+ * Fill in the Blanks is auto-evaluated by exact case-insensitive trimmed match against
+ * `correctAnswer` and optional `acceptedAnswers`, with optional teacher override + feedback.
+ * Descriptive questions remain pending manual faculty evaluation unless `descriptiveScores`
+ * are supplied by the teacher. Reference answers & feedback stay strictly on the server/faculty side.
  */
 export function evaluateExamResponses(
   questions = [],
   answers = {},
-  descriptiveScores = {}
+  descriptiveScores = {},
+  descriptiveFeedback = {},
+  objectiveOverrides = {},
+  objectiveFeedback = {}
 ) {
   let objectiveScore = 0;
   let objectiveMax = 0;
   let descriptiveScore = 0;
   let descriptiveMax = 0;
   let hasDescriptive = false;
+  let pendingDescriptiveCount = 0;
+  let evaluatedDescriptiveCount = 0;
 
   const breakdown = (Array.isArray(questions) ? questions : []).map((q, idx) => {
     const marks = Number(q.marks) || 0;
     const rawAns = answers?.[q.id];
     const section = q.section || 'General';
+    const isUnanswered =
+      rawAns === undefined ||
+      rawAns === null ||
+      (Array.isArray(rawAns) ? rawAns.length === 0 : String(rawAns).trim() === '');
 
     if (q.type === 'descriptive') {
       hasDescriptive = true;
       descriptiveMax += marks;
       const manual = descriptiveScores?.[q.id];
-      const hasManual = manual !== undefined && manual !== null && manual !== '';
-      const score = hasManual ? Math.max(0, Math.min(marks, Number(manual) || 0)) : null;
-      if (score !== null) descriptiveScore += score;
+      const hasManual = manual !== undefined && manual !== null && String(manual).trim() !== '';
+      const parsed = hasManual ? Number(manual) : null;
+      const isValidNumber = parsed !== null && !Number.isNaN(parsed);
+      const score = isValidNumber ? Math.max(0, Math.min(marks, Math.round(parsed * 100) / 100)) : null;
+      if (score !== null) {
+        descriptiveScore += score;
+        evaluatedDescriptiveCount += 1;
+      } else {
+        pendingDescriptiveCount += 1;
+      }
+      const feedback = String(descriptiveFeedback?.[q.id] || '').trim();
       return {
         qNo: `Q${idx + 1}`,
         questionId: q.id,
@@ -325,44 +374,91 @@ export function evaluateExamResponses(
         section,
         topic: section,
         studentAnswer: rawAns || '',
+        isUnanswered,
+        modelAnswer: q.modelAnswer || '',
+        evaluationGuidelines: q.evaluationGuidelines || '',
+        feedback,
         marks,
         max: marks,
         obtained: score,
+        status: score === null ? 'Pending Evaluation' : 'Evaluated',
         needsManualGrading: score === null
       };
     }
 
     objectiveMax += marks;
     let isCorrect = false;
+    let isPartial = false;
+    let autoScore = 0;
 
-    if (q.type === 'mcq' || q.type === 'true_false') {
-      isCorrect =
-        rawAns !== undefined &&
-        rawAns !== null &&
-        String(rawAns).trim() === String(q.correctAnswer).trim();
-    } else if (q.type === 'fill_blank') {
-      const candidate = String(rawAns || '').trim().toLowerCase();
-      const accepted = [
-        q.correctAnswer,
-        ...(Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : [])
-      ]
-        .map((a) => String(a || '').trim().toLowerCase())
-        .filter(Boolean);
-      isCorrect = Boolean(candidate) && accepted.includes(candidate);
-    } else if (q.type === 'msq') {
-      const selected = Array.isArray(rawAns)
-        ? [...new Set(rawAns.map((a) => String(a || '').trim()).filter(Boolean))].sort()
-        : [];
-      const expected = Array.isArray(q.correctAnswer)
-        ? [...new Set(q.correctAnswer.map((a) => String(a || '').trim()).filter(Boolean))].sort()
-        : [];
-      isCorrect =
-        expected.length > 0 &&
-        selected.length === expected.length &&
-        selected.every((val, i) => val === expected[i]);
+    if (!isUnanswered) {
+      if (q.type === 'mcq' || q.type === 'true_false') {
+        isCorrect = String(rawAns).trim() === String(q.correctAnswer).trim();
+        autoScore = isCorrect ? marks : 0;
+      } else if (q.type === 'fill_blank') {
+        const candidate = String(rawAns).trim().toLowerCase();
+        const accepted = [
+          q.correctAnswer,
+          ...(Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : [])
+        ]
+          .map((a) => String(a || '').trim().toLowerCase())
+          .filter(Boolean);
+        isCorrect = Boolean(candidate) && accepted.includes(candidate);
+        autoScore = isCorrect ? marks : 0;
+      } else if (q.type === 'msq') {
+        const selected = Array.isArray(rawAns)
+          ? [...new Set(rawAns.map((a) => String(a || '').trim()).filter(Boolean))].sort()
+          : [];
+        const expected = Array.isArray(q.correctAnswer)
+          ? [...new Set(q.correctAnswer.map((a) => String(a || '').trim()).filter(Boolean))].sort()
+          : [];
+        const expectedSet = new Set(expected);
+        const exactMatch =
+          expected.length > 0 &&
+          selected.length === expected.length &&
+          selected.every((val, i) => val === expected[i]);
+
+        if (exactMatch) {
+          isCorrect = true;
+          autoScore = marks;
+        } else if (q.allowPartialMarks === true && expected.length > 0 && selected.length > 0) {
+          const allSelectedCorrect = selected.every((val) => expectedSet.has(val));
+          if (allSelectedCorrect) {
+            isPartial = true;
+            // Round partial credit to nearest 0.5 mark inside [0, marks]
+            const rawPartial = (selected.length / expected.length) * marks;
+            autoScore = Math.round(rawPartial * 2) / 2;
+            autoScore = Math.max(0, Math.min(marks, autoScore));
+          }
+        }
+      }
     }
 
-    const score = isCorrect ? marks : 0;
+    let autoStatus = 'Incorrect';
+    if (isUnanswered) autoStatus = 'Unanswered';
+    else if (isCorrect) autoStatus = 'Correct';
+    else if (isPartial) autoStatus = 'Partial';
+
+    // Support optional teacher mark override + feedback on Fill in the Blanks
+    let score = autoScore;
+    let isOverridden = false;
+    let feedback = '';
+    if (q.type === 'fill_blank') {
+      const overrideRaw = objectiveOverrides?.[q.id];
+      const hasOverride =
+        overrideRaw !== undefined &&
+        overrideRaw !== null &&
+        String(overrideRaw).trim() !== '';
+      if (hasOverride) {
+        const parsedOverride = Number(overrideRaw);
+        if (!Number.isNaN(parsedOverride)) {
+          score = Math.max(0, Math.min(marks, Math.round(parsedOverride * 100) / 100));
+          isOverridden = true;
+        }
+      }
+      feedback = String(objectiveFeedback?.[q.id] || '').trim();
+    }
+
     objectiveScore += score;
 
     return {
@@ -374,21 +470,35 @@ export function evaluateExamResponses(
       studentAnswer: rawAns ?? '',
       correctAnswer: q.correctAnswer,
       acceptedAnswers: q.acceptedAnswers || [],
+      allowPartialMarks: q.type === 'msq' ? Boolean(q.allowPartialMarks) : false,
       marks,
       max: marks,
+      autoScore,
+      autoStatus,
       obtained: score,
       isCorrect,
+      isPartial,
+      isUnanswered,
+      isOverridden,
+      feedback,
+      status: autoStatus,
       needsManualGrading: false
     };
   });
 
+  const roundedObjective = Math.round(objectiveScore * 100) / 100;
+  const roundedDescriptive = Math.round(descriptiveScore * 100) / 100;
+
   return {
-    objectiveScore,
+    objectiveScore: roundedObjective,
     objectiveMax,
-    descriptiveScore,
+    descriptiveScore: roundedDescriptive,
     descriptiveMax,
     hasDescriptive,
-    totalObtained: objectiveScore + descriptiveScore,
+    pendingDescriptiveCount,
+    evaluatedDescriptiveCount,
+    allDescriptiveEvaluated: hasDescriptive ? pendingDescriptiveCount === 0 : true,
+    totalObtained: Math.round((roundedObjective + roundedDescriptive) * 100) / 100,
     totalMax: objectiveMax + descriptiveMax,
     breakdown
   };

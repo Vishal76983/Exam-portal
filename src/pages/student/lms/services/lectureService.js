@@ -7,9 +7,32 @@ import {
 import { STORAGE_KEYS, loadFromStorage, saveToStorage } from '../utils/storage';
 import { formatDurationSeconds } from '../utils/formatters';
 import { IS_DEMO_MODE, apiDelete, apiGet, apiPost, apiPut, demoDelay } from './apiClient';
+import { loadState } from '../../../../services/erpPortalService.js';
+import { AUTH_SESSION_STORAGE_KEY } from '../../../../services/erpAuthService.js';
+import {
+  SAMPLE_DEMO_VIDEO_URL,
+  getMediaBlobUrl
+} from '../../../../services/videoMediaStore.js';
+import { isStudentMatchedToSession } from '../../../../utils/sessionHelpers.js';
 
 export const WATCH_COMPLETION_THRESHOLD =
   Number(import.meta.env.VITE_VIDEO_COMPLETION_THRESHOLD || 85) / 100;
+
+function getActiveErpStudent() {
+  try {
+    const raw = sessionStorage.getItem(AUTH_SESSION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.role === 'student' && parsed?.userId) {
+      const id = String(parsed.userId).trim().toUpperCase();
+      const erpState = loadState();
+      return (erpState.students || []).find((s) => s.id.toUpperCase() === id) || null;
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return null;
+}
 
 function getProgressMap() {
   const stored = loadFromStorage(STORAGE_KEYS.LECTURE_PROGRESS, null);
@@ -29,6 +52,70 @@ function getFavoritesList() {
   return stored;
 }
 
+/**
+ * Maps ERP course IDs onto Student LMS course IDs where applicable,
+ * while retaining full ERP course/batch metadata.
+ */
+function mapErpCourseToLmsCourseId(erpCourseId) {
+  const map = {
+    'CRS-101': 'crs-python',
+    'CRS-102': 'crs-web',
+    'CRS-103': 'crs-java',
+    'CRS-104': 'crs-python',
+    'CRS-105': 'crs-java',
+    'CRS-112': 'crs-dbms',
+  };
+  return map[erpCourseId] || erpCourseId;
+}
+
+async function getPublishedErpRecordedLectures() {
+  const erpState = loadState();
+  const erpStudent = getActiveErpStudent();
+  const published = (erpState.recordedLectures || []).filter((rec) => {
+    if (rec.status !== 'Published') return false;
+    // Scope strictly to student's course & batch when logged in as an enrolled ERP student
+    if (erpStudent) {
+      return isStudentMatchedToSession(rec, erpStudent);
+    }
+    return true;
+  });
+
+  const resolved = await Promise.all(
+    published.map(async (rec) => {
+      let url = rec.videoUrl || SAMPLE_DEMO_VIDEO_URL;
+      if (rec.mediaKey) {
+        const blobUrl = await getMediaBlobUrl(rec.mediaKey);
+        if (blobUrl) url = blobUrl;
+      }
+      const courseObj = (erpState.erpCourses || []).find(
+        (c) => c.courseId === rec.courseId
+      );
+      return {
+        id: rec.id,
+        courseId: mapErpCourseToLmsCourseId(rec.courseId),
+        erpCourseId: rec.courseId,
+        courseTitle: courseObj?.name || rec.courseId,
+        subjectId: rec.subjectId,
+        chapterId: `erp-ch-${rec.id}`,
+        chapterTitle: rec.chapter || 'Published Lectures',
+        unit: rec.unit || 'Unit 1',
+        title: rec.title,
+        durationSeconds: Number(rec.durationSeconds) || 30,
+        durationLabel: rec.durationLabel || '00:30',
+        videoUrl: url,
+        thumbnailUrl: rec.thumbnailUrl || '',
+        uploadedAt: rec.uploadedAt,
+        summary: rec.description || '',
+        batch: rec.batch,
+        isLiveRecording: Boolean(rec.isLiveRecording),
+        linkedLiveSessionId: rec.linkedLiveSessionId || null,
+        source: 'erp',
+      };
+    })
+  );
+  return resolved;
+}
+
 export const lectureService = {
   async getLectures(courseId = null) {
     if (!IS_DEMO_MODE) {
@@ -37,9 +124,19 @@ export const lectureService = {
     await demoDelay(220);
     const progressMap = getProgressMap();
     const favorites = getFavoritesList();
+
+    const erpRecorded = await getPublishedErpRecordedLectures();
+    const legacy = LECTURES.map((l) => ({
+      ...l,
+      videoUrl: l.videoUrl || SAMPLE_DEMO_VIDEO_URL,
+      source: 'lms',
+    }));
+
+    const seen = new Set(erpRecorded.map((l) => l.id));
+    const combined = [...erpRecorded, ...legacy.filter((l) => !seen.has(l.id))];
     const list = courseId
-      ? LECTURES.filter((l) => l.courseId === courseId)
-      : LECTURES;
+      ? combined.filter((l) => l.courseId === courseId || l.erpCourseId === courseId)
+      : combined;
 
     return list.map((lec) => {
       const prog = progressMap[lec.id] || {
@@ -59,6 +156,42 @@ export const lectureService = {
         isFavorite: favorites.includes(lec.id),
       };
     });
+  },
+
+  async getLiveSessions() {
+    if (!IS_DEMO_MODE) {
+      return apiGet('/live-sessions');
+    }
+    await demoDelay(150);
+    const erpState = loadState();
+    const erpStudent = getActiveErpStudent();
+    return (erpState.lectures || [])
+      .filter((lec) => lec.sessionType === 'live' || lec.mode === 'Online')
+      .filter((lec) => (erpStudent ? isStudentMatchedToSession(lec, erpStudent) : true))
+      .map((lec) => {
+        const crs = (erpState.erpCourses || []).find((c) => c.courseId === lec.courseId);
+        const sub = (crs?.subjects || []).find((s) => s.id === lec.subjectId);
+        return {
+          id: lec.id,
+          title: lec.title || lec.topic,
+          courseId: mapErpCourseToLmsCourseId(lec.courseId),
+          erpCourseId: lec.courseId,
+          courseName: crs?.name || lec.courseId,
+          subjectName: sub ? `${sub.code} – ${sub.name}` : '',
+          batch: lec.batch,
+          instructorName: lec.assignedTeacherName || erpState.teacher?.name || 'Faculty',
+          description: lec.description || '',
+          date: lec.date,
+          time: lec.time,
+          durationMinutes: lec.durationMinutes || 60,
+          meetingPlatform: lec.meetingPlatform || 'Jitsi Meet',
+          meetingLink: lec.meetingLink || lec.location || '',
+          instructions: lec.instructions || '',
+          status: lec.status || 'Scheduled',
+          recordingId: lec.recordingId || null,
+          recordingStatus: lec.recordingStatus || 'None',
+        };
+      });
   },
 
   async saveWatchProgress(lectureId, currentTime, duration) {

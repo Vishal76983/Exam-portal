@@ -408,6 +408,7 @@ export default function VideoPlayer({
           <video
             ref={videoRef}
             src={lecture.videoUrl}
+            poster={lecture.thumbnailUrl || undefined}
             playsInline
             preload="metadata"
             onClick={togglePlay}

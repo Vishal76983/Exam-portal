@@ -4,8 +4,10 @@
  * logged-in faculty member (`state.teacher.erpId`) and syncs changes with Admin/Student tabs.
  */
 import { useCallback, useEffect, useState } from 'react';
+import { MessageCircleQuestion } from 'lucide-react';
 import useToast from '../../hooks/useToast.js';
 import { clearAuthSession } from '../../services/erpAuthService.js';
+import { DOUBTS_STORAGE_KEY } from '../../services/doubtSyncService.js';
 import {
   STORAGE_KEY,
   TeacherERPService,
@@ -22,20 +24,22 @@ import { ConfirmDialog, Modal } from '../../components/common/Modal.jsx';
 import ToastContainer from '../../components/common/ToastContainer.jsx';
 import {
   BookOpenIcon,
-  ClipboardListIcon,
   FileBarChartIcon,
   FileTextIcon,
   FolderOpenIcon,
   LayoutDashboardIcon,
   PresentationIcon,
   SquareCheckIcon,
-  UserSquareIcon
+  UserSquareIcon,
+  VideoIcon
 } from '../../components/common/Icons.jsx';
 import TeacherDashboard from './TeacherDashboard.jsx';
 import TeacherProfile from './TeacherProfile.jsx';
 import TeacherCourses from './TeacherCourses.jsx';
 import TeacherLectures from './TeacherLectures.jsx';
+import TeacherVivas from './TeacherVivas.jsx';
 import TeacherMaterials from './TeacherMaterials.jsx';
+import TeacherDoubts from './TeacherDoubts.jsx';
 import TeacherExaminations from './TeacherExaminations.jsx';
 import TeacherResults from './TeacherResults.jsx';
 import TeacherReports from './TeacherReports.jsx';
@@ -46,7 +50,9 @@ const MENU_ITEMS = [
   { id: 'courses', label: 'My Courses & Subjects', icon: BookOpenIcon },
   { id: 'lectures', label: 'Lecture Management', icon: PresentationIcon },
   { id: 'materials', label: 'Study Materials', icon: FolderOpenIcon },
+  { id: 'doubts', label: 'Doubt Resolution', icon: MessageCircleQuestion },
   { id: 'examinations', label: 'Examination Management', icon: FileTextIcon },
+  { id: 'vivas', label: 'Viva Management', icon: VideoIcon },
   { id: 'results', label: 'Results & Grades', icon: SquareCheckIcon },
   { id: 'reports', label: 'Reports', icon: FileBarChartIcon }
 ];
@@ -55,6 +61,7 @@ export default function TeacherPanel({ onNavigatePath }) {
   const [state, setState] = useState(() => loadState());
   const [activeSection, setActiveSection] = useState('dashboard');
   const [courseFilter, setCourseFilter] = useState(null);
+  const [activeDoubtId, setActiveDoubtId] = useState(null);
   const [modalConfig, setModalConfig] = useState(null);
   const [allNotifsOpen, setAllNotifsOpen] = useState(false);
   const [confirmState, setConfirmState] = useState(null);
@@ -90,7 +97,7 @@ export default function TeacherPanel({ onNavigatePath }) {
       if (active && remote) setState(remote);
     });
     const onStorage = (e) => {
-      if (!e.key || e.key === STORAGE_KEY) {
+      if (!e.key || e.key === STORAGE_KEY || e.key === DOUBTS_STORAGE_KEY) {
         setState(loadState());
       }
     };
@@ -139,6 +146,9 @@ export default function TeacherPanel({ onNavigatePath }) {
     markNotificationRead(item.rawId);
     if (item.targetSection && MENU_ITEMS.some((m) => m.id === item.targetSection)) {
       if (item.targetSection !== 'courses') setCourseFilter(null);
+      if (item.targetSection === 'doubts' && item.doubtId) {
+        setActiveDoubtId(item.doubtId);
+      }
       setActiveSection(item.targetSection);
     }
   };
@@ -196,8 +206,18 @@ export default function TeacherPanel({ onNavigatePath }) {
         return <TeacherLectures {...commonProps} />;
       case 'materials':
         return <TeacherMaterials {...commonProps} />;
+      case 'doubts':
+        return (
+          <TeacherDoubts
+            {...commonProps}
+            initialDoubtId={activeDoubtId}
+            onClearInitialDoubt={() => setActiveDoubtId(null)}
+          />
+        );
       case 'examinations':
         return <TeacherExaminations {...commonProps} />;
+      case 'vivas':
+        return <TeacherVivas {...commonProps} />;
       case 'results':
         return <TeacherResults {...commonProps} />;
       case 'reports':

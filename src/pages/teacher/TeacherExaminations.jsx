@@ -32,15 +32,10 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
   const [date, setDate] = useState(existing?.date || '2026-12-22');
   const [startTime, setStartTime] = useState(existing?.startTime || '10:00');
   const [endTime, setEndTime] = useState(existing?.endTime || '12:00');
-<<<<<<< HEAD
-  const [totalMarks, setTotalMarks] = useState(existing?.totalMarks || 50);
-  const [passingMarks, setPassingMarks] = useState(existing?.passingMarks || 20);
+  const [passingMarks, setPassingMarks] = useState(existing?.passingMarks || 1);
   const [testFormat, setTestFormat] = useState(
     existing?.testFormat || 'Descriptive & Objective'
   );
-=======
-  const [passingMarks, setPassingMarks] = useState(existing?.passingMarks || 1);
->>>>>>> bc39fbc75a7d0fa4bf86cb94b4c924e1acc2a152
   const [instructions, setInstructions] = useState(existing?.instructions || '');
   const [questions, setQuestions] = useState(() =>
     Array.isArray(existing?.questions) ? existing.questions : []
@@ -604,17 +599,26 @@ export default function TeacherExaminations({
             </select>
           </div>
 
-          <div className="table-wrap">
-            <table className="data-table">
+          <div className="te-exam-table-wrap">
+            <table className="te-exam-table">
+              <colgroup>
+                <col className="te-col-exam" />
+                <col className="te-col-course" />
+                <col className="te-col-date" />
+                <col className="te-col-marks" />
+                <col className="te-col-questions" />
+                <col className="te-col-status" />
+                <col className="te-col-actions" />
+              </colgroup>
               <thead>
                 <tr>
-                  <th>Examination</th>
-                  <th>Course, Subject &amp; Batch</th>
-                  <th>Date &amp; Time</th>
-                  <th>Marks (Pass / Total)</th>
-                  <th>Online Questions</th>
-                  <th>Approval &amp; Schedule Status</th>
-                  <th className="table-actions-col">Actions</th>
+                  <th className="te-col-exam">Examination</th>
+                  <th className="te-col-course">Course, Subject &amp; Batch</th>
+                  <th className="te-col-date">Date &amp; Time</th>
+                  <th className="te-col-marks">Marks (Pass / Total)</th>
+                  <th className="te-col-questions">Online Questions</th>
+                  <th className="te-col-status">Approval &amp; Schedule Status</th>
+                  <th className="te-col-actions">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -628,76 +632,81 @@ export default function TeacherExaminations({
                       ex.approvalStatus === 'Draft' ||
                       ex.approvalStatus === 'Rejected' ||
                       ex.approvalStatus === 'Returned for Correction';
+                    const qCount = Array.isArray(ex.questions)
+                      ? ex.questions.length
+                      : 0;
                     return (
                       <tr key={ex.id}>
-                        <td>
-                          <strong>{ex.name}</strong>
-                          <span
-                            className="badge"
-                            style={{
-                              marginLeft: '8px',
-                              background:
-                                (ex.testFormat || '').startsWith('Descriptive') &&
-                                ex.testFormat !== 'Descriptive & Objective'
-                                  ? '#fff7ed'
-                                  : ex.testFormat === 'Objective'
-                                    ? '#e9f3fd'
-                                    : '#eef2ff',
-                              color:
-                                (ex.testFormat || '').startsWith('Descriptive') &&
-                                ex.testFormat !== 'Descriptive & Objective'
-                                  ? '#b45309'
-                                  : ex.testFormat === 'Objective'
-                                    ? '#1d4ed8'
-                                    : '#3730a3',
-                              fontSize: '0.7rem'
-                            }}
-                          >
-                            {ex.testFormat || 'Descriptive & Objective'}
-                          </span>
-                          <br />
-                          <small style={{ color: 'var(--text-muted)' }}>
-                            {ex.instructions.slice(0, 68)}
-                            {ex.instructions.length > 68 ? '...' : ''}
-                          </small>
-                          {ex.adminRemarks && (
-                            <div
+                        <td className="te-col-exam">
+                          <div className="te-exam-title" title={ex.name}>
+                            {ex.name}
+                          </div>
+                          {ex.testFormat && (
+                            <span
+                              className="badge badge-blue"
                               style={{
                                 marginTop: '4px',
-                                fontSize: '0.78rem',
-                                color:
-                                  ex.approvalStatus === 'Rejected'
-                                    ? 'var(--error-text)'
-                                    : 'var(--text-muted)'
+                                marginBottom: '4px',
+                                fontSize: '0.68rem',
+                                maxWidth: '100%'
                               }}
+                            >
+                              {ex.testFormat}
+                            </span>
+                          )}
+                          <div
+                            className="te-exam-desc"
+                            title={ex.instructions}
+                          >
+                            {ex.instructions}
+                          </div>
+                          {ex.adminRemarks && (
+                            <div
+                              className={`te-exam-remark ${
+                                ex.approvalStatus === 'Rejected' ? 'is-rejected' : ''
+                              }`}
+                              title={ex.adminRemarks}
                             >
                               <strong>Admin Note:</strong> {ex.adminRemarks}
                             </div>
                           )}
                         </td>
-                        <td>
-                          <strong>{crs?.name || sub?.courseName || ''}</strong>
-                          <br />
-                          <small style={{ color: 'var(--text-muted)' }}>
-                            {ex.subjectCode || sub?.code || ''} &bull; Batch{' '}
-                            {ex.batch}
-                          </small>
+
+                        <td className="te-col-course">
+                          <div
+                            className="te-meta-course"
+                            title={crs?.name || sub?.courseName || ''}
+                          >
+                            {crs?.name || sub?.courseName || ''}
+                          </div>
+                          <div className="te-meta-subject">
+                            {ex.subjectCode || sub?.code || '—'}
+                          </div>
+                          <div className="te-meta-batch">
+                            Batch {ex.batch}
+                          </div>
                         </td>
-                        <td>
-                          <strong>{formatDate(ex.date)}</strong>
-                          <br />
-                          <small style={{ color: 'var(--text-muted)' }}>
+
+                        <td className="te-col-date">
+                          <div className="te-date-line">
+                            {formatDate(ex.date)}
+                          </div>
+                          <div className="te-time-line">
                             {formatTimeRange(ex.startTime, ex.endTime, ex.time)}
-                          </small>
+                          </div>
                         </td>
-                        <td>
-                          {ex.passingMarks} / {ex.totalMarks}
+
+                        <td className="te-col-marks">
+                          <span className="te-marks-pill">
+                            {ex.passingMarks} / {ex.totalMarks}
+                          </span>
                         </td>
-                        <td>
-                          {Array.isArray(ex.questions) && ex.questions.length > 0 ? (
+
+                        <td className="te-col-questions">
+                          {qCount > 0 ? (
                             <button
                               type="button"
-                              className="btn btn-view btn-sm"
+                              className="te-q-btn"
                               onClick={() => {
                                 const sum = computeExamSummary(
                                   ex.questions,
@@ -724,35 +733,24 @@ export default function TeacherExaminations({
                                 });
                               }}
                             >
-                              {ex.questions.length} Question{ex.questions.length === 1 ? '' : 's'} • Preview
+                              {qCount} Question{qCount === 1 ? '' : 's'} · Preview
                             </button>
                           ) : (
-                            <span
-                              style={{
-                                color: 'var(--text-muted)',
-                                fontSize: '0.8rem'
-                              }}
-                            >
-                              No questions added
-                            </span>
+                            <span className="te-no-q">No questions</span>
                           )}
                         </td>
-                        <td>
-                          <div
-                            style={{
-                              display: 'flex',
-                              flexDirection: 'column',
-                              gap: '4px'
-                            }}
-                          >
+
+                        <td className="te-col-status">
+                          <div className="te-status-stack">
                             <StatusBadge status={ex.approvalStatus} />
                             {ex.approvalStatus === 'Approved' && (
                               <StatusBadge status={ex.status} />
                             )}
                           </div>
                         </td>
-                        <td className="table-actions-col">
-                          <div className="btn-group">
+
+                        <td className="te-col-actions">
+                          <div className="te-actions-group">
                             {canEdit && (
                               <button
                                 type="button"

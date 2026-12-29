@@ -83,17 +83,15 @@ export const INSTRUCTORS = [
   },
 ];
 
-// Configurable sample video endpoints (YouTube playlist demo; can be replaced by Spring Boot streaming URLs)
-const DEMO_PLAYLIST_URL =
-  'https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi';
-
+// Local CC0 sample MP4 so all demo lectures play reliably offline and online
+// (VideoPlayer also supports YouTube URLs whenever supplied by backend or faculty)
 const SAMPLE_VIDEOS = {
-  v1: DEMO_PLAYLIST_URL,
-  v2: DEMO_PLAYLIST_URL,
-  v3: DEMO_PLAYLIST_URL,
-  v4: DEMO_PLAYLIST_URL,
-  v5: DEMO_PLAYLIST_URL,
-  v6: DEMO_PLAYLIST_URL,
+  v1: '/samples/videos/streamline_demo_lecture.mp4',
+  v2: '/samples/videos/streamline_demo_lecture.mp4',
+  v3: '/samples/videos/streamline_demo_lecture.mp4',
+  v4: '/samples/videos/streamline_demo_lecture.mp4',
+  v5: '/samples/videos/streamline_demo_lecture.mp4',
+  v6: '/samples/videos/streamline_demo_lecture.mp4',
 };
 
 export const COURSES = [

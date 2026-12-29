@@ -422,6 +422,33 @@ export function ExamQuestionsEditor({ questions, onChange, showToast }) {
                   );
                 })}
               </div>
+
+              {draft.type === 'msq' && (
+                <label
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    marginTop: '10px',
+                    fontSize: '0.84rem',
+                    fontWeight: 500,
+                    color: 'var(--text-heading)',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={Boolean(draft.allowPartialMarks)}
+                    onChange={(e) =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        allowPartialMarks: e.target.checked
+                      }))
+                    }
+                  />
+                  Allow partial marks when only correct options are selected (0 if any wrong option is chosen)
+                </label>
+              )}
             </div>
           )}
 
@@ -479,7 +506,7 @@ export function ExamQuestionsEditor({ questions, onChange, showToast }) {
               </div>
               <div className="form-group">
                 <label className="form-label" htmlFor="eq-fb-alt">
-                  Alternative Accepted Answers (comma-separated, optional)
+                  Additional Accepted Answers (comma-separated, optional)
                 </label>
                 <input
                   id="eq-fb-alt"
@@ -489,6 +516,13 @@ export function ExamQuestionsEditor({ questions, onChange, showToast }) {
                   value={altAnswersInput}
                   onChange={(e) => setAltAnswersInput(e.target.value)}
                 />
+              </div>
+              <div className="form-group is-full" style={{ marginTop: '-4px' }}>
+                <small style={{ color: 'var(--text-muted)' }}>
+                  Automatically evaluated by exact match (ignores leading/trailing
+                  spaces and letter case). Approximate or unrelated answers are not
+                  accepted.
+                </small>
               </div>
             </div>
           )}

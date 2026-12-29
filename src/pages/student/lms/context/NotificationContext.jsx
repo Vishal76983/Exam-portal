@@ -29,6 +29,16 @@ export function NotificationProvider({ children }) {
     fetchNotifications();
   }, [fetchNotifications]);
 
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (!e.key || e.key === 'streamline_tech_lms_v1_notifications') {
+        fetchNotifications();
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [fetchNotifications]);
+
   const toggleRead = useCallback(async (id, read) => {
     const updated = await notificationService.toggleReadStatus(id, read);
     setNotifications(updated);

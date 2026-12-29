@@ -14,6 +14,7 @@ import {
   isOnlineExaminationRecord
 } from '../../utils/examEvaluation.js';
 import StatusBadge from '../../components/common/StatusBadge.jsx';
+import AdminVivaResultsPanel from './AdminVivaResultsPanel.jsx';
 
 function ResultRemarksModal({ exam, mode, onClose, onSubmit, showToast }) {
   const [text, setText] = useState(exam.adminRemarks || '');
@@ -65,6 +66,7 @@ export default function AdminResults({
   confirmAction,
   showToast
 }) {
+  const [activeTab, setActiveTab] = useState('EXAMS');
   const assignmentIdSet = new Set(
     (state.assignments || []).map((a) => String(a.id || '').trim().toUpperCase())
   );
@@ -235,7 +237,47 @@ export default function AdminResults({
     });
   };
 
+  const pendingVivaCount = (state.vivaSessions || []).filter(
+    (v) => v.resultStatus === 'Submitted for Approval'
+  ).length;
+
+  const renderTabBar = () => (
+    <div className="tab-bar">
+      <button
+        type="button"
+        className={`tab-btn ${activeTab === 'EXAMS' ? 'is-active' : ''}`}
+        onClick={() => setActiveTab('EXAMS')}
+      >
+        Online Exam Results
+      </button>
+      <button
+        type="button"
+        className={`tab-btn ${activeTab === 'VIVAS' ? 'is-active' : ''}`}
+        onClick={() => setActiveTab('VIVAS')}
+      >
+        Viva Results Approval{pendingVivaCount > 0 ? ` (${pendingVivaCount})` : ''}
+      </button>
+    </div>
+  );
+
+  if (activeTab === 'VIVAS') {
+    return (
+      <>
+        {renderTabBar()}
+        <AdminVivaResultsPanel
+          state={state}
+          mutateBoth={mutateBoth}
+          openModal={openModal}
+          confirmAction={confirmAction}
+          showToast={showToast}
+        />
+      </>
+    );
+  }
+
   return (
+    <>
+      {renderTabBar()}
     <div className="panel-card">
       <div className="panel-header">
         <div>
@@ -583,5 +625,6 @@ export default function AdminResults({
         </button>
       </div>
     </div>
+    </>
   );
 }
