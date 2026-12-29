@@ -1,5 +1,5 @@
 /**
- * Reusable pagination bar shared across Certificate Management and directory tables.
+ * Reusable pagination bar shared across directory tables.
  */
 export default function Pagination({
   currentPage,

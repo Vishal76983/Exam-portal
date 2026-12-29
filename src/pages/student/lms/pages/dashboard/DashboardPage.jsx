@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  Award,
   BarChart3,
   BookOpen,
   CalendarClock,
   CheckCircle2,
-  ClipboardList,
   FileText,
   MessageCircleQuestion,
   MonitorCheck,
+  PenTool,
   PlayCircle,
   Sparkles,
   TrendingUp,
@@ -30,11 +29,9 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { courseService } from '../../services/courseService';
 import { lectureService } from '../../services/lectureService';
-import { assignmentService } from '../../services/assignmentService';
 import { examService } from '../../services/examService';
 import { resultService } from '../../services/resultService';
 import { vivaService } from '../../services/vivaService';
-import { certificateService } from '../../services/certificateService';
 import { materialService } from '../../services/materialService';
 import { useNotifications } from '../../context/NotificationContext';
 import StatCard from '../../components/dashboard/StatCard';
@@ -56,26 +53,22 @@ export default function DashboardPage() {
     setLoading(true);
     setError('');
     try {
-      const [courses, lectures, assignments, exams, results, vivas, certificates, materials] =
+      const [courses, lectures, exams, results, vivas, materials] =
         await Promise.all([
           courseService.getEnrolledCourses(user),
           lectureService.getLectures(),
-          assignmentService.getAssignments(),
           examService.getExams(),
           resultService.getPublishedResults(),
           vivaService.getVivas(),
-          certificateService.getCertificates(),
           materialService.getMaterials(),
         ]);
 
       setData({
         courses,
         lectures,
-        assignments,
         exams,
         results,
         vivas,
-        certificates,
         materials,
       });
     } catch (err) {
@@ -95,17 +88,15 @@ export default function DashboardPage() {
   const {
     courses,
     lectures,
-    assignments,
     exams,
     results,
     vivas,
-    certificates,
     materials,
   } = data;
 
   const completedLecturesCount = lectures.filter((l) => l.completed).length;
-  const pendingAssignmentsCount = assignments.filter(
-    (a) => a.status === 'Pending' || a.status === 'Overdue'
+  const descriptiveExamsCount = exams.filter(
+    (e) => e.testFormat === 'Descriptive' && (e.status === 'Available' || e.status === 'Upcoming')
   ).length;
   const upcomingExamsCount = exams.filter(
     (e) => e.status === 'Available' || e.status === 'Upcoming'
@@ -120,9 +111,6 @@ export default function DashboardPage() {
   const upcomingExamsList = exams.filter(
     (e) => e.status === 'Available' || e.status === 'Upcoming'
   );
-  const upcomingAssignmentsList = assignments
-    .filter((a) => a.status === 'Pending' || a.status === 'Overdue')
-    .slice(0, 3);
   const upcomingVivasList = vivas.filter((v) => v.status === 'Upcoming');
 
   const courseChartData = courses.map((c) => ({
@@ -202,12 +190,12 @@ export default function DashboardPage() {
           onClick={() => navigate('/lectures')}
         />
         <StatCard
-          icon={ClipboardList}
-          label="Pending Assignments"
-          value={pendingAssignmentsCount}
-          subtext="Action needed"
+          icon={PenTool}
+          label="Descriptive Tests"
+          value={descriptiveExamsCount}
+          subtext="Written assessments"
           accent="amber"
-          onClick={() => navigate('/assignments')}
+          onClick={() => navigate('/exams?format=descriptive')}
         />
         <StatCard
           icon={MonitorCheck}
@@ -226,12 +214,12 @@ export default function DashboardPage() {
           onClick={() => navigate('/courses')}
         />
         <StatCard
-          icon={Award}
-          label="Earned Certificates"
-          value={certificates.length}
-          subtext="Verified credentials"
+          icon={FileText}
+          label="Study Materials"
+          value={materials.length}
+          subtext="Notes & workbooks"
           accent="navy"
-          onClick={() => navigate('/certificates')}
+          onClick={() => navigate('/materials')}
         />
       </section>
 
@@ -241,10 +229,10 @@ export default function DashboardPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {[
             { label: 'Continue Learning', to: '/lectures', icon: PlayCircle, color: 'text-brand bg-ice-soft' },
-            { label: 'View Assignments', to: '/assignments', icon: ClipboardList, color: 'text-amber-600 bg-amber-50' },
+            { label: 'Descriptive Test', to: '/exams?format=descriptive', icon: PenTool, color: 'text-amber-600 bg-amber-50' },
             { label: 'Take Examination', to: '/exams', icon: MonitorCheck, color: 'text-accent-purple bg-accent-purpleSoft' },
             { label: 'View Results', to: '/results', icon: BarChart3, color: 'text-emerald-600 bg-emerald-50' },
-            { label: 'Download Certificates', to: '/certificates', icon: Award, color: 'text-navy bg-navy-50' },
+            { label: 'Study Materials', to: '/materials', icon: FileText, color: 'text-navy bg-navy-50' },
             { label: 'Ask a Doubt', to: '/doubts', icon: MessageCircleQuestion, color: 'text-brand bg-ice-soft' },
           ].map((action) => {
             const Icon = action.icon;
@@ -346,21 +334,31 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-lg font-bold text-navy">Upcoming Activities</h2>
-              <p className="text-xs text-slate-500">Deadlines, exams & oral vivas</p>
+              <p className="text-xs text-slate-500">Examinations, descriptive tests & oral vivas</p>
             </div>
             <CalendarClock className="w-5 h-5 text-brand" />
           </div>
 
           <div className="space-y-3 flex-1">
-            {upcomingExamsList.slice(0, 2).map((exam) => (
+            {upcomingExamsList.slice(0, 4).map((exam) => (
               <button
                 key={exam.id}
                 type="button"
-                onClick={() => navigate('/exams')}
+                onClick={() => navigate(exam.testFormat === 'Descriptive' ? '/exams?format=descriptive' : '/exams')}
                 className="w-full text-left p-3.5 rounded-xl bg-accent-purpleSoft/60 border border-purple-200/70 hover:border-accent-purple transition-all"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <Badge variant="purple">Online Exam</Badge>
+                  <Badge
+                    variant={
+                      exam.testFormat === 'Descriptive'
+                        ? 'amber'
+                        : exam.testFormat === 'Objective'
+                        ? 'blue'
+                        : 'purple'
+                    }
+                  >
+                    {exam.testFormat || 'Descriptive & Objective'}
+                  </Badge>
                   <span className="text-[11px] font-medium text-slate-500">
                     {formatDate(exam.date)}
                   </span>
@@ -369,30 +367,6 @@ export default function DashboardPage() {
                   {exam.title}
                 </p>
                 <p className="text-[11px] text-slate-600 mt-0.5">{exam.timeWindow}</p>
-              </button>
-            ))}
-
-            {upcomingAssignmentsList.map((asg) => (
-              <button
-                key={asg.id}
-                type="button"
-                onClick={() => navigate(`/assignments?id=${asg.id}`)}
-                className="w-full text-left p-3.5 rounded-xl bg-surface-bg border border-slate-200/80 hover:border-ice transition-all"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant={asg.status === 'Overdue' ? 'red' : 'amber'}>
-                    {asg.status === 'Overdue' ? 'Overdue' : 'Assignment Due'}
-                  </Badge>
-                  <span className="text-[11px] text-slate-500">
-                    {formatDate(asg.deadline)}
-                  </span>
-                </div>
-                <p className="text-xs font-bold text-navy mt-1.5 line-clamp-1">
-                  {asg.title}
-                </p>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  Max Marks: {asg.maxMarks}
-                </p>
               </button>
             ))}
 

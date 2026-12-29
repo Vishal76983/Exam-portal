@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { authService } from '../services/authService';
+import { IS_DEMO_MODE } from '../services/apiClient';
 import { DEMO_STUDENTS } from '../data/mockData';
-import { STORAGE_KEYS, loadFromStorage } from '../utils/storage';
+import { STORAGE_KEYS, loadFromStorage, saveToStorage } from '../utils/storage';
 
 const AuthContext = createContext(null);
 
@@ -35,11 +36,25 @@ export function AuthProvider({
         enrollmentHistory:
           externalUser.enrollmentHistory || safeBase.enrollmentHistory,
       };
-      setSession({
+      const initialSession = {
         token: externalUser.token || `erp-session-${mergedUser.id}`,
         role: mergedUser.role,
         user: mergedUser,
-      });
+      };
+      saveToStorage(STORAGE_KEYS.AUTH_SESSION, initialSession);
+      setSession(initialSession);
+      if (!IS_DEMO_MODE && externalUser.token) {
+        authService
+          .getCurrentSession()
+          .then((freshUser) => {
+            if (!active || !freshUser) return;
+            const resolved = freshUser.user || freshUser;
+            const nextSession = { ...initialSession, user: resolved };
+            saveToStorage(STORAGE_KEYS.AUTH_SESSION, nextSession);
+            setSession(nextSession);
+          })
+          .catch(() => {});
+      }
       setLoading(false);
       return () => {
         active = false;

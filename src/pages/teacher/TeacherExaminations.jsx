@@ -33,6 +33,9 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
   const [startTime, setStartTime] = useState(existing?.startTime || '10:00');
   const [endTime, setEndTime] = useState(existing?.endTime || '12:00');
   const [passingMarks, setPassingMarks] = useState(existing?.passingMarks || 1);
+  const [testFormat, setTestFormat] = useState(
+    existing?.testFormat || 'Descriptive & Objective'
+  );
   const [instructions, setInstructions] = useState(existing?.instructions || '');
   const [questions, setQuestions] = useState(() =>
     Array.isArray(existing?.questions) ? existing.questions : []
@@ -92,6 +95,7 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
         durationMinutes: summary.durationMinutes || 60,
         totalMarks: effectiveTotalMarks > 0 ? effectiveTotalMarks : Number(existing?.totalMarks || 0),
         passingMarks: Number(passingMarks),
+        testFormat,
         instructions: instructions.trim(),
         mode: 'Online',
         questions,
@@ -206,6 +210,23 @@ function ExamFormModal({ state, existing, onClose, onSave, showToast }) {
             value={activeSub?.batch || ''}
             disabled
           />
+        </div>
+
+        <div className="form-group">
+          <label className="form-label" htmlFor="ef-format">
+            Examination Format
+          </label>
+          <select
+            id="ef-format"
+            className="form-select"
+            value={testFormat}
+            onChange={(e) => setTestFormat(e.target.value)}
+          >
+            <option value="Descriptive & Objective">Descriptive &amp; Objective</option>
+            <option value="Descriptive">Descriptive</option>
+            <option value="Objective">Objective</option>
+            <option value="Practical Assessment">Practical Assessment</option>
+          </select>
         </div>
 
         <div className="form-group">
@@ -620,6 +641,19 @@ export default function TeacherExaminations({
                           <div className="te-exam-title" title={ex.name}>
                             {ex.name}
                           </div>
+                          {ex.testFormat && (
+                            <span
+                              className="badge badge-blue"
+                              style={{
+                                marginTop: '4px',
+                                marginBottom: '4px',
+                                fontSize: '0.68rem',
+                                maxWidth: '100%'
+                              }}
+                            >
+                              {ex.testFormat}
+                            </span>
+                          )}
                           <div
                             className="te-exam-desc"
                             title={ex.instructions}

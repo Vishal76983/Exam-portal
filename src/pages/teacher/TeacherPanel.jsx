@@ -13,6 +13,7 @@ import {
   TeacherERPService,
   loadState,
   saveState,
+  syncStateFromBackend,
   syncExaminationLifecycle
 } from '../../services/erpPortalService.js';
 import { getInitials } from '../../utils/formatters.js';
@@ -91,13 +92,20 @@ export default function TeacherPanel({ onNavigatePath }) {
   }, []);
 
   useEffect(() => {
+    let active = true;
+    syncStateFromBackend().then((remote) => {
+      if (active && remote) setState(remote);
+    });
     const onStorage = (e) => {
       if (!e.key || e.key === STORAGE_KEY || e.key === DOUBTS_STORAGE_KEY) {
         setState(loadState());
       }
     };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    return () => {
+      active = false;
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
 
   const handleLogout = () => {

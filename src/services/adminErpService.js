@@ -213,11 +213,33 @@ export const ADMIN_STORAGE_KEY = 'streamline_admin_portal_state_v1';
     return clone(INITIAL_ADMIN_DATA);
   }
 
-  function saveAdminState(adminState) {
+  function saveAdminState(adminState, syncRemote = true) {
     try {
       localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(adminState));
+      if (syncRemote && typeof window !== 'undefined' && typeof fetch === 'function') {
+        fetch('/api/erp/admin/state', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(adminState)
+        }).catch(() => {});
+      }
     } catch {
       // Ignore storage quota/restriction errors
+    }
+  }
+
+  async function syncAdminStateFromBackend() {
+    try {
+      const res = await fetch('/api/erp/admin/state', {
+        headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) return null;
+      const remote = await res.json();
+      if (!remote || typeof remote !== 'object') return null;
+      saveAdminState(remote, false);
+      return remote;
+    } catch {
+      return null;
     }
   }
 
@@ -322,6 +344,7 @@ export {
   EXTRA_ERP_STUDENTS,
   loadAdminState,
   saveAdminState,
+  syncAdminStateFromBackend,
   getAllStudents,
   getAllTeachers,
   formatNowTimestamp,

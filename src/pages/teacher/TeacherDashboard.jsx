@@ -14,7 +14,13 @@ export default function TeacherDashboard({ state, navigateTo, onSelectCourse }) 
       dash.summary?.totalStudents ??
       state.courses.reduce((sum, c) => sum + (c.enrolledStudentsCount || 0), 0),
     todaysLectures: dash.summary?.todaysLectures ?? 0,
-    totalExaminations: (state.examinations || []).length
+    totalExaminations: (state.examinations || []).length,
+    scheduledExams:
+      dash.summary?.scheduledExams ??
+      state.examinations.filter(
+        (e) =>
+          e.status === 'Scheduled' || e.approvalStatus === 'Pending Admin Approval'
+      ).length
   };
   const todaysSchedule = dash.todaysSchedule || [];
   const pendingTasks = (dash.pendingTasks || []).filter(

@@ -1,0 +1,5552 @@
+{
+  "DEMO_STUDENTS": [
+    {
+      "id": "stu-101",
+      "studentId": "AITM-2026-CS042",
+      "name": "Aarav Sharma",
+      "email": "student@streamlinetech.edu",
+      "password": "Student@123",
+      "role": "STUDENT",
+      "mobile": "+91 98765 43210",
+      "branch": "Computer Science & Engineering — North Campus",
+      "batch": "Batch 2026-A (Full Stack Track)",
+      "semester": "Semester IV",
+      "enrollmentYear": "2025",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=240&q=80",
+      "address": "42 Knowledge Park, Sector 18, Pune, Maharashtra",
+      "guardianContact": "+91 98220 11445",
+      "notificationPreferences": {
+        "emailAlerts": true,
+        "examReminders": true,
+        "doubtReplies": true,
+        "vivaUpdates": true
+      },
+      "enrolledCourseIds": [
+        "crs-java",
+        "crs-python",
+        "crs-web",
+        "crs-dbms",
+        "crs-dsa"
+      ],
+      "enrollmentHistory": [
+        {
+          "courseCode": "JAVA-301",
+          "courseName": "Java Programming & Spring Boot",
+          "enrolledOn": "2026-01-10",
+          "status": "Active"
+        },
+        {
+          "courseCode": "PYTH-204",
+          "courseName": "Python Programming & Data Analysis",
+          "enrolledOn": "2026-01-12",
+          "status": "Completed"
+        },
+        {
+          "courseCode": "WEBD-210",
+          "courseName": "Modern Full-Stack Web Development",
+          "enrolledOn": "2026-02-01",
+          "status": "Active"
+        },
+        {
+          "courseCode": "DBMS-305",
+          "courseName": "Database Management Systems & SQL",
+          "enrolledOn": "2026-02-15",
+          "status": "Active"
+        },
+        {
+          "courseCode": "DSAL-202",
+          "courseName": "Data Structures & Algorithms",
+          "enrolledOn": "2025-11-05",
+          "status": "Completed"
+        }
+      ]
+    }
+  ],
+  "INSTRUCTORS": [
+    {
+      "id": "inst-1",
+      "name": "Dr. Vikramaditya Rao",
+      "designation": "Senior Principal Faculty — Enterprise Java",
+      "department": "Computer Science & Engineering",
+      "qualification": "Ph.D. in Distributed Systems, IIT Bombay",
+      "experience": "14 Years",
+      "email": "v.rao@streamlinetech.edu",
+      "avatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80",
+      "bio": "Specialist in Java Concurrency, Spring Boot Microservices, and enterprise SQL Server architectures."
+    },
+    {
+      "id": "inst-2",
+      "name": "Prof. Meera Krishnan",
+      "designation": "Lead Instructor — Python & Applied ML",
+      "department": "Data Science & AI",
+      "qualification": "M.Tech in AI, IISc Bengaluru",
+      "experience": "10 Years",
+      "email": "m.krishnan@streamlinetech.edu",
+      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
+      "bio": "Focuses on Pythonic design, analytical pipelines, and clean software engineering practices."
+    },
+    {
+      "id": "inst-3",
+      "name": "Rohan Malhotra",
+      "designation": "Principal Architect — Web Technologies",
+      "department": "Software Engineering",
+      "qualification": "B.Tech CSE, NIT Trichy",
+      "experience": "11 Years",
+      "email": "r.malhotra@streamlinetech.edu",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
+      "bio": "Full-stack engineer mentoring students on React, Tailwind CSS, REST APIs, and accessible UI systems."
+    },
+    {
+      "id": "inst-4",
+      "name": "Dr. Ananya Sengupta",
+      "designation": "Associate Professor — Algorithms & Databases",
+      "department": "Core Computing",
+      "qualification": "Ph.D. in Database Theory, Jadavpur University",
+      "experience": "12 Years",
+      "email": "a.sengupta@streamlinetech.edu",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
+      "bio": "Researches query optimization, relational schema normalization, and graph algorithms."
+    }
+  ],
+  "COURSES": [
+    {
+      "id": "crs-java",
+      "code": "JAVA-301",
+      "title": "Java Programming & Spring Boot Architecture",
+      "shortDesc": "Master Core Java, OOP, Collections, JDBC, and production REST APIs with Spring Boot.",
+      "description": "A comprehensive engineering course taking you from Core Java fundamentals, memory management, and multithreading through building scalable multi-layered REST APIs using Spring Boot and SQL Server.",
+      "instructorId": "inst-1",
+      "status": "In Progress",
+      "duration": "14 Weeks • 48 Hours",
+      "startDate": "2026-01-10",
+      "endDate": "2026-04-30",
+      "thumbnail": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80",
+      "category": "Backend Engineering",
+      "credits": 4,
+      "subjects": [
+        {
+          "id": "sub-java-1",
+          "name": "Core Java & Object-Oriented Design",
+          "chapters": [
+            {
+              "id": "ch-java-1",
+              "title": "Chapter 1: JVM Internals & OOP Principles",
+              "topics": [
+                {
+                  "id": "top-java-1",
+                  "title": "JVM Memory Model, Stack vs Heap & Classloading"
+                },
+                {
+                  "id": "top-java-2",
+                  "title": "Polymorphism, Interfaces & SOLID Design"
+                }
+              ]
+            },
+            {
+              "id": "ch-java-2",
+              "title": "Chapter 2: Collections, Generics & Streams",
+              "topics": [
+                {
+                  "id": "top-java-3",
+                  "title": "HashMap Internals & Concurrent Collections"
+                },
+                {
+                  "id": "top-java-4",
+                  "title": "Functional Programming with Java Streams API"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sub-java-2",
+          "name": "Spring Boot REST & Persistence",
+          "chapters": [
+            {
+              "id": "ch-java-3",
+              "title": "Chapter 3: Spring IoC & REST Controllers",
+              "topics": [
+                {
+                  "id": "top-java-5",
+                  "title": "Dependency Injection & Bean Lifecycle"
+                },
+                {
+                  "id": "top-java-6",
+                  "title": "Building Validated REST APIs with Spring Data JPA"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crs-python",
+      "code": "PYTH-204",
+      "title": "Python Programming & Applied Data Science",
+      "shortDesc": "Write idiomatic Python, automate workflows, and build analytical pipelines with NumPy & Pandas.",
+      "description": "Designed for computer science undergraduates to build deep fluency in Python 3 data structures, decorators, file I/O, NumPy vectorization, Pandas data wrangling, and visualization.",
+      "instructorId": "inst-2",
+      "status": "Completed",
+      "duration": "10 Weeks • 36 Hours",
+      "startDate": "2026-01-12",
+      "endDate": "2026-03-25",
+      "thumbnail": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+      "category": "Programming & Analytics",
+      "credits": 4,
+      "subjects": [
+        {
+          "id": "sub-py-1",
+          "name": "Modern Python Core",
+          "chapters": [
+            {
+              "id": "ch-py-1",
+              "title": "Chapter 1: Pythonic Data Structures & Functions",
+              "topics": [
+                {
+                  "id": "top-py-1",
+                  "title": "Comprehensions, Generators & Iterators"
+                },
+                {
+                  "id": "top-py-2",
+                  "title": "Decorators, Context Managers & Type Hints"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sub-py-2",
+          "name": "Data Analysis with Pandas",
+          "chapters": [
+            {
+              "id": "ch-py-2",
+              "title": "Chapter 2: Vectorized Computation & DataFrames",
+              "topics": [
+                {
+                  "id": "top-py-3",
+                  "title": "NumPy Broadcasting & Pandas GroupBy Pipelines"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crs-web",
+      "code": "WEBD-210",
+      "title": "Modern Full-Stack Web Development",
+      "shortDesc": "Build responsive interfaces with HTML5, CSS3, JavaScript ES6+, React, and Tailwind CSS.",
+      "description": "Hands-on training covering semantic HTML5, responsive CSS Grid/Flexbox, asynchronous JavaScript, React Hooks, state management, and REST API consumption.",
+      "instructorId": "inst-3",
+      "status": "In Progress",
+      "duration": "12 Weeks • 42 Hours",
+      "startDate": "2026-02-01",
+      "endDate": "2026-05-15",
+      "thumbnail": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
+      "category": "Frontend & Web",
+      "credits": 4,
+      "subjects": [
+        {
+          "id": "sub-web-1",
+          "name": "Modern JavaScript & Browser APIs",
+          "chapters": [
+            {
+              "id": "ch-web-1",
+              "title": "Chapter 1: Async JS, Event Loop & Fetch",
+              "topics": [
+                {
+                  "id": "top-web-1",
+                  "title": "Microtasks, Promises & Async/Await Patterns"
+                },
+                {
+                  "id": "top-web-2",
+                  "title": "DOM Optimization & Accessible Event Handling"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sub-web-2",
+          "name": "React Architecture & Tailwind UI",
+          "chapters": [
+            {
+              "id": "ch-web-2",
+              "title": "Chapter 2: Component Composition & Routing",
+              "topics": [
+                {
+                  "id": "top-web-3",
+                  "title": "Context API, Custom Hooks & React Router v6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crs-dbms",
+      "code": "DBMS-305",
+      "title": "Database Management Systems & SQL Server",
+      "shortDesc": "Relational modeling, normalization, T-SQL queries, indexing, and transaction isolation.",
+      "description": "Learn database design from ER diagrams and BCNF normalization to writing complex T-SQL joins, stored procedures, execution plan tuning, and ACID transactions.",
+      "instructorId": "inst-4",
+      "status": "In Progress",
+      "duration": "10 Weeks • 34 Hours",
+      "startDate": "2026-02-15",
+      "endDate": "2026-05-20",
+      "thumbnail": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80",
+      "category": "Database Systems",
+      "credits": 3,
+      "subjects": [
+        {
+          "id": "sub-db-1",
+          "name": "Relational Theory & Normalization",
+          "chapters": [
+            {
+              "id": "ch-db-1",
+              "title": "Chapter 1: ER Modeling & Normal Forms",
+              "topics": [
+                {
+                  "id": "top-db-1",
+                  "title": "Functional Dependencies, 3NF and BCNF"
+                },
+                {
+                  "id": "top-db-2",
+                  "title": "Indexing, B-Trees & Query Execution Plans"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sub-db-2",
+          "name": "Transactions & Concurrency Control",
+          "chapters": [
+            {
+              "id": "ch-db-2",
+              "title": "Chapter 2: ACID Properties & Locking",
+              "topics": [
+                {
+                  "id": "top-db-3",
+                  "title": "Isolation Levels, Deadlocks & MVCC"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crs-dsa",
+      "code": "DSAL-202",
+      "title": "Data Structures & Algorithms",
+      "shortDesc": "Master asymptotic analysis, trees, graphs, dynamic programming, and technical problem solving.",
+      "description": "Rigorous problem-solving curriculum covering recursion, linked structures, balanced trees, shortest-path graph algorithms, greedy strategies, and dynamic programming.",
+      "instructorId": "inst-4",
+      "status": "Completed",
+      "duration": "12 Weeks • 40 Hours",
+      "startDate": "2025-11-05",
+      "endDate": "2026-02-10",
+      "thumbnail": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80",
+      "category": "Core Computer Science",
+      "credits": 4,
+      "subjects": [
+        {
+          "id": "sub-dsa-1",
+          "name": "Linear & Hierarchical Structures",
+          "chapters": [
+            {
+              "id": "ch-dsa-1",
+              "title": "Chapter 1: Trees, Heaps & Tries",
+              "topics": [
+                {
+                  "id": "top-dsa-1",
+                  "title": "Binary Search Trees & AVL Rotations"
+                },
+                {
+                  "id": "top-dsa-2",
+                  "title": "Priority Queues & Heapify Analysis"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sub-dsa-2",
+          "name": "Graphs & Dynamic Programming",
+          "chapters": [
+            {
+              "id": "ch-dsa-2",
+              "title": "Chapter 2: Shortest Paths & Memoization",
+              "topics": [
+                {
+                  "id": "top-dsa-3",
+                  "title": "Dijkstra, Bellman-Ford & Topological Sort"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "LECTURES": [
+    {
+      "id": "lec-101",
+      "courseId": "crs-java",
+      "subjectId": "sub-java-1",
+      "chapterId": "ch-java-1",
+      "topicId": "top-java-1",
+      "title": "1.1 JVM Architecture, Classloaders & Runtime Data Areas",
+      "durationSeconds": 75,
+      "durationLabel": "01:15",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-08",
+      "summary": "Walkthrough of Method Area, Heap generations, Stack frames, and Garbage Collection roots."
+    },
+    {
+      "id": "lec-102",
+      "courseId": "crs-java",
+      "subjectId": "sub-java-1",
+      "chapterId": "ch-java-1",
+      "topicId": "top-java-2",
+      "title": "1.2 Interface Segregation & Runtime Polymorphism in Java",
+      "durationSeconds": 60,
+      "durationLabel": "01:00",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-09",
+      "summary": "Practical refactoring of coupled payment processors using interfaces and Strategy pattern."
+    },
+    {
+      "id": "lec-103",
+      "courseId": "crs-java",
+      "subjectId": "sub-java-1",
+      "chapterId": "ch-java-2",
+      "topicId": "top-java-3",
+      "title": "2.1 HashMap Collision Handling & Java 8 Treeify",
+      "durationSeconds": 60,
+      "durationLabel": "01:00",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-10",
+      "summary": "Deep dive into equals/hashCode contract, bucket resizing, and Red-Black tree conversion."
+    },
+    {
+      "id": "lec-104",
+      "courseId": "crs-java",
+      "subjectId": "sub-java-1",
+      "chapterId": "ch-java-2",
+      "topicId": "top-java-4",
+      "title": "2.2 Stream Collectors, Optional & Parallel Pipelines",
+      "durationSeconds": 45,
+      "durationLabel": "00:45",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-11",
+      "summary": "Writing declarative data transformations without mutating shared state."
+    },
+    {
+      "id": "lec-105",
+      "courseId": "crs-java",
+      "subjectId": "sub-java-2",
+      "chapterId": "ch-java-3",
+      "topicId": "top-java-5",
+      "title": "3.1 Spring IoC Container & Constructor Injection",
+      "durationSeconds": 60,
+      "durationLabel": "01:00",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-12",
+      "summary": "Configuring Spring Beans cleanly and avoiding circular dependencies."
+    },
+    {
+      "id": "lec-201",
+      "courseId": "crs-python",
+      "subjectId": "sub-py-1",
+      "chapterId": "ch-py-1",
+      "topicId": "top-py-1",
+      "title": "1.1 Lazy Evaluation with Generators & Yield Expressions",
+      "durationSeconds": 60,
+      "durationLabel": "01:00",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-11-18",
+      "summary": "Memory-efficient iteration over multi-gigabyte log files."
+    },
+    {
+      "id": "lec-202",
+      "courseId": "crs-python",
+      "subjectId": "sub-py-1",
+      "chapterId": "ch-py-1",
+      "topicId": "top-py-2",
+      "title": "1.2 Writing Reusable Decorators & Context Managers",
+      "durationSeconds": 45,
+      "durationLabel": "00:45",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-11-21",
+      "summary": "Using functools.wraps and contextlib for clean resource lifecycle management."
+    },
+    {
+      "id": "lec-203",
+      "courseId": "crs-python",
+      "subjectId": "sub-py-2",
+      "chapterId": "ch-py-2",
+      "topicId": "top-py-3",
+      "title": "2.1 Pandas MultiIndex Aggregation & Pivot Operations",
+      "durationSeconds": 60,
+      "durationLabel": "01:00",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-11-28",
+      "summary": "Vectorized GroupBy transforms and handling missing telemetry cleanly."
+    },
+    {
+      "id": "lec-301",
+      "courseId": "crs-web",
+      "subjectId": "sub-web-1",
+      "chapterId": "ch-web-1",
+      "topicId": "top-web-1",
+      "title": "1.1 JavaScript Event Loop, Call Stack & Microtask Queue",
+      "durationSeconds": 60,
+      "durationLabel": "01:00",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-04",
+      "summary": "Visualizing promise resolution order versus macrotask timers."
+    },
+    {
+      "id": "lec-302",
+      "courseId": "crs-web",
+      "subjectId": "sub-web-1",
+      "chapterId": "ch-web-1",
+      "topicId": "top-web-2",
+      "title": "1.2 Event Delegation & Keyboard Accessibility Patterns",
+      "durationSeconds": 45,
+      "durationLabel": "00:45",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-07",
+      "summary": "Building WAI-ARIA compliant interactive lists and modals."
+    },
+    {
+      "id": "lec-303",
+      "courseId": "crs-web",
+      "subjectId": "sub-web-2",
+      "chapterId": "ch-web-2",
+      "topicId": "top-web-3",
+      "title": "2.1 React Context API & Protected Route Guards",
+      "durationSeconds": 75,
+      "durationLabel": "01:15",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-11",
+      "summary": "Structuring scalable authentication context and nested layout routes."
+    },
+    {
+      "id": "lec-304",
+      "courseId": "crs-web",
+      "subjectId": "sub-web-2",
+      "chapterId": "ch-web-2",
+      "topicId": "top-web-3",
+      "title": "2.2 Building Responsive Dashboards with Tailwind CSS",
+      "durationSeconds": 60,
+      "durationLabel": "01:00",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-12",
+      "summary": "Design tokens, mobile drawer navigation, and grid breakpoints."
+    },
+    {
+      "id": "lec-401",
+      "courseId": "crs-dbms",
+      "subjectId": "sub-db-1",
+      "chapterId": "ch-db-1",
+      "topicId": "top-db-1",
+      "title": "1.1 Dependency Preservation & BCNF Decomposition",
+      "durationSeconds": 60,
+      "durationLabel": "01:00",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-05",
+      "summary": "Step-by-step decomposition of multi-attribute candidate keys."
+    },
+    {
+      "id": "lec-402",
+      "courseId": "crs-dbms",
+      "subjectId": "sub-db-1",
+      "chapterId": "ch-db-1",
+      "topicId": "top-db-2",
+      "title": "1.2 Clustered vs Non-Clustered Indexes in SQL Server",
+      "durationSeconds": 60,
+      "durationLabel": "01:00",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-09",
+      "summary": "Reading execution plans and eliminating costly key lookups."
+    },
+    {
+      "id": "lec-403",
+      "courseId": "crs-dbms",
+      "subjectId": "sub-db-2",
+      "chapterId": "ch-db-2",
+      "topicId": "top-db-3",
+      "title": "2.1 Transaction Isolation Levels & Phantom Reads",
+      "durationSeconds": 45,
+      "durationLabel": "00:45",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-12-12",
+      "summary": "Comparing Read Committed, Snapshot Isolation, and Serializable locks."
+    },
+    {
+      "id": "lec-501",
+      "courseId": "crs-dsa",
+      "subjectId": "sub-dsa-1",
+      "chapterId": "ch-dsa-1",
+      "topicId": "top-dsa-1",
+      "title": "1.1 AVL Tree Single & Double Rotations Explained",
+      "durationSeconds": 60,
+      "durationLabel": "01:00",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2025-12-10",
+      "summary": "Maintaining O(log n) height balance after insertions and deletions."
+    },
+    {
+      "id": "lec-502",
+      "courseId": "crs-dsa",
+      "subjectId": "sub-dsa-1",
+      "chapterId": "ch-dsa-1",
+      "topicId": "top-dsa-2",
+      "title": "1.2 Linear Time Heapify & Top-K Selection Problems",
+      "durationSeconds": 45,
+      "durationLabel": "00:45",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2025-12-18",
+      "summary": "Proving O(n) bottom-up heap construction complexity."
+    },
+    {
+      "id": "lec-503",
+      "courseId": "crs-dsa",
+      "subjectId": "sub-dsa-2",
+      "chapterId": "ch-dsa-2",
+      "topicId": "top-dsa-3",
+      "title": "2.1 Dijkstra Shortest Path with Min-Heap Optimization",
+      "durationSeconds": 75,
+      "durationLabel": "01:15",
+      "videoUrl": "https://youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg&si=G-xUYLPTn0_PhiSi",
+      "uploadedAt": "2026-01-05",
+      "summary": "Edge relaxation mechanics and why negative edge weights break Dijkstra."
+    }
+  ],
+  "LIVE_LECTURES": [
+    {
+      "id": "live-101",
+      "courseId": "crs-java",
+      "title": "Live Session: JVM Memory Profiling & GC Tuning Workshop",
+      "instructorName": "Dr. Vikramaditya Rao",
+      "instructorRole": "Senior Principal Faculty — Enterprise Java",
+      "batch": "Batch 2026-A (Full Stack Track)",
+      "scheduledAt": "2026-12-24T14:00:00",
+      "durationMinutes": 60,
+      "status": "Live Now",
+      "platform": "Jitsi Live Classroom",
+      "sessionLink": "https://meet.jit.si/StreamlineTech-Live-JAVA301-JVM",
+      "agenda": "Live walkthrough of VisualVM heap dumps, G1GC tuning flags, and interactive Q&A on thread contention."
+    },
+    {
+      "id": "live-102",
+      "courseId": "crs-java",
+      "title": "Live Doubt Clearing: Spring Boot REST & JPA Transactions",
+      "instructorName": "Dr. Vikramaditya Rao",
+      "instructorRole": "Senior Principal Faculty — Enterprise Java",
+      "batch": "Batch 2026-A (Full Stack Track)",
+      "scheduledAt": "2026-12-26T11:00:00",
+      "durationMinutes": 45,
+      "status": "Upcoming",
+      "platform": "Jitsi Live Classroom",
+      "sessionLink": "https://meet.jit.si/StreamlineTech-Live-JAVA301-Spring",
+      "agenda": "Hands-on debugging of @Transactional propagation, N+1 query elimination, and global exception handlers."
+    },
+    {
+      "id": "live-201",
+      "courseId": "crs-python",
+      "title": "Live Lab Review: Pandas Cohort Pipeline & Memory Optimization",
+      "instructorName": "Prof. Meera Krishnan",
+      "instructorRole": "Lead Data Science Faculty",
+      "batch": "Batch 2026-A (Full Stack Track)",
+      "scheduledAt": "2026-12-20T16:00:00",
+      "durationMinutes": 60,
+      "status": "Completed",
+      "platform": "Jitsi Live Classroom",
+      "sessionLink": "https://meet.jit.si/StreamlineTech-Live-PYTH204-Pandas",
+      "agenda": "Reviewed vectorized DataFrame operations and categorical memory reduction benchmarks."
+    },
+    {
+      "id": "live-301",
+      "courseId": "crs-web",
+      "title": "Live Architecture Session: React Router v6 & Accessible Modals",
+      "instructorName": "Rohan Malhotra",
+      "instructorRole": "Principal Frontend Architect",
+      "batch": "Batch 2026-A (Full Stack Track)",
+      "scheduledAt": "2026-12-24T15:30:00",
+      "durationMinutes": 60,
+      "status": "Live Now",
+      "platform": "Jitsi Live Classroom",
+      "sessionLink": "https://meet.jit.si/StreamlineTech-Live-WEBD210-React",
+      "agenda": "Live coding session covering focus trapping, keyboard navigation, and Context Provider memoization."
+    },
+    {
+      "id": "live-302",
+      "courseId": "crs-web",
+      "title": "Live Workshop: Browser Event Loop & Promise Combinators",
+      "instructorName": "Rohan Malhotra",
+      "instructorRole": "Principal Frontend Architect",
+      "batch": "Batch 2026-A (Full Stack Track)",
+      "scheduledAt": "2026-12-27T17:00:00",
+      "durationMinutes": 50,
+      "status": "Upcoming",
+      "platform": "Jitsi Live Classroom",
+      "sessionLink": "https://meet.jit.si/StreamlineTech-Live-WEBD210-Async",
+      "agenda": "Interactive execution tracing of microtasks, macrotasks, and requestAnimationFrame."
+    },
+    {
+      "id": "live-401",
+      "courseId": "crs-dbms",
+      "title": "Live Query Clinic: BCNF Proofs & SQL Server Execution Plans",
+      "instructorName": "Dr. Ananya Sengupta",
+      "instructorRole": "Associate Professor — Core Computing",
+      "batch": "Batch 2026-A (Full Stack Track)",
+      "scheduledAt": "2026-12-25T10:30:00",
+      "durationMinutes": 60,
+      "status": "Upcoming",
+      "platform": "Jitsi Live Classroom",
+      "sessionLink": "https://meet.jit.si/StreamlineTech-Live-DBMS305-Tuning",
+      "agenda": "Step-by-step live analysis of clustered vs non-clustered index seeks and isolation levels."
+    },
+    {
+      "id": "live-501",
+      "courseId": "crs-dsa",
+      "title": "Live Problem Solving: Graph Shortest Paths & Dijkstra Walkthrough",
+      "instructorName": "Dr. Ananya Sengupta",
+      "instructorRole": "Associate Professor — Core Computing",
+      "batch": "Batch 2026-A (Full Stack Track)",
+      "scheduledAt": "2026-01-12T15:00:00",
+      "durationMinutes": 60,
+      "status": "Completed",
+      "platform": "Jitsi Live Classroom",
+      "sessionLink": "https://meet.jit.si/StreamlineTech-Live-DSAL202-Graphs",
+      "agenda": "Whiteboard walkthrough of priority queue relaxation and Bellman-Ford negative cycle detection."
+    }
+  ],
+  "INITIAL_LECTURE_PROGRESS": {
+    "lec-101": {
+      "lastPosition": 70,
+      "duration": 75,
+      "completed": true,
+      "updatedAt": "2026-12-10T10:15:00Z"
+    },
+    "lec-102": {
+      "lastPosition": 56,
+      "duration": 60,
+      "completed": true,
+      "updatedAt": "2026-12-10T11:30:00Z"
+    },
+    "lec-103": {
+      "lastPosition": 34,
+      "duration": 60,
+      "completed": false,
+      "updatedAt": "2026-12-11T16:40:00Z"
+    },
+    "lec-201": {
+      "lastPosition": 58,
+      "duration": 60,
+      "completed": true,
+      "updatedAt": "2026-11-22T09:10:00Z"
+    },
+    "lec-202": {
+      "lastPosition": 43,
+      "duration": 45,
+      "completed": true,
+      "updatedAt": "2026-11-24T14:20:00Z"
+    },
+    "lec-203": {
+      "lastPosition": 58,
+      "duration": 60,
+      "completed": true,
+      "updatedAt": "2026-12-01T18:05:00Z"
+    },
+    "lec-301": {
+      "lastPosition": 55,
+      "duration": 60,
+      "completed": true,
+      "updatedAt": "2026-12-06T12:00:00Z"
+    },
+    "lec-302": {
+      "lastPosition": 22,
+      "duration": 45,
+      "completed": false,
+      "updatedAt": "2026-12-08T15:10:00Z"
+    },
+    "lec-401": {
+      "lastPosition": 56,
+      "duration": 60,
+      "completed": true,
+      "updatedAt": "2026-12-07T09:45:00Z"
+    },
+    "lec-501": {
+      "lastPosition": 57,
+      "duration": 60,
+      "completed": true,
+      "updatedAt": "2025-12-15T10:00:00Z"
+    },
+    "lec-502": {
+      "lastPosition": 42,
+      "duration": 45,
+      "completed": true,
+      "updatedAt": "2025-12-22T11:20:00Z"
+    },
+    "lec-503": {
+      "lastPosition": 71,
+      "duration": 75,
+      "completed": true,
+      "updatedAt": "2026-01-08T17:30:00Z"
+    }
+  },
+  "INITIAL_FAVORITE_LECTURES": [
+    "lec-101",
+    "lec-301",
+    "lec-503"
+  ],
+  "STUDY_MATERIALS": [
+    {
+      "id": "mat-1",
+      "title": "JVM Memory Model & Garbage Collection Architecture",
+      "fileName": "JVM_Memory_Architecture_Notes.pdf",
+      "fileType": "PDF",
+      "fileSize": "428 KB",
+      "courseId": "crs-java",
+      "subjectId": "sub-java-1",
+      "chapterId": "ch-java-1",
+      "topicId": "top-java-1",
+      "uploadedAt": "2026-12-12",
+      "fileUrl": "/samples/JVM_Memory_Architecture_Notes.pdf",
+      "isRecent": true
+    },
+    {
+      "id": "mat-2",
+      "title": "Java Collections & HashMap Internal Mechanics",
+      "fileName": "Java_Collections_Reference.pdf",
+      "fileType": "PDF",
+      "fileSize": "512 KB",
+      "courseId": "crs-java",
+      "subjectId": "sub-java-1",
+      "chapterId": "ch-java-2",
+      "topicId": "top-java-3",
+      "uploadedAt": "2026-12-10",
+      "fileUrl": "/samples/Java_Collections_Reference.pdf",
+      "isRecent": true
+    },
+    {
+      "id": "mat-3",
+      "title": "Spring Boot REST API Best Practices Deck",
+      "fileName": "Spring_Boot_REST_Slides.pptx",
+      "fileType": "PPT",
+      "fileSize": "1.4 MB",
+      "courseId": "crs-java",
+      "subjectId": "sub-java-2",
+      "chapterId": "ch-java-3",
+      "topicId": "top-java-5",
+      "uploadedAt": "2026-12-11",
+      "fileUrl": "/samples/Spring_Boot_REST_Slides.pptx",
+      "isRecent": true
+    },
+    {
+      "id": "mat-4",
+      "title": "Python Generators & Decorators Workbook",
+      "fileName": "Python_Decorators_Workbook.pdf",
+      "fileType": "PDF",
+      "fileSize": "365 KB",
+      "courseId": "crs-python",
+      "subjectId": "sub-py-1",
+      "chapterId": "ch-py-1",
+      "topicId": "top-py-2",
+      "uploadedAt": "2026-11-22",
+      "fileUrl": "/samples/Python_Decorators_Workbook.pdf",
+      "isRecent": false
+    },
+    {
+      "id": "mat-5",
+      "title": "Pandas Data Wrangling Cheat Sheet",
+      "fileName": "Pandas_Data_Wrangling_Guide.docx",
+      "fileType": "DOCX",
+      "fileSize": "215 KB",
+      "courseId": "crs-python",
+      "subjectId": "sub-py-2",
+      "chapterId": "ch-py-2",
+      "topicId": "top-py-3",
+      "uploadedAt": "2026-11-29",
+      "fileUrl": "/samples/Pandas_Data_Wrangling_Guide.docx",
+      "isRecent": false
+    },
+    {
+      "id": "mat-6",
+      "title": "Asynchronous JavaScript & Event Loop Notes",
+      "fileName": "Async_JS_Event_Loop.pdf",
+      "fileType": "PDF",
+      "fileSize": "390 KB",
+      "courseId": "crs-web",
+      "subjectId": "sub-web-1",
+      "chapterId": "ch-web-1",
+      "topicId": "top-web-1",
+      "uploadedAt": "2026-12-08",
+      "fileUrl": "/samples/Async_JS_Event_Loop.pdf",
+      "isRecent": true
+    },
+    {
+      "id": "mat-7",
+      "title": "React Component Patterns & Routing Lab Sheet",
+      "fileName": "React_Router_Lab_Manual.doc",
+      "fileType": "DOC",
+      "fileSize": "188 KB",
+      "courseId": "crs-web",
+      "subjectId": "sub-web-2",
+      "chapterId": "ch-web-2",
+      "topicId": "top-web-3",
+      "uploadedAt": "2026-12-11",
+      "fileUrl": "/samples/React_Router_Lab_Manual.doc",
+      "isRecent": true
+    },
+    {
+      "id": "mat-8",
+      "title": "Relational Normalization & BCNF Solved Examples",
+      "fileName": "DBMS_BCNF_Solved_Examples.pdf",
+      "fileType": "PDF",
+      "fileSize": "470 KB",
+      "courseId": "crs-dbms",
+      "subjectId": "sub-db-1",
+      "chapterId": "ch-db-1",
+      "topicId": "top-db-1",
+      "uploadedAt": "2026-12-06",
+      "fileUrl": "/samples/DBMS_BCNF_Solved_Examples.pdf",
+      "isRecent": false
+    },
+    {
+      "id": "mat-9",
+      "title": "SQL Server Indexing & Execution Plan Tuning",
+      "fileName": "SQL_Server_Indexing_Deck.pptx",
+      "fileType": "PPT",
+      "fileSize": "1.1 MB",
+      "courseId": "crs-dbms",
+      "subjectId": "sub-db-1",
+      "chapterId": "ch-db-1",
+      "topicId": "top-db-2",
+      "uploadedAt": "2026-12-10",
+      "fileUrl": "/samples/SQL_Server_Indexing_Deck.pptx",
+      "isRecent": true
+    },
+    {
+      "id": "mat-10",
+      "title": "Graph Algorithms & Shortest Path Proofs",
+      "fileName": "DSA_Graph_Algorithms_Notes.pdf",
+      "fileType": "PDF",
+      "fileSize": "540 KB",
+      "courseId": "crs-dsa",
+      "subjectId": "sub-dsa-2",
+      "chapterId": "ch-dsa-2",
+      "topicId": "top-dsa-3",
+      "uploadedAt": "2026-01-06",
+      "fileUrl": "/samples/DSA_Graph_Algorithms_Notes.pdf",
+      "isRecent": false
+    },
+    {
+      "id": "mat-11",
+      "title": "AVL Tree Balancing Worksheet",
+      "fileName": "AVL_Rotations_Worksheet.docx",
+      "fileType": "DOCX",
+      "fileSize": "195 KB",
+      "courseId": "crs-dsa",
+      "subjectId": "sub-dsa-1",
+      "chapterId": "ch-dsa-1",
+      "topicId": "top-dsa-1",
+      "uploadedAt": "2025-12-14",
+      "fileUrl": "/samples/AVL_Rotations_Worksheet.docx",
+      "isRecent": false
+    }
+  ],
+  "EXAMS": [
+    {
+      "id": "exm-desc-1",
+      "title": "Core Java & Architecture — Descriptive Theory Test",
+      "testFormat": "Descriptive",
+      "courseId": "crs-java",
+      "date": "2026-12-15",
+      "timeWindow": "Available Now — Closes Dec 25, 11:59 PM",
+      "durationMinutes": 45,
+      "maximumMarks": 50,
+      "passingMarks": 20,
+      "status": "Available",
+      "attemptsUsed": 0,
+      "allowedAttempts": 1,
+      "publishResultImmediately": false,
+      "instructions": [
+        "This is a dedicated Descriptive Test with structured long-form and architectural reasoning questions.",
+        "Answer every question thoroughly in your own words with technical precision, examples, and edge cases.",
+        "Write at least 25 characters per response for provisional rubric evaluation; final grades are reviewed by faculty.",
+        "Proctoring rules remain active: switching tabs or minimizing the window terminates the exam immediately."
+      ],
+      "questions": [
+        {
+          "id": "qd-1",
+          "type": "descriptive",
+          "section": "Section A — JVM & Concurrency Architecture",
+          "marks": 15,
+          "text": "Explain how the JVM Memory Model organizes Heap generations (Eden, Survivor, Old Gen) and Metaspace. Discuss how G1GC minimizes Stop-The-World pauses in enterprise Spring Boot microservices.",
+          "placeholder": "Write a structured technical explanation covering heap regions, object promotion, and G1GC mixed collections..."
+        },
+        {
+          "id": "qd-2",
+          "type": "descriptive",
+          "section": "Section A — Thread Safety & Collections",
+          "marks": 15,
+          "text": "Compare HashMap, synchronizedMap, and ConcurrentHashMap internals in Java 17. Why does ConcurrentHashMap disallow null keys/values, and how does CAS + per-bin synchronization improve throughput?",
+          "placeholder": "Detail bucket structure, treeification, CAS operations, and null-key concurrency ambiguity..."
+        },
+        {
+          "id": "qd-3",
+          "type": "descriptive",
+          "section": "Section B — Spring Boot Backend Design",
+          "marks": 10,
+          "text": "Describe the Spring IoC Container bean lifecycle from instantiation to destruction, and explain why constructor injection is preferred over field injection in production services.",
+          "placeholder": "Cover BeanFactory/ApplicationContext, post-processors, immutability, and unit testability..."
+        },
+        {
+          "id": "qd-4",
+          "type": "descriptive",
+          "section": "Section B — REST API Resilience",
+          "marks": 10,
+          "text": "Design a global exception-handling strategy using @RestControllerAdvice and Bean Validation (@Valid) that returns standardized problem details without leaking stack traces.",
+          "placeholder": "Outline controller advice handlers, HTTP status mapping, validation error payloads, and security considerations..."
+        }
+      ]
+    },
+    {
+      "id": "exm-desc-2",
+      "title": "Full-Stack Web Architecture — Descriptive Case Study Test",
+      "testFormat": "Descriptive",
+      "courseId": "crs-web",
+      "date": "2026-12-21",
+      "timeWindow": "10:00 AM – 11:00 AM IST",
+      "durationMinutes": 60,
+      "maximumMarks": 40,
+      "passingMarks": 16,
+      "status": "Upcoming",
+      "attemptsUsed": 0,
+      "allowedAttempts": 1,
+      "publishResultImmediately": false,
+      "instructions": [
+        "Dedicated Descriptive Case Study Test covering React rendering lifecycles, state management, and web security.",
+        "Support every design decision with concrete architectural trade-offs."
+      ],
+      "questions": [
+        {
+          "id": "qdw-1",
+          "type": "descriptive",
+          "section": "Frontend Performance",
+          "marks": 20,
+          "text": "Explain how React reconciliation, key stability, and memoized Context providers prevent cascading re-renders in large dashboards.",
+          "placeholder": "Write your detailed architectural explanation..."
+        },
+        {
+          "id": "qdw-2",
+          "type": "descriptive",
+          "section": "Browser Security & Accessibility",
+          "marks": 20,
+          "text": "Compare XSS and CSRF mitigation techniques in modern SPAs, and outline ARIA landmark requirements for keyboard-only navigation.",
+          "placeholder": "Write your detailed response..."
+        }
+      ]
+    },
+    {
+      "id": "exm-1",
+      "title": "Core Java & Spring Boot Mid-Term Assessment",
+      "testFormat": "Descriptive & Objective",
+      "courseId": "crs-java",
+      "date": "2026-12-13",
+      "timeWindow": "Available Now — Closes Dec 20, 11:59 PM",
+      "durationMinutes": 20,
+      "maximumMarks": 30,
+      "allowedAttempts": 1,
+      "attemptsUsed": 0,
+      "status": "Available",
+      "publishResultImmediately": true,
+      "instructions": [
+        "Ensure a stable internet connection before starting the examination.",
+        "This examination supports MCQ, Multiple Select, True/False, Fill in the Blanks, and Descriptive questions.",
+        "Your answers are auto-saved continuously. You may navigate freely between questions and mark items for review.",
+        "The examination will automatically submit when the countdown timer reaches 00:00.",
+        "Once submitted, duplicate attempts are strictly blocked by the ERP system."
+      ],
+      "questions": [
+        {
+          "id": "q-101",
+          "type": "mcq",
+          "section": "JVM & Core Java",
+          "marks": 5,
+          "text": "Which JVM runtime data area stores class metadata, method bytecode, and the runtime constant pool in Java 8+?",
+          "options": [
+            "JVM Stack Frame",
+            "Metaspace",
+            "Young Generation Eden Space",
+            "Program Counter (PC) Register"
+          ],
+          "correctAnswer": "Metaspace"
+        },
+        {
+          "id": "q-102",
+          "type": "msq",
+          "section": "Collections & Concurrency",
+          "marks": 6,
+          "text": "Which of the following statements about Java ConcurrentHashMap (Java 8+) are TRUE? (Select all that apply)",
+          "options": [
+            "It does not permit null keys or null values",
+            "It locks the entire map on every read operation",
+            "It uses CAS operations and per-bucket synchronization for thread safety",
+            "Its iterators are fail-fast and throw ConcurrentModificationException"
+          ],
+          "correctAnswer": [
+            "It does not permit null keys or null values",
+            "It uses CAS operations and per-bucket synchronization for thread safety"
+          ]
+        },
+        {
+          "id": "q-103",
+          "type": "true_false",
+          "section": "Spring Boot Core",
+          "marks": 4,
+          "text": "In Spring Boot, constructor-based dependency injection allows fields to be declared as final and makes unit testing easier without reflection.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True"
+        },
+        {
+          "id": "q-104",
+          "type": "fill_blank",
+          "section": "JVM & Core Java",
+          "marks": 5,
+          "text": "In Java 8 HashMap, when a bucket linked list reaches the treeify threshold of 8 (and table capacity >= 64), it converts into a ________ tree.",
+          "placeholder": "Type the tree data structure name (e.g., Red-Black)",
+          "correctAnswer": "Red-Black"
+        },
+        {
+          "id": "q-105",
+          "type": "descriptive",
+          "section": "Spring Boot Architecture",
+          "marks": 10,
+          "text": "Explain how @RestControllerAdvice improves error handling consistency across Spring Boot REST APIs and describe what fields an industry-standard error payload should return.",
+          "placeholder": "Write a structured technical explanation (2–5 sentences)...",
+          "correctAnswer": null
+        }
+      ]
+    },
+    {
+      "id": "exm-2",
+      "title": "Web Development & React Architecture Quiz",
+      "testFormat": "Descriptive & Objective",
+      "courseId": "crs-web",
+      "date": "2026-12-13",
+      "timeWindow": "Available Now — Closes Dec 22, 11:59 PM",
+      "durationMinutes": 15,
+      "maximumMarks": 25,
+      "allowedAttempts": 1,
+      "attemptsUsed": 0,
+      "status": "Available",
+      "publishResultImmediately": false,
+      "instructions": [
+        "Contains 4 mixed-format questions covering Async JS, Accessibility, and React Router.",
+        "Results for this assessment will be published by the examination cell after manual descriptive grading.",
+        "Do not refresh or close the window after final submission."
+      ],
+      "questions": [
+        {
+          "id": "q-201",
+          "type": "mcq",
+          "section": "JavaScript Runtime",
+          "marks": 5,
+          "text": "Which queue has higher execution priority immediately after the current call stack clears in the browser Event Loop?",
+          "options": [
+            "Macrotask / Callback Queue (setTimeout)",
+            "Microtask Queue (Promise.then)",
+            "requestAnimationFrame Queue",
+            "Idle Callback Queue"
+          ],
+          "correctAnswer": "Microtask Queue (Promise.then)"
+        },
+        {
+          "id": "q-202",
+          "type": "msq",
+          "section": "React & State",
+          "marks": 8,
+          "text": "Which practices help prevent unnecessary re-renders or stale closures in React applications? (Select all that apply)",
+          "options": [
+            "Memoizing derived values with useMemo",
+            "Mutating state arrays directly with .push()",
+            "Using functional state updates like setCount(prev => prev + 1)",
+            "Splitting fast-changing state from global context providers"
+          ],
+          "correctAnswer": [
+            "Memoizing derived values with useMemo",
+            "Using functional state updates like setCount(prev => prev + 1)",
+            "Splitting fast-changing state from global context providers"
+          ]
+        },
+        {
+          "id": "q-203",
+          "type": "true_false",
+          "section": "Accessibility",
+          "marks": 4,
+          "text": "Using semantic <button> elements automatically provides keyboard focusability and Enter/Space activation compared to clickable <div> elements.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True"
+        },
+        {
+          "id": "q-204",
+          "type": "descriptive",
+          "section": "Architecture",
+          "marks": 8,
+          "text": "Describe how Protected Routes work with React Router DOM and AuthContext to prevent unauthorized access to dashboard pages.",
+          "placeholder": "Write your explanation here...",
+          "correctAnswer": null
+        }
+      ]
+    },
+    {
+      "id": "exm-3",
+      "title": "Database Systems & SQL Server End-Term Exam",
+      "testFormat": "Descriptive & Objective",
+      "courseId": "crs-dbms",
+      "date": "2026-12-19",
+      "timeWindow": "10:00 AM – 11:30 AM IST",
+      "durationMinutes": 90,
+      "maximumMarks": 100,
+      "allowedAttempts": 1,
+      "attemptsUsed": 0,
+      "status": "Upcoming",
+      "publishResultImmediately": false,
+      "instructions": [
+        "Examination window opens on 19 Dec 2026 at 10:00 AM IST.",
+        "Covers Normalization (1NF–BCNF), T-SQL Joins, Window Functions, and ACID Concurrency."
+      ],
+      "questions": []
+    },
+    {
+      "id": "exm-4",
+      "title": "Python & Applied Data Science Final Exam",
+      "testFormat": "Descriptive & Objective",
+      "courseId": "crs-python",
+      "date": "2026-11-30",
+      "timeWindow": "02:00 PM – 03:30 PM IST",
+      "durationMinutes": 90,
+      "maximumMarks": 100,
+      "allowedAttempts": 1,
+      "attemptsUsed": 1,
+      "status": "Completed",
+      "publishResultImmediately": true,
+      "submittedAt": "2026-11-30T15:18:00",
+      "instructions": [
+        "Completed assessment."
+      ],
+      "questions": []
+    },
+    {
+      "id": "exm-5",
+      "title": "Data Structures & Algorithms Comprehensive Exam",
+      "testFormat": "Descriptive & Objective",
+      "courseId": "crs-dsa",
+      "date": "2026-01-25",
+      "timeWindow": "10:00 AM – 11:30 AM IST",
+      "durationMinutes": 90,
+      "maximumMarks": 100,
+      "allowedAttempts": 1,
+      "attemptsUsed": 1,
+      "status": "Completed",
+      "publishResultImmediately": true,
+      "submittedAt": "2026-01-25T11:22:00",
+      "instructions": [
+        "Completed assessment."
+      ],
+      "questions": []
+    },
+    {
+      "id": "exm-6",
+      "title": "Java OOP & Collections Diagnostic Test",
+      "testFormat": "Objective",
+      "courseId": "crs-java",
+      "date": "2026-11-15",
+      "timeWindow": "04:00 PM – 04:45 PM IST",
+      "durationMinutes": 45,
+      "maximumMarks": 50,
+      "allowedAttempts": 1,
+      "attemptsUsed": 1,
+      "status": "Completed",
+      "publishResultImmediately": true,
+      "submittedAt": "2026-11-15T16:40:00",
+      "instructions": [
+        "Completed diagnostic test."
+      ],
+      "questions": []
+    }
+  ],
+  "RESULTS": [
+    {
+      "id": "res-1",
+      "examId": "exm-4",
+      "examName": "Python & Applied Data Science Final Exam",
+      "courseId": "crs-python",
+      "courseName": "Python Programming & Applied Data Science",
+      "examDate": "2026-11-30",
+      "publishedDate": "2026-12-03",
+      "isPublished": true,
+      "marksObtained": 91,
+      "maximumMarks": 100,
+      "percentage": 91,
+      "grade": "A+",
+      "status": "Pass",
+      "feedback": "Outstanding grasp of Pythonic idioms, generators, and vectorized Pandas pipelines. Consistently optimal solutions across all sections.",
+      "sections": [
+        {
+          "name": "Python Core & Iterators",
+          "obtained": 28,
+          "max": 30
+        },
+        {
+          "name": "Decorators & Context Managers",
+          "obtained": 23,
+          "max": 25
+        },
+        {
+          "name": "NumPy & Pandas Wrangling",
+          "obtained": 40,
+          "max": 45
+        }
+      ],
+      "questionBreakdown": [
+        {
+          "qNo": "Q1–Q10 (MCQ)",
+          "topic": "Data Model & Generators",
+          "obtained": 28,
+          "max": 30
+        },
+        {
+          "qNo": "Q11–Q15 (MSQ)",
+          "topic": "Closures & Type Hints",
+          "obtained": 23,
+          "max": 25
+        },
+        {
+          "qNo": "Q16–Q18 (Case Study)",
+          "topic": "Cohort DataFrames",
+          "obtained": 40,
+          "max": 45
+        }
+      ]
+    },
+    {
+      "id": "res-2",
+      "examId": "exm-6",
+      "examName": "Java OOP & Collections Diagnostic Test",
+      "courseId": "crs-java",
+      "courseName": "Java Programming & Spring Boot Architecture",
+      "examDate": "2026-11-15",
+      "publishedDate": "2026-11-18",
+      "isPublished": true,
+      "marksObtained": 43,
+      "maximumMarks": 50,
+      "percentage": 86,
+      "grade": "A",
+      "status": "Pass",
+      "feedback": "Strong command over polymorphism and HashMap internals. Review weak references and parallel stream spliterators.",
+      "sections": [
+        {
+          "name": "OOP & SOLID Principles",
+          "obtained": 18,
+          "max": 20
+        },
+        {
+          "name": "Collections Framework",
+          "obtained": 15,
+          "max": 18
+        },
+        {
+          "name": "Exception & Generics",
+          "obtained": 10,
+          "max": 12
+        }
+      ],
+      "questionBreakdown": [
+        {
+          "qNo": "Q1–Q5",
+          "topic": "Interfaces & Inheritance",
+          "obtained": 18,
+          "max": 20
+        },
+        {
+          "qNo": "Q6–Q10",
+          "topic": "HashMap & TreeMap",
+          "obtained": 15,
+          "max": 18
+        },
+        {
+          "qNo": "Q11–Q12",
+          "topic": "Bounded Wildcards",
+          "obtained": 10,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "id": "res-3",
+      "examId": "exm-5",
+      "examName": "Data Structures & Algorithms Comprehensive Exam",
+      "courseId": "crs-dsa",
+      "courseName": "Data Structures & Algorithms",
+      "examDate": "2026-01-25",
+      "publishedDate": "2026-01-29",
+      "isPublished": true,
+      "marksObtained": 84,
+      "maximumMarks": 100,
+      "percentage": 84,
+      "grade": "A",
+      "status": "Pass",
+      "feedback": "Very clean graph traversal proofs and time complexity justifications. Watch boundary conditions in DP state transitions.",
+      "sections": [
+        {
+          "name": "Trees & Priority Queues",
+          "obtained": 27,
+          "max": 30
+        },
+        {
+          "name": "Graph Algorithms",
+          "obtained": 31,
+          "max": 35
+        },
+        {
+          "name": "Dynamic Programming",
+          "obtained": 26,
+          "max": 35
+        }
+      ],
+      "questionBreakdown": [
+        {
+          "qNo": "Part A",
+          "topic": "AVL Rotations & Heaps",
+          "obtained": 27,
+          "max": 30
+        },
+        {
+          "qNo": "Part B",
+          "topic": "Dijkstra & Topo Sort",
+          "obtained": 31,
+          "max": 35
+        },
+        {
+          "qNo": "Part C",
+          "topic": "Knapsack & Edit Distance",
+          "obtained": 26,
+          "max": 35
+        }
+      ]
+    },
+    {
+      "id": "res-4",
+      "examId": "exm-hidden-demo",
+      "examName": "DBMS Internal Evaluation Quiz (Pending Publication)",
+      "courseId": "crs-dbms",
+      "courseName": "Database Management Systems & SQL Server",
+      "examDate": "2026-12-10",
+      "publishedDate": null,
+      "isPublished": false,
+      "marksObtained": 38,
+      "maximumMarks": 50,
+      "percentage": 76,
+      "grade": "B+",
+      "status": "Pass",
+      "feedback": "Awaiting moderation.",
+      "sections": [],
+      "questionBreakdown": []
+    }
+  ],
+  "VIVAS": [
+    {
+      "id": "viva-1",
+      "title": "Java Spring Boot & SQL Server Architecture Oral Viva",
+      "courseId": "crs-java",
+      "courseName": "Java Programming & Spring Boot Architecture",
+      "scheduledAt": "2026-12-17T11:00:00",
+      "durationMinutes": 20,
+      "examinerName": "Dr. Vikramaditya Rao",
+      "examinerRole": "Senior Principal Faculty & External Panelist",
+      "status": "Upcoming",
+      "sessionLink": "https://meet.jit.si/StreamlineTech-Viva-JAVA301-CS042",
+      "instructions": [
+        "Join the virtual viva room at least 10 minutes before your allotted slot.",
+        "Keep your College ID Card and Spring Boot project IDE workspace ready for live screen sharing.",
+        "Ensure working microphone, camera, and stable broadband connection.",
+        "Topics covered: Bean Lifecycle, JPA N+1 query problem, and REST status codes."
+      ],
+      "marksObtained": null,
+      "maximumMarks": 25,
+      "feedback": null
+    },
+    {
+      "id": "viva-2",
+      "title": "Python Data Pipelines & Vectorization Viva",
+      "courseId": "crs-python",
+      "courseName": "Python Programming & Applied Data Science",
+      "scheduledAt": "2026-11-28T15:30:00",
+      "durationMinutes": 15,
+      "examinerName": "Prof. Meera Krishnan",
+      "examinerRole": "Lead Instructor — Data Science",
+      "status": "Completed",
+      "sessionLink": null,
+      "instructions": [
+        "Defend cohort analysis methodology and discuss generator memory efficiency."
+      ],
+      "marksObtained": 23,
+      "maximumMarks": 25,
+      "feedback": "Confident explanation of Pandas memory footprint and NumPy broadcasting rules. Clear answers on GIL implications."
+    },
+    {
+      "id": "viva-3",
+      "title": "Algorithms & Complexity Defense Viva",
+      "courseId": "crs-dsa",
+      "courseName": "Data Structures & Algorithms",
+      "scheduledAt": "2026-01-20T14:00:00",
+      "durationMinutes": 20,
+      "examinerName": "Dr. Ananya Sengupta",
+      "examinerRole": "Associate Professor — Core Computing",
+      "status": "Completed",
+      "sessionLink": null,
+      "instructions": [
+        "Whiteboard walkthrough of Dijkstra and AVL rotations."
+      ],
+      "marksObtained": 22,
+      "maximumMarks": 25,
+      "feedback": "Articulate complexity derivation and clean dry-run of priority queue relaxation."
+    }
+  ],
+  "NOTIFICATIONS": [
+    {
+      "id": "not-1",
+      "category": "Lecture",
+      "title": "New Lecture Uploaded: Spring IoC Container",
+      "message": "Dr. Vikramaditya Rao uploaded Lecture 3.1 in Java Programming & Spring Boot.",
+      "createdAt": "2026-12-13T16:30:00",
+      "read": false,
+      "link": "/lectures?course=crs-java&lecture=lec-105"
+    },
+    {
+      "id": "not-2",
+      "category": "Material",
+      "title": "New Study Notes: JVM Memory Architecture PDF",
+      "message": "Updated lecture notes and diagrams are now available in Study Materials.",
+      "createdAt": "2026-12-13T14:15:00",
+      "read": false,
+      "link": "/materials"
+    },
+    {
+      "id": "not-3",
+      "category": "Exam",
+      "title": "Descriptive Test Open: Core Java & Architecture",
+      "message": "The Core Java & Architecture Descriptive Theory Test (50 Marks) is now available.",
+      "createdAt": "2026-12-13T10:00:00",
+      "read": false,
+      "link": "/exams?format=descriptive"
+    },
+    {
+      "id": "not-4",
+      "category": "Exam",
+      "title": "Online Exam Available: Core Java Mid-Term",
+      "message": "The Core Java & Spring Boot Mid-Term Assessment is open until Dec 20.",
+      "createdAt": "2026-12-12T18:20:00",
+      "read": false,
+      "link": "/exams"
+    },
+    {
+      "id": "not-5",
+      "category": "Viva",
+      "title": "Viva Scheduled: Java Spring Boot Oral Viva",
+      "message": "Your oral viva with Dr. Vikramaditya Rao is scheduled for Dec 17 at 11:00 AM.",
+      "createdAt": "2026-12-12T11:45:00",
+      "read": false,
+      "link": "/viva"
+    },
+    {
+      "id": "not-6",
+      "category": "Doubt",
+      "title": "Teacher Replied to Doubt #DBT-2026-041",
+      "message": "Dr. Vikramaditya Rao responded to your question on ConcurrentHashMap locking.",
+      "createdAt": "2026-12-11T17:10:00",
+      "read": true,
+      "link": "/doubts"
+    },
+    {
+      "id": "not-7",
+      "category": "Exam",
+      "title": "Schedule Update: DBMS End-Term Exam",
+      "message": "DBMS End-Term Examination is confirmed for Dec 19, 10:00 AM – 11:30 AM IST.",
+      "createdAt": "2026-12-10T09:30:00",
+      "read": true,
+      "link": "/exams"
+    },
+    {
+      "id": "not-8",
+      "category": "Result",
+      "title": "Result Published: Python Final Examination",
+      "message": "Your official scorecard for PYTH-204 Final Exam (91%, Grade A+) is published.",
+      "createdAt": "2026-12-03T15:00:00",
+      "read": true,
+      "link": "/results"
+    }
+  ],
+  "DOUBTS": [
+    {
+      "id": "dbt-1",
+      "referenceNo": "DBT-2026-041",
+      "title": "Why does ConcurrentHashMap disallow null keys?",
+      "courseId": "crs-java",
+      "subjectName": "Core Java & Object-Oriented Design",
+      "topicName": "HashMap Internals & Concurrent Collections",
+      "description": "HashMap allows one null key, whereas ConcurrentHashMap throws a NullPointerException. Could you clarify the concurrency ambiguity behind this design decision?",
+      "attachmentName": "hashmap_trace.png",
+      "status": "Answered",
+      "createdAt": "2026-12-10T14:20:00",
+      "messages": [
+        {
+          "id": "m-1",
+          "senderRole": "STUDENT",
+          "senderName": "Aarav Sharma",
+          "timestamp": "2026-12-10T14:20:00",
+          "body": "HashMap allows one null key, whereas ConcurrentHashMap throws a NullPointerException. Could you clarify the concurrency ambiguity behind this design decision?"
+        },
+        {
+          "id": "m-2",
+          "senderRole": "INSTRUCTOR",
+          "senderName": "Dr. Vikramaditya Rao",
+          "timestamp": "2026-12-11T17:10:00",
+          "body": "Great question! In a concurrent map, if map.get(key) returns null, you cannot tell whether the key was absent or mapped to null without an extra atomic check—because another thread might modify the map between containsKey() and get(). Disallowing null removes that ambiguity completely."
+        }
+      ]
+    },
+    {
+      "id": "dbt-2",
+      "referenceNo": "DBT-2026-039",
+      "title": "Difference between React useMemo and useCallback in Context Providers",
+      "courseId": "crs-web",
+      "subjectName": "React Architecture & Tailwind UI",
+      "topicName": "Context API, Custom Hooks & React Router v6",
+      "description": "When passing a value object {{ user, logout }} to AuthContext.Provider, should we wrap the object with useMemo and functions with useCallback?",
+      "attachmentName": null,
+      "status": "In Progress",
+      "createdAt": "2026-12-12T10:05:00",
+      "messages": [
+        {
+          "id": "m-3",
+          "senderRole": "STUDENT",
+          "senderName": "Aarav Sharma",
+          "timestamp": "2026-12-12T10:05:00",
+          "body": "When passing a value object { user, logout } to AuthContext.Provider, should we wrap the object with useMemo and functions with useCallback?"
+        },
+        {
+          "id": "m-4",
+          "senderRole": "INSTRUCTOR",
+          "senderName": "Rohan Malhotra",
+          "timestamp": "2026-12-12T16:40:00",
+          "body": "Yes, wrapping the provider value with useMemo prevents all context consumers from re-rendering whenever the provider parent renders. Let me know if you want a code snippet for splitting state vs dispatch contexts."
+        }
+      ]
+    },
+    {
+      "id": "dbt-3",
+      "referenceNo": "DBT-2026-044",
+      "title": "BCNF vs 3NF dependency preservation edge case",
+      "courseId": "crs-dbms",
+      "subjectName": "Relational Theory & Normalization",
+      "topicName": "Functional Dependencies, 3NF and BCNF",
+      "description": "In Example 4 of the notes, why did decomposing R(A,B,C) into BCNF lose the dependency AB -> C?",
+      "attachmentName": "bcnf_example4.pdf",
+      "status": "Pending",
+      "createdAt": "2026-12-13T09:15:00",
+      "messages": [
+        {
+          "id": "m-5",
+          "senderRole": "STUDENT",
+          "senderName": "Aarav Sharma",
+          "timestamp": "2026-12-13T09:15:00",
+          "body": "In Example 4 of the notes, why did decomposing R(A,B,C) into BCNF lose the dependency AB -> C?"
+        }
+      ]
+    },
+    {
+      "id": "dbt-4",
+      "referenceNo": "DBT-2026-028",
+      "title": "Pandas GroupBy transform vs apply performance",
+      "courseId": "crs-python",
+      "subjectName": "Data Analysis with Pandas",
+      "topicName": "NumPy Broadcasting & Pandas GroupBy Pipelines",
+      "description": "Why was transform(\"mean\") ~10x faster than apply(lambda g: g - g.mean()) on 500k rows?",
+      "attachmentName": null,
+      "status": "Closed",
+      "createdAt": "2026-11-26T13:10:00",
+      "messages": [
+        {
+          "id": "m-6",
+          "senderRole": "STUDENT",
+          "senderName": "Aarav Sharma",
+          "timestamp": "2026-11-26T13:10:00",
+          "body": "Why was transform(\"mean\") ~10x faster than apply(lambda g: g - g.mean()) on 500k rows?"
+        },
+        {
+          "id": "m-7",
+          "senderRole": "INSTRUCTOR",
+          "senderName": "Prof. Meera Krishnan",
+          "timestamp": "2026-11-26T18:00:00",
+          "body": "String aliases like \"mean\" route directly to Cython-optimized GroupBy aggregations, whereas custom Python lambdas in apply() incur Python function call overhead per group."
+        },
+        {
+          "id": "m-8",
+          "senderRole": "STUDENT",
+          "senderName": "Aarav Sharma",
+          "timestamp": "2026-11-27T09:00:00",
+          "body": "That makes complete sense, thank you! Closing this doubt."
+        }
+      ]
+    },
+    {
+      "id": "dbt-5",
+      "referenceNo": "DBT-2026-019",
+      "title": "Dijkstra correctness with negative cycles vs negative edges",
+      "courseId": "crs-dsa",
+      "subjectName": "Graphs & Dynamic Programming",
+      "topicName": "Dijkstra, Bellman-Ford & Topological Sort",
+      "description": "Does Dijkstra fail even if there is a single negative edge without any negative cycle?",
+      "attachmentName": null,
+      "status": "Closed",
+      "createdAt": "2026-01-07T11:30:00",
+      "messages": [
+        {
+          "id": "m-9",
+          "senderRole": "STUDENT",
+          "senderName": "Aarav Sharma",
+          "timestamp": "2026-01-07T11:30:00",
+          "body": "Does Dijkstra fail even if there is a single negative edge without any negative cycle?"
+        },
+        {
+          "id": "m-10",
+          "senderRole": "INSTRUCTOR",
+          "senderName": "Dr. Ananya Sengupta",
+          "timestamp": "2026-01-07T15:45:00",
+          "body": "Yes! Because Dijkstra greedily finalizes the closest unvisited node assuming future paths can never reduce an already finalized distance. A single negative edge can violate that invariant."
+        }
+      ]
+    }
+  ],
+  "erpState": {
+    "todayDate": "2026-12-09",
+    "teacher": {
+      "erpId": "TCH-2026-0412",
+      "name": "Dr. Ananya Sharma",
+      "designation": "Associate Professor",
+      "department": "School of Computing & Data Technologies",
+      "email": "ananya.sharma@streamlinetech.edu",
+      "secondaryEmail": "ananya.sharma.faculty@streamlinetech.edu",
+      "phone": "+91 98204 51729",
+      "joiningDate": "2021-08-12",
+      "academicSession": "2026–27",
+      "photoDataUrl": "",
+      "officeRoom": "Block B, Room 304",
+      "qualifications": [
+        {
+          "id": "qual-1",
+          "degree": "Ph.D. in Computer Science",
+          "institution": "IIT Bombay",
+          "year": "2020",
+          "specialization": "Data Systems & Analytics"
+        },
+        {
+          "id": "qual-2",
+          "degree": "M.Tech in Software Systems",
+          "institution": "NIT Surathkal",
+          "year": "2016",
+          "specialization": "Full Stack & Web Engineering"
+        }
+      ],
+      "experience": [
+        {
+          "id": "exp-1",
+          "institution": "StreamLine Institute of Technology",
+          "role": "Associate Professor",
+          "duration": "2021 – Present",
+          "focus": "Data Science, Web Development, Python Programming, Full Stack Development"
+        },
+        {
+          "id": "exp-2",
+          "institution": "Western Engineering College",
+          "role": "Assistant Professor",
+          "duration": "2016 – 2021",
+          "focus": "Python Programming & Web Technologies"
+        }
+      ]
+    },
+    "dashboard": {
+      "summary": {
+        "assignedCourses": 4,
+        "totalStudents": 120,
+        "todaysLectures": 3,
+        "scheduledExams": 4
+      },
+      "todaysSchedule": [
+        {
+          "subject": "Data Analysis",
+          "course": "Data Science",
+          "batch": "DS-01",
+          "time": "10:00 AM",
+          "status": "Upcoming"
+        },
+        {
+          "subject": "HTML & CSS",
+          "course": "Web Development",
+          "batch": "WD-02",
+          "time": "12:00 PM",
+          "status": "Completed"
+        },
+        {
+          "subject": "Python",
+          "course": "Data Science",
+          "batch": "DS-01",
+          "time": "02:00 PM",
+          "status": "Upcoming"
+        }
+      ],
+      "pendingTasks": [
+        {
+          "id": "PT-1",
+          "label": "2 descriptive tests awaiting evaluation.",
+          "status": "Pending",
+          "indicator": "amber",
+          "section": "examinations"
+        },
+        {
+          "id": "PT-2",
+          "label": "2 examination results waiting for submission.",
+          "status": "Due Soon",
+          "indicator": "amber",
+          "section": "results"
+        },
+        {
+          "id": "PT-3",
+          "label": "3 upcoming lectures.",
+          "status": "Today",
+          "indicator": "blue",
+          "section": "lectures"
+        }
+      ]
+    },
+    "erpCourses": [
+      {
+        "courseId": "CRS-101",
+        "code": "DS",
+        "name": "Data Science",
+        "description": "Statistical modeling, exploratory data analysis, data wrangling, and visualization pipelines using Python.",
+        "duration": "6 Months",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "batch": "DS-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 32,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-DS101",
+            "code": "DS101",
+            "name": "Data Analysis",
+            "credits": 4
+          },
+          {
+            "id": "SUB-DS102",
+            "code": "DS102",
+            "name": "Python for Data Science",
+            "credits": 3
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-102",
+        "code": "WD",
+        "name": "Web Development",
+        "description": "Semantic HTML5, modern CSS3 responsive layouts, client-side JavaScript, and browser accessibility standards.",
+        "duration": "4 Months",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "batch": "WD-02",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 30,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-WD101",
+            "code": "WD101",
+            "name": "HTML & CSS",
+            "credits": 4
+          },
+          {
+            "id": "SUB-WD102",
+            "code": "WD102",
+            "name": "JavaScript & DOM Integration",
+            "credits": 3
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-103",
+        "code": "FSD",
+        "name": "Full Stack Development",
+        "description": "End-to-end web application architecture covering frontend SPAs, RESTful APIs, authentication, and deployment.",
+        "duration": "6 Months",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "batch": "FSD-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 30,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-FSD101",
+            "code": "FSD101",
+            "name": "Full Stack Architecture & APIs",
+            "credits": 4
+          },
+          {
+            "id": "SUB-FSD102",
+            "code": "FSD102",
+            "name": "Backend Services & Deployment",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-104",
+        "code": "PY",
+        "name": "Python Programming",
+        "description": "Core Python syntax, data structures, object-oriented design, file automation, and unit testing.",
+        "duration": "3 Months",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "batch": "PY-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 28,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-PY101",
+            "code": "PY101",
+            "name": "Core Python & Data Structures",
+            "credits": 4
+          },
+          {
+            "id": "SUB-PY102",
+            "code": "PY102",
+            "name": "Object-Oriented Python & Automation",
+            "credits": 3
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-105",
+        "code": "JAVA",
+        "name": "Java Programming",
+        "description": "Enterprise Java fundamentals, collections framework, multithreading, JDBC, and Spring Boot foundations.",
+        "duration": "4 Months",
+        "assignedTeacherId": "TCH-2026-0218",
+        "assignedTeacherName": "Prof. Meenakshi Iyer",
+        "batch": "JAVA-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 42,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-JAVA101",
+            "code": "JAVA101",
+            "name": "Core Java & OOP Principles",
+            "credits": 4
+          },
+          {
+            "id": "SUB-JAVA102",
+            "code": "JAVA102",
+            "name": "Collections, Streams & JDBC",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-106",
+        "code": "AIML",
+        "name": "Artificial Intelligence & Machine Learning",
+        "description": "Supervised and unsupervised learning, feature engineering, neural networks, and model evaluation workflows.",
+        "duration": "6 Months",
+        "assignedTeacherId": "TCH-2026-0309",
+        "assignedTeacherName": "Prof. Vikram Deshmukh",
+        "batch": "AIML-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 35,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-AIML101",
+            "code": "AIML101",
+            "name": "Supervised & Unsupervised Learning",
+            "credits": 4
+          },
+          {
+            "id": "SUB-AIML102",
+            "code": "AIML102",
+            "name": "Neural Networks & Model Evaluation",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-107",
+        "code": "CYBER",
+        "name": "Cyber Security",
+        "description": "Network defense, OWASP application security, cryptography essentials, and vulnerability assessment.",
+        "duration": "5 Months",
+        "assignedTeacherId": "TCH-2026-0514",
+        "assignedTeacherName": "Dr. Rajesh Nair",
+        "batch": "SEC-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 34,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-CS101",
+            "code": "CS101",
+            "name": "Network Security & Cryptography",
+            "credits": 4
+          },
+          {
+            "id": "SUB-CS102",
+            "code": "CS102",
+            "name": "Web Application Penetration Testing",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-108",
+        "code": "CLOUD",
+        "name": "Cloud Computing",
+        "description": "Cloud infrastructure architecture, containerization, serverless compute, IAM policies, and CI/CD pipelines.",
+        "duration": "5 Months",
+        "assignedTeacherId": "TCH-2026-0309",
+        "assignedTeacherName": "Prof. Vikram Deshmukh",
+        "batch": "CLD-02",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 36,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-CL401",
+            "code": "CL401",
+            "name": "Cloud Architecture & Virtualization",
+            "credits": 4
+          },
+          {
+            "id": "SUB-CL402",
+            "code": "CL402",
+            "name": "Containers & DevOps Automation",
+            "credits": 3
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-109",
+        "code": "MOBILE",
+        "name": "Mobile App Development",
+        "description": "Cross-platform mobile UI architecture, device APIs, offline storage, and app store deployment.",
+        "duration": "5 Months",
+        "assignedTeacherId": "TCH-2026-0218",
+        "assignedTeacherName": "Prof. Meenakshi Iyer",
+        "batch": "MOB-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 29,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-MB301",
+            "code": "MB301",
+            "name": "Cross-Platform UI & Navigation",
+            "credits": 4
+          },
+          {
+            "id": "SUB-MB302",
+            "code": "MB302",
+            "name": "Mobile Storage & API Integration",
+            "credits": 3
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-110",
+        "code": "UIUX",
+        "name": "UI/UX Design",
+        "description": "User research, wireframing, design systems, interactive prototyping, and usability testing.",
+        "duration": "3 Months",
+        "assignedTeacherId": "TCH-2026-0602",
+        "assignedTeacherName": "Ms. Kavya Kulkarni",
+        "batch": "UX-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 31,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-UX101",
+            "code": "UX101",
+            "name": "User Research & Information Architecture",
+            "credits": 3
+          },
+          {
+            "id": "SUB-UX102",
+            "code": "UX102",
+            "name": "Design Systems & Prototyping",
+            "credits": 3
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-111",
+        "code": "QA",
+        "name": "Software Testing",
+        "description": "Manual test planning, boundary analysis, automated regression suites, and API quality assurance.",
+        "duration": "3 Months",
+        "assignedTeacherId": "TCH-2026-0514",
+        "assignedTeacherName": "Dr. Rajesh Nair",
+        "batch": "QA-02",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 27,
+        "status": "Upcoming",
+        "subjects": [
+          {
+            "id": "SUB-QA201",
+            "code": "QA201",
+            "name": "Test Strategy & Defect Lifecycle",
+            "credits": 3
+          },
+          {
+            "id": "SUB-QA202",
+            "code": "QA202",
+            "name": "Automated UI & API Testing",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-112",
+        "code": "DBM",
+        "name": "Database Management",
+        "description": "Relational data modeling, SQL query optimization, indexing, ACID transactions, and NoSQL fundamentals.",
+        "duration": "4 Months",
+        "assignedTeacherId": "TCH-2026-0514",
+        "assignedTeacherName": "Dr. Rajesh Nair",
+        "batch": "DBM-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 33,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-DB101",
+            "code": "DB101",
+            "name": "Relational Modeling & SQL Optimization",
+            "credits": 4
+          },
+          {
+            "id": "SUB-DB102",
+            "code": "DB102",
+            "name": "Transactions, Indexing & NoSQL",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "courses": [
+      {
+        "courseId": "CRS-101",
+        "code": "DS",
+        "name": "Data Science",
+        "description": "Statistical modeling, exploratory data analysis, data wrangling, and visualization pipelines using Python.",
+        "duration": "6 Months",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "batch": "DS-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 32,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-DS101",
+            "code": "DS101",
+            "name": "Data Analysis",
+            "credits": 4
+          },
+          {
+            "id": "SUB-DS102",
+            "code": "DS102",
+            "name": "Python for Data Science",
+            "credits": 3
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-102",
+        "code": "WD",
+        "name": "Web Development",
+        "description": "Semantic HTML5, modern CSS3 responsive layouts, client-side JavaScript, and browser accessibility standards.",
+        "duration": "4 Months",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "batch": "WD-02",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 30,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-WD101",
+            "code": "WD101",
+            "name": "HTML & CSS",
+            "credits": 4
+          },
+          {
+            "id": "SUB-WD102",
+            "code": "WD102",
+            "name": "JavaScript & DOM Integration",
+            "credits": 3
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-103",
+        "code": "FSD",
+        "name": "Full Stack Development",
+        "description": "End-to-end web application architecture covering frontend SPAs, RESTful APIs, authentication, and deployment.",
+        "duration": "6 Months",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "batch": "FSD-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 30,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-FSD101",
+            "code": "FSD101",
+            "name": "Full Stack Architecture & APIs",
+            "credits": 4
+          },
+          {
+            "id": "SUB-FSD102",
+            "code": "FSD102",
+            "name": "Backend Services & Deployment",
+            "credits": 4
+          }
+        ]
+      },
+      {
+        "courseId": "CRS-104",
+        "code": "PY",
+        "name": "Python Programming",
+        "description": "Core Python syntax, data structures, object-oriented design, file automation, and unit testing.",
+        "duration": "3 Months",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "batch": "PY-01",
+        "academicSession": "2026–27",
+        "enrolledStudentsCount": 28,
+        "status": "Active",
+        "subjects": [
+          {
+            "id": "SUB-PY101",
+            "code": "PY101",
+            "name": "Core Python & Data Structures",
+            "credits": 4
+          },
+          {
+            "id": "SUB-PY102",
+            "code": "PY102",
+            "name": "Object-Oriented Python & Automation",
+            "credits": 3
+          }
+        ]
+      }
+    ],
+    "subjects": [
+      {
+        "id": "SUB-DS101",
+        "code": "DS101",
+        "name": "Data Analysis",
+        "courseId": "CRS-101",
+        "courseName": "Data Science",
+        "batch": "DS-01",
+        "credits": 4,
+        "session": "2026–27"
+      },
+      {
+        "id": "SUB-DS102",
+        "code": "DS102",
+        "name": "Python for Data Science",
+        "courseId": "CRS-101",
+        "courseName": "Data Science",
+        "batch": "DS-01",
+        "credits": 3,
+        "session": "2026–27"
+      },
+      {
+        "id": "SUB-WD101",
+        "code": "WD101",
+        "name": "HTML & CSS",
+        "courseId": "CRS-102",
+        "courseName": "Web Development",
+        "batch": "WD-02",
+        "credits": 4,
+        "session": "2026–27"
+      },
+      {
+        "id": "SUB-WD102",
+        "code": "WD102",
+        "name": "JavaScript & DOM Integration",
+        "courseId": "CRS-102",
+        "courseName": "Web Development",
+        "batch": "WD-02",
+        "credits": 3,
+        "session": "2026–27"
+      },
+      {
+        "id": "SUB-FSD101",
+        "code": "FSD101",
+        "name": "Full Stack Architecture & APIs",
+        "courseId": "CRS-103",
+        "courseName": "Full Stack Development",
+        "batch": "FSD-01",
+        "credits": 4,
+        "session": "2026–27"
+      },
+      {
+        "id": "SUB-FSD102",
+        "code": "FSD102",
+        "name": "Backend Services & Deployment",
+        "courseId": "CRS-103",
+        "courseName": "Full Stack Development",
+        "batch": "FSD-01",
+        "credits": 4,
+        "session": "2026–27"
+      },
+      {
+        "id": "SUB-PY101",
+        "code": "PY101",
+        "name": "Core Python & Data Structures",
+        "courseId": "CRS-104",
+        "courseName": "Python Programming",
+        "batch": "PY-01",
+        "credits": 4,
+        "session": "2026–27"
+      },
+      {
+        "id": "SUB-PY102",
+        "code": "PY102",
+        "name": "Object-Oriented Python & Automation",
+        "courseId": "CRS-104",
+        "courseName": "Python Programming",
+        "batch": "PY-01",
+        "credits": 3,
+        "session": "2026–27"
+      }
+    ],
+    "timetable": [
+      {
+        "day": "Monday",
+        "time": "10:00 AM – 11:00 AM",
+        "subjectCode": "DS101",
+        "subjectName": "Data Analysis",
+        "batch": "DS-01",
+        "room": "Room B-204"
+      },
+      {
+        "day": "Monday",
+        "time": "12:00 PM – 01:00 PM",
+        "subjectCode": "WD101",
+        "subjectName": "HTML & CSS",
+        "batch": "WD-02",
+        "room": "Lab 3"
+      },
+      {
+        "day": "Tuesday",
+        "time": "02:00 PM – 03:00 PM",
+        "subjectCode": "DS102",
+        "subjectName": "Python for Data Science",
+        "batch": "DS-01",
+        "room": "Room B-204"
+      },
+      {
+        "day": "Wednesday",
+        "time": "10:30 AM – 11:30 AM",
+        "subjectCode": "PY101",
+        "subjectName": "Core Python & Data Structures",
+        "batch": "PY-01",
+        "room": "Lab 1"
+      },
+      {
+        "day": "Thursday",
+        "time": "03:00 PM – 04:00 PM",
+        "subjectCode": "FSD101",
+        "subjectName": "Full Stack Architecture & APIs",
+        "batch": "FSD-01",
+        "room": "Seminar Hall 1"
+      },
+      {
+        "day": "Friday",
+        "time": "01:30 PM – 02:30 PM",
+        "subjectCode": "WD102",
+        "subjectName": "JavaScript & DOM Integration",
+        "batch": "WD-02",
+        "room": "Room C-102"
+      }
+    ],
+    "students": [
+      {
+        "id": "STU2026001",
+        "name": "Aarav Sharma",
+        "courseId": "CRS-101",
+        "batch": "DS-01",
+        "email": "aarav.sharma@student.streamlinetech.edu",
+        "attendance": 92,
+        "subjects": [
+          "SUB-DS101",
+          "SUB-DS102"
+        ]
+      },
+      {
+        "id": "STU2026002",
+        "name": "Priya Nair",
+        "courseId": "CRS-101",
+        "batch": "DS-01",
+        "email": "priya.nair@student.streamlinetech.edu",
+        "attendance": 96,
+        "subjects": [
+          "SUB-DS101",
+          "SUB-DS102"
+        ]
+      },
+      {
+        "id": "STU2026003",
+        "name": "Rohan Kulkarni",
+        "courseId": "CRS-101",
+        "batch": "DS-01",
+        "email": "rohan.k@student.streamlinetech.edu",
+        "attendance": 84,
+        "subjects": [
+          "SUB-DS101",
+          "SUB-DS102"
+        ]
+      },
+      {
+        "id": "STU2026004",
+        "name": "Sneha Verma",
+        "courseId": "CRS-101",
+        "batch": "DS-01",
+        "email": "sneha.verma@student.streamlinetech.edu",
+        "attendance": 89,
+        "subjects": [
+          "SUB-DS101",
+          "SUB-DS102"
+        ]
+      },
+      {
+        "id": "STU2026005",
+        "name": "Kabir Joshi",
+        "courseId": "CRS-101",
+        "batch": "DS-01",
+        "email": "kabir.joshi@student.streamlinetech.edu",
+        "attendance": 74,
+        "subjects": [
+          "SUB-DS101",
+          "SUB-DS102"
+        ]
+      },
+      {
+        "id": "STU2026006",
+        "name": "Nidhi Deshpande",
+        "courseId": "CRS-101",
+        "batch": "DS-01",
+        "email": "nidhi.d@student.streamlinetech.edu",
+        "attendance": 91,
+        "subjects": [
+          "SUB-DS101",
+          "SUB-DS102"
+        ]
+      },
+      {
+        "id": "STU2026007",
+        "name": "Vikramaditya Sen",
+        "courseId": "CRS-101",
+        "batch": "DS-01",
+        "email": "vikram.sen@student.streamlinetech.edu",
+        "attendance": 86,
+        "subjects": [
+          "SUB-DS101",
+          "SUB-DS102"
+        ]
+      },
+      {
+        "id": "STU2026008",
+        "name": "Ritika Agarwal",
+        "courseId": "CRS-101",
+        "batch": "DS-01",
+        "email": "ritika.a@student.streamlinetech.edu",
+        "attendance": 94,
+        "subjects": [
+          "SUB-DS101",
+          "SUB-DS102"
+        ]
+      },
+      {
+        "id": "STU2026009",
+        "name": "Sahil Bhardwaj",
+        "courseId": "CRS-101",
+        "batch": "DS-01",
+        "email": "sahil.b@student.streamlinetech.edu",
+        "attendance": 71,
+        "subjects": [
+          "SUB-DS101",
+          "SUB-DS102"
+        ]
+      },
+      {
+        "id": "STU2026010",
+        "name": "Ananya Ghosh",
+        "courseId": "CRS-101",
+        "batch": "DS-01",
+        "email": "ananya.g@student.streamlinetech.edu",
+        "attendance": 88,
+        "subjects": [
+          "SUB-DS101",
+          "SUB-DS102"
+        ]
+      },
+      {
+        "id": "STU2026101",
+        "name": "Ishita Patel",
+        "courseId": "CRS-102",
+        "batch": "WD-02",
+        "email": "ishita.patel@student.streamlinetech.edu",
+        "attendance": 94,
+        "subjects": [
+          "SUB-WD101",
+          "SUB-WD102"
+        ]
+      },
+      {
+        "id": "STU2026102",
+        "name": "Devansh Rao",
+        "courseId": "CRS-102",
+        "batch": "WD-02",
+        "email": "devansh.rao@student.streamlinetech.edu",
+        "attendance": 88,
+        "subjects": [
+          "SUB-WD101",
+          "SUB-WD102"
+        ]
+      },
+      {
+        "id": "STU2026103",
+        "name": "Neha Deshmukh",
+        "courseId": "CRS-102",
+        "batch": "WD-02",
+        "email": "neha.d@student.streamlinetech.edu",
+        "attendance": 91,
+        "subjects": [
+          "SUB-WD101",
+          "SUB-WD102"
+        ]
+      },
+      {
+        "id": "STU2026104",
+        "name": "Siddharth Iyer",
+        "courseId": "CRS-102",
+        "batch": "WD-02",
+        "email": "siddharth.iyer@student.streamlinetech.edu",
+        "attendance": 82,
+        "subjects": [
+          "SUB-WD101",
+          "SUB-WD102"
+        ]
+      },
+      {
+        "id": "STU2026105",
+        "name": "Karan Bedi",
+        "courseId": "CRS-102",
+        "batch": "WD-02",
+        "email": "karan.bedi@student.streamlinetech.edu",
+        "attendance": 79,
+        "subjects": [
+          "SUB-WD101",
+          "SUB-WD102"
+        ]
+      },
+      {
+        "id": "STU2026106",
+        "name": "Pooja Chauhan",
+        "courseId": "CRS-102",
+        "batch": "WD-02",
+        "email": "pooja.c@student.streamlinetech.edu",
+        "attendance": 90,
+        "subjects": [
+          "SUB-WD101",
+          "SUB-WD102"
+        ]
+      },
+      {
+        "id": "STU2026107",
+        "name": "Manav Tiwari",
+        "courseId": "CRS-102",
+        "batch": "WD-02",
+        "email": "manav.tiwari@student.streamlinetech.edu",
+        "attendance": 85,
+        "subjects": [
+          "SUB-WD101",
+          "SUB-WD102"
+        ]
+      },
+      {
+        "id": "STU2026108",
+        "name": "Shreya Chatterjee",
+        "courseId": "CRS-102",
+        "batch": "WD-02",
+        "email": "shreya.c@student.streamlinetech.edu",
+        "attendance": 93,
+        "subjects": [
+          "SUB-WD101",
+          "SUB-WD102"
+        ]
+      },
+      {
+        "id": "STU2026109",
+        "name": "Mohit Chawla",
+        "courseId": "CRS-102",
+        "batch": "WD-02",
+        "email": "mohit.c@student.streamlinetech.edu",
+        "attendance": 75,
+        "subjects": [
+          "SUB-WD101",
+          "SUB-WD102"
+        ]
+      },
+      {
+        "id": "STU2026110",
+        "name": "Lavanya Hegde",
+        "courseId": "CRS-102",
+        "batch": "WD-02",
+        "email": "lavanya.h@student.streamlinetech.edu",
+        "attendance": 97,
+        "subjects": [
+          "SUB-WD101",
+          "SUB-WD102"
+        ]
+      },
+      {
+        "id": "STU2026201",
+        "name": "Tanvi Kapoor",
+        "courseId": "CRS-104",
+        "batch": "PY-01",
+        "email": "tanvi.kapoor@student.streamlinetech.edu",
+        "attendance": 95,
+        "subjects": [
+          "SUB-PY101",
+          "SUB-PY102"
+        ]
+      },
+      {
+        "id": "STU2026202",
+        "name": "Arjun Malhotra",
+        "courseId": "CRS-104",
+        "batch": "PY-01",
+        "email": "arjun.m@student.streamlinetech.edu",
+        "attendance": 87,
+        "subjects": [
+          "SUB-PY101",
+          "SUB-PY102"
+        ]
+      },
+      {
+        "id": "STU2026203",
+        "name": "Meera Krishnan",
+        "courseId": "CRS-104",
+        "batch": "PY-01",
+        "email": "meera.k@student.streamlinetech.edu",
+        "attendance": 93,
+        "subjects": [
+          "SUB-PY101",
+          "SUB-PY102"
+        ]
+      },
+      {
+        "id": "STU2026204",
+        "name": "Yash Bansal",
+        "courseId": "CRS-104",
+        "batch": "PY-01",
+        "email": "yash.bansal@student.streamlinetech.edu",
+        "attendance": 85,
+        "subjects": [
+          "SUB-PY101",
+          "SUB-PY102"
+        ]
+      },
+      {
+        "id": "STU2026205",
+        "name": "Aditi Saxena",
+        "courseId": "CRS-104",
+        "batch": "PY-01",
+        "email": "aditi.s@student.streamlinetech.edu",
+        "attendance": 89,
+        "subjects": [
+          "SUB-PY101",
+          "SUB-PY102"
+        ]
+      },
+      {
+        "id": "STU2026206",
+        "name": "Nikhil Bhatia",
+        "courseId": "CRS-104",
+        "batch": "PY-01",
+        "email": "nikhil.b@student.streamlinetech.edu",
+        "attendance": 76,
+        "subjects": [
+          "SUB-PY101",
+          "SUB-PY102"
+        ]
+      },
+      {
+        "id": "STU2026207",
+        "name": "Sanya Mirza",
+        "courseId": "CRS-104",
+        "batch": "PY-01",
+        "email": "sanya.m@student.streamlinetech.edu",
+        "attendance": 92,
+        "subjects": [
+          "SUB-PY101",
+          "SUB-PY102"
+        ]
+      },
+      {
+        "id": "STU2026208",
+        "name": "Harshit Pandey",
+        "courseId": "CRS-104",
+        "batch": "PY-01",
+        "email": "harshit.p@student.streamlinetech.edu",
+        "attendance": 88,
+        "subjects": [
+          "SUB-PY101",
+          "SUB-PY102"
+        ]
+      },
+      {
+        "id": "STU2026209",
+        "name": "Bhavna Sood",
+        "courseId": "CRS-104",
+        "batch": "PY-01",
+        "email": "bhavna.s@student.streamlinetech.edu",
+        "attendance": 69,
+        "subjects": [
+          "SUB-PY101",
+          "SUB-PY102"
+        ]
+      },
+      {
+        "id": "STU2026210",
+        "name": "Chirag Mehta",
+        "courseId": "CRS-104",
+        "batch": "PY-01",
+        "email": "chirag.m@student.streamlinetech.edu",
+        "attendance": 90,
+        "subjects": [
+          "SUB-PY101",
+          "SUB-PY102"
+        ]
+      },
+      {
+        "id": "STU2026301",
+        "name": "Anjali Menon",
+        "courseId": "CRS-103",
+        "batch": "FSD-01",
+        "email": "anjali.menon@student.streamlinetech.edu",
+        "attendance": 97,
+        "subjects": [
+          "SUB-FSD101",
+          "SUB-FSD102"
+        ]
+      },
+      {
+        "id": "STU2026302",
+        "name": "Raghavendra Singh",
+        "courseId": "CRS-103",
+        "batch": "FSD-01",
+        "email": "raghav.singh@student.streamlinetech.edu",
+        "attendance": 90,
+        "subjects": [
+          "SUB-FSD101",
+          "SUB-FSD102"
+        ]
+      },
+      {
+        "id": "STU2026303",
+        "name": "Zoya Khan",
+        "courseId": "CRS-103",
+        "batch": "FSD-01",
+        "email": "zoya.khan@student.streamlinetech.edu",
+        "attendance": 86,
+        "subjects": [
+          "SUB-FSD101",
+          "SUB-FSD102"
+        ]
+      },
+      {
+        "id": "STU2026304",
+        "name": "Pranav Gokhale",
+        "courseId": "CRS-103",
+        "batch": "FSD-01",
+        "email": "pranav.g@student.streamlinetech.edu",
+        "attendance": 78,
+        "subjects": [
+          "SUB-FSD101",
+          "SUB-FSD102"
+        ]
+      },
+      {
+        "id": "STU2026305",
+        "name": "Divya Subramanian",
+        "courseId": "CRS-103",
+        "batch": "FSD-01",
+        "email": "divya.s@student.streamlinetech.edu",
+        "attendance": 95,
+        "subjects": [
+          "SUB-FSD101",
+          "SUB-FSD102"
+        ]
+      },
+      {
+        "id": "STU2026306",
+        "name": "Omkar Sawant",
+        "courseId": "CRS-103",
+        "batch": "FSD-01",
+        "email": "omkar.sawant@student.streamlinetech.edu",
+        "attendance": 83,
+        "subjects": [
+          "SUB-FSD101",
+          "SUB-FSD102"
+        ]
+      },
+      {
+        "id": "STU2026307",
+        "name": "Kriti Sengupta",
+        "courseId": "CRS-103",
+        "batch": "FSD-01",
+        "email": "kriti.s@student.streamlinetech.edu",
+        "attendance": 91,
+        "subjects": [
+          "SUB-FSD101",
+          "SUB-FSD102"
+        ]
+      },
+      {
+        "id": "STU2026308",
+        "name": "Aryan Dwivedi",
+        "courseId": "CRS-103",
+        "batch": "FSD-01",
+        "email": "aryan.d@student.streamlinetech.edu",
+        "attendance": 84,
+        "subjects": [
+          "SUB-FSD101",
+          "SUB-FSD102"
+        ]
+      },
+      {
+        "id": "STU2026309",
+        "name": "Tushar Salunkhe",
+        "courseId": "CRS-103",
+        "batch": "FSD-01",
+        "email": "tushar.s@student.streamlinetech.edu",
+        "attendance": 73,
+        "subjects": [
+          "SUB-FSD101",
+          "SUB-FSD102"
+        ]
+      },
+      {
+        "id": "STU2026310",
+        "name": "Roshni Nambiar",
+        "courseId": "CRS-103",
+        "batch": "FSD-01",
+        "email": "roshni.n@student.streamlinetech.edu",
+        "attendance": 94,
+        "subjects": [
+          "SUB-FSD101",
+          "SUB-FSD102"
+        ]
+      }
+    ],
+    "lectures": [
+      {
+        "id": "LEC-101",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS101",
+        "batch": "DS-01",
+        "date": "2026-12-09",
+        "time": "10:00 AM",
+        "mode": "Classroom",
+        "location": "Room B-204",
+        "topic": "Exploratory Data Analysis & Hypothesis Testing",
+        "status": "Scheduled"
+      },
+      {
+        "id": "LEC-102",
+        "courseId": "CRS-102",
+        "subjectId": "SUB-WD101",
+        "batch": "WD-02",
+        "date": "2026-12-09",
+        "time": "12:00 PM",
+        "mode": "Classroom",
+        "location": "Lab 3",
+        "topic": "Responsive Grid Layouts & Semantic HTML5",
+        "status": "Completed"
+      },
+      {
+        "id": "LEC-103",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS102",
+        "batch": "DS-01",
+        "date": "2026-12-09",
+        "time": "02:00 PM",
+        "mode": "Online",
+        "location": "https://meet.streamlinetech.edu/ds01-python",
+        "topic": "Python DataFrames & Vectorized Transformations",
+        "status": "Scheduled"
+      },
+      {
+        "id": "LEC-104",
+        "courseId": "CRS-103",
+        "subjectId": "SUB-FSD101",
+        "batch": "FSD-01",
+        "date": "2026-12-10",
+        "time": "10:30 AM – 11:30 AM",
+        "mode": "Classroom",
+        "location": "Seminar Hall 1",
+        "topic": "REST API Design & Session Security",
+        "status": "Scheduled"
+      },
+      {
+        "id": "LEC-105",
+        "courseId": "CRS-104",
+        "subjectId": "SUB-PY101",
+        "batch": "PY-01",
+        "date": "2026-12-06",
+        "time": "10:30 AM – 11:30 AM",
+        "mode": "Classroom",
+        "location": "Lab 1",
+        "topic": "Comprehensions, Generators & Decorators",
+        "status": "Completed"
+      }
+    ],
+    "materials": [
+      {
+        "id": "MAT-201",
+        "subjectId": "SUB-DS101",
+        "title": "Unit 4: Hypothesis Testing & Parametric Distributions",
+        "description": "Lecture slides covering p-values, t-tests, chi-square tests, and sampling errors.",
+        "fileName": "DS101_Unit4_HypothesisTesting.pdf",
+        "fileType": "PDF",
+        "fileSize": "2.4 MB",
+        "batches": [
+          "DS-01"
+        ],
+        "uploadedAt": "2026-12-01"
+      },
+      {
+        "id": "MAT-202",
+        "subjectId": "SUB-FSD101",
+        "title": "Full Stack REST & State Architecture Deck",
+        "description": "Comparison slides for client-server workflows, caching, and API validation.",
+        "fileName": "FSD101_Architecture_Deck.pptx",
+        "fileType": "PPT",
+        "fileSize": "4.1 MB",
+        "batches": [
+          "FSD-01"
+        ],
+        "uploadedAt": "2026-12-03"
+      },
+      {
+        "id": "MAT-203",
+        "subjectId": "SUB-WD101",
+        "title": "Responsive CSS Grid & Accessibility Workbook",
+        "description": "Step-by-step lab guide for semantic HTML5 forms and responsive layouts.",
+        "fileName": "WD101_Responsive_Workbook.docx",
+        "fileType": "DOC",
+        "fileSize": "860 KB",
+        "batches": [
+          "WD-02"
+        ],
+        "uploadedAt": "2026-12-05"
+      }
+    ],
+    "erpExaminations": [
+      {
+        "id": "EXM-401",
+        "name": "Data Science – Mid-Semester Examination",
+        "testFormat": "Descriptive & Objective",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS101",
+        "subjectCode": "DS101",
+        "batch": "DS-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-08",
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "time": "10:00 AM – 12:00 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Closed-book examination. Standard z-score and t-distribution tables will be provided.",
+        "questionPaperName": "DS101_MidSem_2026_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved for Batch DS-01 schedule.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": [
+          {
+            "timestamp": "08 Dec 2026, 04:30 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Draft marks entry started (6 of 6 submitted students entered)."
+          }
+        ]
+      },
+      {
+        "id": "EXM-402",
+        "name": "Data Science – Practical Assessment",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS102",
+        "subjectCode": "DS102",
+        "batch": "DS-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-05",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "time": "02:00 PM – 04:00 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Practical Python data wrangling & visualization assessment.",
+        "questionPaperName": "DS102_Practical_2026_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Returned for Correction",
+        "approvalHistory": [
+          {
+            "timestamp": "05 Dec 2026, 06:10 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Results submitted to Admin for approval."
+          },
+          {
+            "timestamp": "06 Dec 2026, 11:15 AM",
+            "actor": "Admin Examination Cell",
+            "action": "Returned for Correction: Please re-verify rubric evaluation for STU2026005."
+          }
+        ]
+      },
+      {
+        "id": "EXM-411",
+        "name": "Data Science – Live Unit Assessment",
+        "testFormat": "Objective",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS101",
+        "subjectCode": "DS101",
+        "batch": "DS-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-09",
+        "startTime": "00:00",
+        "endTime": "23:59",
+        "time": "09:00 AM – 11:59 PM",
+        "totalMarks": 30,
+        "passingMarks": 12,
+        "instructions": "Online unit assessment covering exploratory statistics and probability distributions. Submit before window closes.",
+        "questionPaperName": "DS101_LiveUnit_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved for live online window.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-412",
+        "name": "Data Science – End-Semester Preparatory Test",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS102",
+        "subjectCode": "DS102",
+        "batch": "DS-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-15",
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "time": "10:00 AM – 12:00 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Comprehensive preparation test covering Pandas, NumPy, and matplotlib.",
+        "questionPaperName": "DS102_PrepTest_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved and scheduled on student dashboard.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-415",
+        "name": "Data Science – Descriptive Theory & Case Study Test",
+        "testFormat": "Descriptive",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS101",
+        "subjectCode": "DS101",
+        "batch": "DS-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-09",
+        "startTime": "11:00",
+        "endTime": "12:30",
+        "time": "11:00 AM – 12:30 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Long-form descriptive examination covering hypothesis testing, feature engineering, and model interpretability.",
+        "questionPaperName": "DS101_Descriptive_Test_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved descriptive examination.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-413",
+        "name": "Web Development – Responsive UI Practical",
+        "courseId": "CRS-102",
+        "subjectId": "SUB-WD101",
+        "subjectCode": "WD101",
+        "batch": "WD-02",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-18",
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "time": "11:00 AM – 01:00 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Build responsive CSS Grid and Flexbox layouts with WCAG AA contrast compliance.",
+        "questionPaperName": "WD101_UI_Practical_QP.pdf",
+        "approvalStatus": "Pending Admin Approval",
+        "status": "Pending Admin Approval",
+        "adminRemarks": "",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-414",
+        "name": "Python Programming – OOP Lab Test",
+        "courseId": "CRS-104",
+        "subjectId": "SUB-PY102",
+        "subjectCode": "PY102",
+        "batch": "PY-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-20",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "time": "02:00 PM – 04:00 PM",
+        "totalMarks": 40,
+        "passingMarks": 16,
+        "instructions": "Implement class hierarchies, custom exceptions, and file automation.",
+        "questionPaperName": "",
+        "approvalStatus": "Rejected",
+        "status": "Rejected",
+        "adminRemarks": "Please attach the official question paper PDF and specify allowed Python libraries before resubmitting.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-403",
+        "name": "Web Development – HTML & CSS Assessment",
+        "courseId": "CRS-102",
+        "subjectId": "SUB-WD101",
+        "subjectCode": "WD101",
+        "batch": "WD-02",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-11-24",
+        "startTime": "10:00",
+        "endTime": "11:30",
+        "time": "10:00 AM – 11:30 AM",
+        "totalMarks": 40,
+        "passingMarks": 16,
+        "instructions": "Covers semantic HTML5, CSS Grid, and responsive layout accessibility.",
+        "questionPaperName": "WD101_Assessment_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": [
+          {
+            "timestamp": "25 Nov 2026, 03:20 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Saved partial draft marks for Batch WD-02."
+          }
+        ]
+      },
+      {
+        "id": "EXM-404",
+        "name": "Web Development – JavaScript Examination",
+        "courseId": "CRS-102",
+        "subjectId": "SUB-WD102",
+        "subjectCode": "WD102",
+        "batch": "WD-02",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-02",
+        "startTime": "14:00",
+        "endTime": "15:30",
+        "time": "02:00 PM – 03:30 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Covers DOM manipulation, event delegation, and Fetch API error handling.",
+        "questionPaperName": "WD102_JS_Exam_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Submitted for Approval",
+        "approvalHistory": [
+          {
+            "timestamp": "02 Dec 2026, 05:00 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "All submitted student marks entered and saved as Draft."
+          },
+          {
+            "timestamp": "03 Dec 2026, 10:15 AM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Submitted results to Admin for verification and approval."
+          }
+        ]
+      },
+      {
+        "id": "EXM-405",
+        "name": "Full Stack Development – Project Assessment",
+        "courseId": "CRS-103",
+        "subjectId": "SUB-FSD101",
+        "subjectCode": "FSD101",
+        "batch": "FSD-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-11-20",
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "time": "10:00 AM – 01:00 PM",
+        "totalMarks": 100,
+        "passingMarks": 40,
+        "instructions": "End-to-end capstone evaluation covering UI, API integration, and test coverage.",
+        "questionPaperName": "FSD101_Project_Rubric.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Approved",
+        "approvalHistory": [
+          {
+            "timestamp": "21 Nov 2026, 04:00 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Submitted results to Admin for approval."
+          },
+          {
+            "timestamp": "22 Nov 2026, 12:30 PM",
+            "actor": "Admin Examination Cell",
+            "action": "Verified and approved results. Pending publication."
+          }
+        ]
+      },
+      {
+        "id": "EXM-406",
+        "name": "Python Programming – Programming Assessment",
+        "courseId": "CRS-104",
+        "subjectId": "SUB-PY101",
+        "subjectCode": "PY101",
+        "batch": "PY-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-11-14",
+        "startTime": "11:00",
+        "endTime": "12:30",
+        "time": "11:00 AM – 12:30 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Covers Python data structures, recursion, and file I/O.",
+        "questionPaperName": "PY101_Assessment_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Published",
+        "approvalHistory": [
+          {
+            "timestamp": "15 Nov 2026, 02:10 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Submitted results to Admin for approval."
+          },
+          {
+            "timestamp": "16 Nov 2026, 09:45 AM",
+            "actor": "Admin Examination Cell",
+            "action": "Verified and approved results."
+          },
+          {
+            "timestamp": "16 Nov 2026, 04:00 PM",
+            "actor": "Admin Examination Cell",
+            "action": "Published results to Student Portal."
+          }
+        ]
+      },
+      {
+        "id": "EXM-407",
+        "name": "Java Programming – Practical Examination",
+        "courseId": "CRS-105",
+        "subjectId": "SUB-JAVA101",
+        "subjectCode": "JAVA101",
+        "batch": "JAVA-01",
+        "assignedTeacherId": "TCH-2026-0218",
+        "assignedTeacherName": "Prof. Meenakshi Iyer",
+        "academicSession": "2026–27",
+        "date": "2026-12-16",
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "time": "10:00 AM – 12:00 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Java OOP & Collections practical test.",
+        "questionPaperName": "JAVA101_Practical_QP.pdf",
+        "approvalStatus": "Pending Admin Approval",
+        "status": "Pending Admin Approval",
+        "adminRemarks": "",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-408",
+        "name": "Artificial Intelligence & Machine Learning – Unit Test",
+        "courseId": "CRS-106",
+        "subjectId": "SUB-AIML101",
+        "subjectCode": "AIML101",
+        "batch": "AIML-01",
+        "assignedTeacherId": "TCH-2026-0309",
+        "assignedTeacherName": "Prof. Vikram Deshmukh",
+        "academicSession": "2026–27",
+        "date": "2026-12-17",
+        "startTime": "14:00",
+        "endTime": "15:30",
+        "time": "02:00 PM – 03:30 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Supervised learning & model evaluation unit test.",
+        "questionPaperName": "AIML101_UnitTest_QP.pdf",
+        "approvalStatus": "Pending Admin Approval",
+        "status": "Pending Admin Approval",
+        "adminRemarks": "",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-409",
+        "name": "Cyber Security – Internal Assessment",
+        "courseId": "CRS-107",
+        "subjectId": "SUB-CS101",
+        "subjectCode": "CS101",
+        "batch": "SEC-01",
+        "assignedTeacherId": "TCH-2026-0514",
+        "assignedTeacherName": "Dr. Rajesh Nair",
+        "academicSession": "2026–27",
+        "date": "2026-12-18",
+        "startTime": "10:00",
+        "endTime": "11:30",
+        "time": "10:00 AM – 11:30 AM",
+        "totalMarks": 40,
+        "passingMarks": 16,
+        "instructions": "Network defense and cryptography concepts.",
+        "questionPaperName": "CS101_IA_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-410",
+        "name": "Database Management – SQL Practical Examination",
+        "courseId": "CRS-112",
+        "subjectId": "SUB-DB101",
+        "subjectCode": "DB101",
+        "batch": "DBM-01",
+        "assignedTeacherId": "TCH-2026-0514",
+        "assignedTeacherName": "Dr. Rajesh Nair",
+        "academicSession": "2026–27",
+        "date": "2026-12-20",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "time": "02:00 PM – 04:00 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "SQL query optimization and transaction isolation practical.",
+        "questionPaperName": "DB101_SQL_Practical_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      }
+    ],
+    "examinations": [
+      {
+        "id": "EXM-401",
+        "name": "Data Science – Mid-Semester Examination",
+        "testFormat": "Descriptive & Objective",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS101",
+        "subjectCode": "DS101",
+        "batch": "DS-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-08",
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "time": "10:00 AM – 12:00 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Closed-book examination. Standard z-score and t-distribution tables will be provided.",
+        "questionPaperName": "DS101_MidSem_2026_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved for Batch DS-01 schedule.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": [
+          {
+            "timestamp": "08 Dec 2026, 04:30 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Draft marks entry started (6 of 6 submitted students entered)."
+          }
+        ]
+      },
+      {
+        "id": "EXM-402",
+        "name": "Data Science – Practical Assessment",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS102",
+        "subjectCode": "DS102",
+        "batch": "DS-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-05",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "time": "02:00 PM – 04:00 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Practical Python data wrangling & visualization assessment.",
+        "questionPaperName": "DS102_Practical_2026_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Returned for Correction",
+        "approvalHistory": [
+          {
+            "timestamp": "05 Dec 2026, 06:10 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Results submitted to Admin for approval."
+          },
+          {
+            "timestamp": "06 Dec 2026, 11:15 AM",
+            "actor": "Admin Examination Cell",
+            "action": "Returned for Correction: Please re-verify rubric evaluation for STU2026005."
+          }
+        ]
+      },
+      {
+        "id": "EXM-411",
+        "name": "Data Science – Live Unit Assessment",
+        "testFormat": "Objective",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS101",
+        "subjectCode": "DS101",
+        "batch": "DS-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-09",
+        "startTime": "00:00",
+        "endTime": "23:59",
+        "time": "09:00 AM – 11:59 PM",
+        "totalMarks": 30,
+        "passingMarks": 12,
+        "instructions": "Online unit assessment covering exploratory statistics and probability distributions. Submit before window closes.",
+        "questionPaperName": "DS101_LiveUnit_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved for live online window.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-412",
+        "name": "Data Science – End-Semester Preparatory Test",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS102",
+        "subjectCode": "DS102",
+        "batch": "DS-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-15",
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "time": "10:00 AM – 12:00 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Comprehensive preparation test covering Pandas, NumPy, and matplotlib.",
+        "questionPaperName": "DS102_PrepTest_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved and scheduled on student dashboard.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-415",
+        "name": "Data Science – Descriptive Theory & Case Study Test",
+        "testFormat": "Descriptive",
+        "courseId": "CRS-101",
+        "subjectId": "SUB-DS101",
+        "subjectCode": "DS101",
+        "batch": "DS-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-09",
+        "startTime": "11:00",
+        "endTime": "12:30",
+        "time": "11:00 AM – 12:30 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Long-form descriptive examination covering hypothesis testing, feature engineering, and model interpretability.",
+        "questionPaperName": "DS101_Descriptive_Test_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved descriptive examination.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-413",
+        "name": "Web Development – Responsive UI Practical",
+        "courseId": "CRS-102",
+        "subjectId": "SUB-WD101",
+        "subjectCode": "WD101",
+        "batch": "WD-02",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-18",
+        "startTime": "11:00",
+        "endTime": "13:00",
+        "time": "11:00 AM – 01:00 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Build responsive CSS Grid and Flexbox layouts with WCAG AA contrast compliance.",
+        "questionPaperName": "WD101_UI_Practical_QP.pdf",
+        "approvalStatus": "Pending Admin Approval",
+        "status": "Pending Admin Approval",
+        "adminRemarks": "",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-414",
+        "name": "Python Programming – OOP Lab Test",
+        "courseId": "CRS-104",
+        "subjectId": "SUB-PY102",
+        "subjectCode": "PY102",
+        "batch": "PY-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-20",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "time": "02:00 PM – 04:00 PM",
+        "totalMarks": 40,
+        "passingMarks": 16,
+        "instructions": "Implement class hierarchies, custom exceptions, and file automation.",
+        "questionPaperName": "",
+        "approvalStatus": "Rejected",
+        "status": "Rejected",
+        "adminRemarks": "Please attach the official question paper PDF and specify allowed Python libraries before resubmitting.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": []
+      },
+      {
+        "id": "EXM-403",
+        "name": "Web Development – HTML & CSS Assessment",
+        "courseId": "CRS-102",
+        "subjectId": "SUB-WD101",
+        "subjectCode": "WD101",
+        "batch": "WD-02",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-11-24",
+        "startTime": "10:00",
+        "endTime": "11:30",
+        "time": "10:00 AM – 11:30 AM",
+        "totalMarks": 40,
+        "passingMarks": 16,
+        "instructions": "Covers semantic HTML5, CSS Grid, and responsive layout accessibility.",
+        "questionPaperName": "WD101_Assessment_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Draft",
+        "approvalHistory": [
+          {
+            "timestamp": "25 Nov 2026, 03:20 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Saved partial draft marks for Batch WD-02."
+          }
+        ]
+      },
+      {
+        "id": "EXM-404",
+        "name": "Web Development – JavaScript Examination",
+        "courseId": "CRS-102",
+        "subjectId": "SUB-WD102",
+        "subjectCode": "WD102",
+        "batch": "WD-02",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-12-02",
+        "startTime": "14:00",
+        "endTime": "15:30",
+        "time": "02:00 PM – 03:30 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Covers DOM manipulation, event delegation, and Fetch API error handling.",
+        "questionPaperName": "WD102_JS_Exam_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Submitted for Approval",
+        "approvalHistory": [
+          {
+            "timestamp": "02 Dec 2026, 05:00 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "All submitted student marks entered and saved as Draft."
+          },
+          {
+            "timestamp": "03 Dec 2026, 10:15 AM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Submitted results to Admin for verification and approval."
+          }
+        ]
+      },
+      {
+        "id": "EXM-405",
+        "name": "Full Stack Development – Project Assessment",
+        "courseId": "CRS-103",
+        "subjectId": "SUB-FSD101",
+        "subjectCode": "FSD101",
+        "batch": "FSD-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-11-20",
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "time": "10:00 AM – 01:00 PM",
+        "totalMarks": 100,
+        "passingMarks": 40,
+        "instructions": "End-to-end capstone evaluation covering UI, API integration, and test coverage.",
+        "questionPaperName": "FSD101_Project_Rubric.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Approved",
+        "approvalHistory": [
+          {
+            "timestamp": "21 Nov 2026, 04:00 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Submitted results to Admin for approval."
+          },
+          {
+            "timestamp": "22 Nov 2026, 12:30 PM",
+            "actor": "Admin Examination Cell",
+            "action": "Verified and approved results. Pending publication."
+          }
+        ]
+      },
+      {
+        "id": "EXM-406",
+        "name": "Python Programming – Programming Assessment",
+        "courseId": "CRS-104",
+        "subjectId": "SUB-PY101",
+        "subjectCode": "PY101",
+        "batch": "PY-01",
+        "assignedTeacherId": "TCH-2026-0412",
+        "assignedTeacherName": "Dr. Ananya Sharma",
+        "academicSession": "2026–27",
+        "date": "2026-11-14",
+        "startTime": "11:00",
+        "endTime": "12:30",
+        "time": "11:00 AM – 12:30 PM",
+        "totalMarks": 50,
+        "passingMarks": 20,
+        "instructions": "Covers Python data structures, recursion, and file I/O.",
+        "questionPaperName": "PY101_Assessment_QP.pdf",
+        "approvalStatus": "Approved",
+        "status": "Completed",
+        "adminRemarks": "Approved.",
+        "retestStudents": [],
+        "resultStatus": "Published",
+        "approvalHistory": [
+          {
+            "timestamp": "15 Nov 2026, 02:10 PM",
+            "actor": "Dr. Ananya Sharma",
+            "action": "Submitted results to Admin for approval."
+          },
+          {
+            "timestamp": "16 Nov 2026, 09:45 AM",
+            "actor": "Admin Examination Cell",
+            "action": "Verified and approved results."
+          },
+          {
+            "timestamp": "16 Nov 2026, 04:00 PM",
+            "actor": "Admin Examination Cell",
+            "action": "Published results to Student Portal."
+          }
+        ]
+      }
+    ],
+    "examAttendance": {
+      "EXM-401": {
+        "STU2026001": {
+          "status": "Submitted",
+          "startTime": "10:02 AM",
+          "submissionTime": "11:46 AM",
+          "answerNotes": "Submitted all 5 sections."
+        },
+        "STU2026002": {
+          "status": "Submitted",
+          "startTime": "10:01 AM",
+          "submissionTime": "11:52 AM",
+          "answerNotes": "Submitted all 5 sections."
+        },
+        "STU2026003": {
+          "status": "Submitted",
+          "startTime": "10:04 AM",
+          "submissionTime": "11:41 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026004": {
+          "status": "Submitted",
+          "startTime": "10:03 AM",
+          "submissionTime": "11:55 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026005": {
+          "status": "Submitted",
+          "startTime": "10:08 AM",
+          "submissionTime": "11:30 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026006": {
+          "status": "Submitted",
+          "startTime": "10:00 AM",
+          "submissionTime": "11:49 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026007": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026008": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026009": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026010": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        }
+      },
+      "EXM-402": {
+        "STU2026001": {
+          "status": "Submitted",
+          "startTime": "02:01 PM",
+          "submissionTime": "03:48 PM",
+          "answerNotes": "Notebook uploaded."
+        },
+        "STU2026002": {
+          "status": "Submitted",
+          "startTime": "02:00 PM",
+          "submissionTime": "03:54 PM",
+          "answerNotes": "Notebook uploaded."
+        },
+        "STU2026003": {
+          "status": "Submitted",
+          "startTime": "02:05 PM",
+          "submissionTime": "03:40 PM",
+          "answerNotes": "Notebook uploaded."
+        },
+        "STU2026004": {
+          "status": "Submitted",
+          "startTime": "02:03 PM",
+          "submissionTime": "03:51 PM",
+          "answerNotes": "Notebook uploaded."
+        },
+        "STU2026005": {
+          "status": "Submitted",
+          "startTime": "02:10 PM",
+          "submissionTime": "03:57 PM",
+          "answerNotes": "Notebook uploaded."
+        },
+        "STU2026006": {
+          "status": "Submitted",
+          "startTime": "02:02 PM",
+          "submissionTime": "03:45 PM",
+          "answerNotes": "Notebook uploaded."
+        },
+        "STU2026007": {
+          "status": "Submitted",
+          "startTime": "02:04 PM",
+          "submissionTime": "03:52 PM",
+          "answerNotes": "Notebook uploaded."
+        },
+        "STU2026008": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026009": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026010": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        }
+      },
+      "EXM-411": {
+        "STU2026001": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026002": {
+          "status": "Submitted",
+          "startTime": "09:12 AM",
+          "submissionTime": "10:04 AM",
+          "answerNotes": "Completed online unit test."
+        },
+        "STU2026003": {
+          "status": "In Progress",
+          "startTime": "09:35 AM",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026004": {
+          "status": "Submitted",
+          "startTime": "09:15 AM",
+          "submissionTime": "10:18 AM",
+          "answerNotes": "Completed online unit test."
+        },
+        "STU2026005": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026006": {
+          "status": "In Progress",
+          "startTime": "10:05 AM",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026007": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026008": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026009": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026010": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        }
+      },
+      "EXM-403": {
+        "STU2026101": {
+          "status": "Submitted",
+          "startTime": "10:01 AM",
+          "submissionTime": "11:22 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026102": {
+          "status": "Submitted",
+          "startTime": "10:02 AM",
+          "submissionTime": "11:18 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026103": {
+          "status": "Submitted",
+          "startTime": "10:04 AM",
+          "submissionTime": "11:25 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026104": {
+          "status": "Submitted",
+          "startTime": "10:06 AM",
+          "submissionTime": "11:15 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026105": {
+          "status": "Submitted",
+          "startTime": "10:03 AM",
+          "submissionTime": "11:20 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026106": {
+          "status": "Submitted",
+          "startTime": "10:00 AM",
+          "submissionTime": "11:26 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026107": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026108": {
+          "status": "Submitted",
+          "startTime": "10:05 AM",
+          "submissionTime": "11:28 AM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026109": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026110": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        }
+      },
+      "EXM-404": {
+        "STU2026101": {
+          "status": "Submitted",
+          "startTime": "02:01 PM",
+          "submissionTime": "03:20 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026102": {
+          "status": "Submitted",
+          "startTime": "02:00 PM",
+          "submissionTime": "03:25 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026103": {
+          "status": "Submitted",
+          "startTime": "02:02 PM",
+          "submissionTime": "03:18 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026104": {
+          "status": "Submitted",
+          "startTime": "02:05 PM",
+          "submissionTime": "03:22 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026105": {
+          "status": "Submitted",
+          "startTime": "02:04 PM",
+          "submissionTime": "03:15 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026106": {
+          "status": "Submitted",
+          "startTime": "02:01 PM",
+          "submissionTime": "03:28 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026107": {
+          "status": "Submitted",
+          "startTime": "02:03 PM",
+          "submissionTime": "03:24 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026108": {
+          "status": "Submitted",
+          "startTime": "02:00 PM",
+          "submissionTime": "03:29 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026109": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026110": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        }
+      },
+      "EXM-405": {
+        "STU2026301": {
+          "status": "Submitted",
+          "startTime": "10:00 AM",
+          "submissionTime": "12:50 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026302": {
+          "status": "Submitted",
+          "startTime": "10:02 AM",
+          "submissionTime": "12:45 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026303": {
+          "status": "Submitted",
+          "startTime": "10:01 AM",
+          "submissionTime": "12:52 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026304": {
+          "status": "Submitted",
+          "startTime": "10:05 AM",
+          "submissionTime": "12:40 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026305": {
+          "status": "Submitted",
+          "startTime": "10:00 AM",
+          "submissionTime": "12:55 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026306": {
+          "status": "Submitted",
+          "startTime": "10:04 AM",
+          "submissionTime": "12:48 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026307": {
+          "status": "Submitted",
+          "startTime": "10:03 AM",
+          "submissionTime": "12:54 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026308": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026309": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026310": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        }
+      },
+      "EXM-406": {
+        "STU2026201": {
+          "status": "Submitted",
+          "startTime": "11:01 AM",
+          "submissionTime": "12:20 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026202": {
+          "status": "Submitted",
+          "startTime": "11:02 AM",
+          "submissionTime": "12:22 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026203": {
+          "status": "Submitted",
+          "startTime": "11:00 AM",
+          "submissionTime": "12:25 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026204": {
+          "status": "Submitted",
+          "startTime": "11:03 AM",
+          "submissionTime": "12:18 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026205": {
+          "status": "Submitted",
+          "startTime": "11:04 AM",
+          "submissionTime": "12:24 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026206": {
+          "status": "Submitted",
+          "startTime": "11:05 AM",
+          "submissionTime": "12:15 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026207": {
+          "status": "Submitted",
+          "startTime": "11:01 AM",
+          "submissionTime": "12:26 PM",
+          "answerNotes": "Submitted."
+        },
+        "STU2026208": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026209": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026210": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        }
+      },
+      "EXM-412": {
+        "STU2026001": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026002": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026003": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026004": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026005": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026006": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026007": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026008": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026009": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026010": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        }
+      },
+      "EXM-415": {
+        "STU2026001": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026002": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026003": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026004": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026005": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026006": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026007": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026008": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026009": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        },
+        "STU2026010": {
+          "status": "Absent",
+          "startTime": "",
+          "submissionTime": "",
+          "answerNotes": ""
+        }
+      },
+      "EXM-409": {},
+      "EXM-410": {}
+    },
+    "adminNotifications": [
+      {
+        "id": "ANOTIF-1",
+        "title": "New Examination Approval Request (WD101)",
+        "message": "Dr. Ananya Sharma submitted Web Development – Responsive UI Practical for approval.",
+        "time": "1 hour ago",
+        "read": false
+      },
+      {
+        "id": "ANOTIF-2",
+        "title": "Result Verification Pending (WD102)",
+        "message": "Dr. Ananya Sharma submitted marks for Web Development – JavaScript Examination.",
+        "time": "Yesterday",
+        "read": false
+      }
+    ],
+    "examResults": {
+      "EXM-401": [
+        {
+          "studentId": "STU2026001",
+          "marks": 46,
+          "remarks": "Excellent exploratory analysis and hypothesis framing."
+        },
+        {
+          "studentId": "STU2026002",
+          "marks": 43,
+          "remarks": "Strong statistical calculations."
+        },
+        {
+          "studentId": "STU2026003",
+          "marks": 36,
+          "remarks": "Good conceptual clarity."
+        },
+        {
+          "studentId": "STU2026004",
+          "marks": 31,
+          "remarks": "Consistent; review confidence intervals."
+        },
+        {
+          "studentId": "STU2026005",
+          "marks": 17,
+          "remarks": "Below passing threshold; recommended for tutorial."
+        },
+        {
+          "studentId": "STU2026006",
+          "marks": 40,
+          "remarks": "Well-structured answers."
+        }
+      ],
+      "EXM-402": [
+        {
+          "studentId": "STU2026001",
+          "marks": 45,
+          "remarks": "Clean NumPy/Pandas implementation."
+        },
+        {
+          "studentId": "STU2026002",
+          "marks": 47,
+          "remarks": "Outstanding visualization pipeline."
+        },
+        {
+          "studentId": "STU2026003",
+          "marks": 34,
+          "remarks": "Good practical execution."
+        },
+        {
+          "studentId": "STU2026004",
+          "marks": 38,
+          "remarks": "Well-documented notebook."
+        },
+        {
+          "studentId": "STU2026005",
+          "marks": 18,
+          "remarks": "Verify edge-case handling in practical rubric."
+        },
+        {
+          "studentId": "STU2026006",
+          "marks": 41,
+          "remarks": "Solid data cleaning script."
+        },
+        {
+          "studentId": "STU2026007",
+          "marks": 29,
+          "remarks": "Satisfactory output."
+        }
+      ],
+      "EXM-403": [
+        {
+          "studentId": "STU2026101",
+          "marks": 37,
+          "remarks": "Clean semantic markup and responsive layout."
+        },
+        {
+          "studentId": "STU2026102",
+          "marks": 32,
+          "remarks": "Good CSS Grid structure."
+        },
+        {
+          "studentId": "STU2026103",
+          "marks": 35,
+          "remarks": "Consistent performance."
+        },
+        {
+          "studentId": "STU2026104",
+          "marks": 14,
+          "remarks": "Needs extra practice on responsive breakpoints."
+        },
+        {
+          "studentId": "STU2026105",
+          "marks": 25,
+          "remarks": "Good attempt; improve form accessibility."
+        }
+      ],
+      "EXM-404": [
+        {
+          "studentId": "STU2026101",
+          "marks": 46,
+          "remarks": "Strong async/await and error handling."
+        },
+        {
+          "studentId": "STU2026102",
+          "marks": 41,
+          "remarks": "Clean DOM event architecture."
+        },
+        {
+          "studentId": "STU2026103",
+          "marks": 38,
+          "remarks": "Good validation coverage."
+        },
+        {
+          "studentId": "STU2026104",
+          "marks": 24,
+          "remarks": "Passed; revise promise chaining."
+        },
+        {
+          "studentId": "STU2026105",
+          "marks": 18,
+          "remarks": "Needs remedial practice in JS closures."
+        },
+        {
+          "studentId": "STU2026106",
+          "marks": 44,
+          "remarks": "Well-organized modular script."
+        },
+        {
+          "studentId": "STU2026107",
+          "marks": 35,
+          "remarks": "Good test accuracy."
+        },
+        {
+          "studentId": "STU2026108",
+          "marks": 47,
+          "remarks": "Top performer in batch."
+        }
+      ],
+      "EXM-405": [
+        {
+          "studentId": "STU2026301",
+          "marks": 92,
+          "remarks": "Production-grade full stack capstone."
+        },
+        {
+          "studentId": "STU2026302",
+          "marks": 81,
+          "remarks": "Solid API security and schema design."
+        },
+        {
+          "studentId": "STU2026303",
+          "marks": 74,
+          "remarks": "Good frontend-backend integration."
+        },
+        {
+          "studentId": "STU2026304",
+          "marks": 35,
+          "remarks": "Incomplete backend validation module."
+        },
+        {
+          "studentId": "STU2026305",
+          "marks": 88,
+          "remarks": "Strong automated test coverage."
+        },
+        {
+          "studentId": "STU2026306",
+          "marks": 66,
+          "remarks": "Meets all functional criteria."
+        },
+        {
+          "studentId": "STU2026307",
+          "marks": 79,
+          "remarks": "Clean architecture and documentation."
+        }
+      ],
+      "EXM-406": [
+        {
+          "studentId": "STU2026201",
+          "marks": 46,
+          "remarks": "Outstanding problem solving."
+        },
+        {
+          "studentId": "STU2026202",
+          "marks": 39,
+          "remarks": "Good grasp of data structures."
+        },
+        {
+          "studentId": "STU2026203",
+          "marks": 48,
+          "remarks": "Top performer in batch."
+        },
+        {
+          "studentId": "STU2026204",
+          "marks": 41,
+          "remarks": "Very clean code structure."
+        },
+        {
+          "studentId": "STU2026205",
+          "marks": 34,
+          "remarks": "Good accuracy."
+        },
+        {
+          "studentId": "STU2026206",
+          "marks": 16,
+          "remarks": "Failed; revise recursion and file I/O."
+        },
+        {
+          "studentId": "STU2026207",
+          "marks": 43,
+          "remarks": "Strong modular functions."
+        }
+      ]
+    },
+    "notifications": [
+      {
+        "id": "NOTIF-1",
+        "category": "Student Submission",
+        "title": "Descriptive test submission received.",
+        "message": "Sneha Verma (DS-01) submitted Data Science Descriptive Theory & Case Study Test.",
+        "time": "1 hour ago",
+        "read": false
+      },
+      {
+        "id": "NOTIF-2",
+        "category": "Examination Update",
+        "title": "Admin updated examination schedule.",
+        "message": "Mid-Semester Theory Examination hall allocation confirmed for Batch DS-01.",
+        "time": "3 hours ago",
+        "read": false
+      },
+      {
+        "id": "NOTIF-3",
+        "category": "Admin Announcement",
+        "title": "New batch assigned.",
+        "message": "Batch FSD-01 (Full Stack Development) has been synced to your faculty timetable.",
+        "time": "Yesterday",
+        "read": true
+      }
+    ]
+  },
+  "adminState": {
+    "adminProfile": {
+      "erpId": "ADM-2026-001",
+      "name": "Dr. Arvind Kulkarni",
+      "photoDataUrl": "",
+      "designation": "Examination Administrator",
+      "role": "Admin",
+      "department": "Examination Cell",
+      "institutionName": "StreamLine Tech Institute of Technology",
+      "email": "exam.controller@streamlinetech.edu",
+      "phone": "+91 22 4890 3100",
+      "academicSession": "2026–27",
+      "accountStatus": "Active",
+      "erpConnectionStatus": "Connected & Synchronized",
+      "lastLoginAt": "10 Dec 2026, 09:05 AM (ERP SSO)"
+    },
+    "activityLogs": [
+      {
+        "id": "ACT-1",
+        "actor": "Dr. Ananya Sharma",
+        "action": "Submitted examination \"Web Development – Responsive UI Practical\" for Admin approval.",
+        "timestamp": "10 Dec 2026, 11:20 AM"
+      },
+      {
+        "id": "ACT-2",
+        "actor": "Dr. Ananya Sharma",
+        "action": "Submitted results for \"Web Development – JavaScript Examination (WD-02)\" for verification.",
+        "timestamp": "09 Dec 2026, 04:15 PM"
+      },
+      {
+        "id": "ACT-3",
+        "actor": "Admin Examination Cell",
+        "action": "Approved and scheduled \"Data Science – Live Unit Assessment (DS-01)\".",
+        "timestamp": "09 Dec 2026, 08:45 AM"
+      },
+      {
+        "id": "ACT-4",
+        "actor": "Admin Examination Cell",
+        "action": "Published results for \"Python Programming – Programming Assessment (PY-01)\".",
+        "timestamp": "16 Nov 2026, 04:00 PM"
+      }
+    ],
+    "announcements": [
+      {
+        "id": "ANN-1",
+        "audience": "Teachers",
+        "category": "Admin Announcement",
+        "title": "Mid-Semester Result Verification Deadline",
+        "message": "All faculty must submit Mid-Semester evaluation marks for Admin review before 15 December 2026.",
+        "sentAt": "09 Dec 2026, 10:00 AM",
+        "read": false
+      },
+      {
+        "id": "ANN-2",
+        "audience": "Students",
+        "category": "Upcoming Examination",
+        "title": "Live & Upcoming Examination Windows Open",
+        "message": "Approved examinations for Session 2026–27 are active on your Student Portal during scheduled hours.",
+        "sentAt": "09 Dec 2026, 09:00 AM",
+        "read": true
+      }
+    ]
+  },
+  "erpTeachers": [
+    {
+      "erpId": "TCH-2026-0412",
+      "name": "Dr. Ananya Sharma",
+      "designation": "Associate Professor",
+      "department": "School of Computing & Data Technologies",
+      "email": "ananya.sharma@streamlinetech.edu",
+      "phone": "+91 98204 51729",
+      "joiningDate": "2021-08-12",
+      "qualification": "Ph.D. in Computer Science (IIT Bombay)"
+    },
+    {
+      "erpId": "TCH-2026-0218",
+      "name": "Prof. Meenakshi Iyer",
+      "designation": "Assistant Professor",
+      "department": "Enterprise Software Engineering",
+      "email": "meenakshi.iyer@streamlinetech.edu",
+      "phone": "+91 98451 62018",
+      "joiningDate": "2020-07-15",
+      "qualification": "M.Tech in Software Engineering (NIT Trichy)"
+    },
+    {
+      "erpId": "TCH-2026-0309",
+      "name": "Prof. Vikram Deshmukh",
+      "designation": "Associate Professor",
+      "department": "AI, Machine Learning & Cloud Systems",
+      "email": "vikram.deshmukh@streamlinetech.edu",
+      "phone": "+91 97652 33890",
+      "joiningDate": "2019-06-10",
+      "qualification": "M.Tech in Distributed Computing (IISc Bengaluru)"
+    },
+    {
+      "erpId": "TCH-2026-0514",
+      "name": "Dr. Rajesh Nair",
+      "designation": "Professor",
+      "department": "Cyber Security, QA & Database Systems",
+      "email": "rajesh.nair@streamlinetech.edu",
+      "phone": "+91 98950 44120",
+      "joiningDate": "2018-01-20",
+      "qualification": "Ph.D. in Information Security (IIT Madras)"
+    },
+    {
+      "erpId": "TCH-2026-0602",
+      "name": "Ms. Kavya Kulkarni",
+      "designation": "Senior Lecturer",
+      "department": "Human-Computer Interaction & Design",
+      "email": "kavya.kulkarni@streamlinetech.edu",
+      "phone": "+91 99201 77412",
+      "joiningDate": "2022-09-01",
+      "qualification": "M.Des in Interaction Design (IDC IIT Bombay)"
+    }
+  ],
+  "erpStudents": [
+    {
+      "id": "STU2026001",
+      "name": "Aarav Sharma",
+      "courseId": "CRS-101",
+      "batch": "DS-01",
+      "email": "aarav.sharma@student.streamlinetech.edu",
+      "attendance": 92,
+      "subjects": [
+        "SUB-DS101",
+        "SUB-DS102"
+      ]
+    },
+    {
+      "id": "STU2026002",
+      "name": "Priya Nair",
+      "courseId": "CRS-101",
+      "batch": "DS-01",
+      "email": "priya.nair@student.streamlinetech.edu",
+      "attendance": 96,
+      "subjects": [
+        "SUB-DS101",
+        "SUB-DS102"
+      ]
+    },
+    {
+      "id": "STU2026003",
+      "name": "Rohan Kulkarni",
+      "courseId": "CRS-101",
+      "batch": "DS-01",
+      "email": "rohan.k@student.streamlinetech.edu",
+      "attendance": 84,
+      "subjects": [
+        "SUB-DS101",
+        "SUB-DS102"
+      ]
+    },
+    {
+      "id": "STU2026004",
+      "name": "Sneha Verma",
+      "courseId": "CRS-101",
+      "batch": "DS-01",
+      "email": "sneha.verma@student.streamlinetech.edu",
+      "attendance": 89,
+      "subjects": [
+        "SUB-DS101",
+        "SUB-DS102"
+      ]
+    },
+    {
+      "id": "STU2026005",
+      "name": "Kabir Joshi",
+      "courseId": "CRS-101",
+      "batch": "DS-01",
+      "email": "kabir.joshi@student.streamlinetech.edu",
+      "attendance": 74,
+      "subjects": [
+        "SUB-DS101",
+        "SUB-DS102"
+      ]
+    },
+    {
+      "id": "STU2026006",
+      "name": "Nidhi Deshpande",
+      "courseId": "CRS-101",
+      "batch": "DS-01",
+      "email": "nidhi.d@student.streamlinetech.edu",
+      "attendance": 91,
+      "subjects": [
+        "SUB-DS101",
+        "SUB-DS102"
+      ]
+    },
+    {
+      "id": "STU2026007",
+      "name": "Vikramaditya Sen",
+      "courseId": "CRS-101",
+      "batch": "DS-01",
+      "email": "vikram.sen@student.streamlinetech.edu",
+      "attendance": 86,
+      "subjects": [
+        "SUB-DS101",
+        "SUB-DS102"
+      ]
+    },
+    {
+      "id": "STU2026008",
+      "name": "Ritika Agarwal",
+      "courseId": "CRS-101",
+      "batch": "DS-01",
+      "email": "ritika.a@student.streamlinetech.edu",
+      "attendance": 94,
+      "subjects": [
+        "SUB-DS101",
+        "SUB-DS102"
+      ]
+    },
+    {
+      "id": "STU2026009",
+      "name": "Sahil Bhardwaj",
+      "courseId": "CRS-101",
+      "batch": "DS-01",
+      "email": "sahil.b@student.streamlinetech.edu",
+      "attendance": 71,
+      "subjects": [
+        "SUB-DS101",
+        "SUB-DS102"
+      ]
+    },
+    {
+      "id": "STU2026010",
+      "name": "Ananya Ghosh",
+      "courseId": "CRS-101",
+      "batch": "DS-01",
+      "email": "ananya.g@student.streamlinetech.edu",
+      "attendance": 88,
+      "subjects": [
+        "SUB-DS101",
+        "SUB-DS102"
+      ]
+    },
+    {
+      "id": "STU2026101",
+      "name": "Ishita Patel",
+      "courseId": "CRS-102",
+      "batch": "WD-02",
+      "email": "ishita.patel@student.streamlinetech.edu",
+      "attendance": 94,
+      "subjects": [
+        "SUB-WD101",
+        "SUB-WD102"
+      ]
+    },
+    {
+      "id": "STU2026102",
+      "name": "Devansh Rao",
+      "courseId": "CRS-102",
+      "batch": "WD-02",
+      "email": "devansh.rao@student.streamlinetech.edu",
+      "attendance": 88,
+      "subjects": [
+        "SUB-WD101",
+        "SUB-WD102"
+      ]
+    },
+    {
+      "id": "STU2026103",
+      "name": "Neha Deshmukh",
+      "courseId": "CRS-102",
+      "batch": "WD-02",
+      "email": "neha.d@student.streamlinetech.edu",
+      "attendance": 91,
+      "subjects": [
+        "SUB-WD101",
+        "SUB-WD102"
+      ]
+    },
+    {
+      "id": "STU2026104",
+      "name": "Siddharth Iyer",
+      "courseId": "CRS-102",
+      "batch": "WD-02",
+      "email": "siddharth.iyer@student.streamlinetech.edu",
+      "attendance": 82,
+      "subjects": [
+        "SUB-WD101",
+        "SUB-WD102"
+      ]
+    },
+    {
+      "id": "STU2026105",
+      "name": "Karan Bedi",
+      "courseId": "CRS-102",
+      "batch": "WD-02",
+      "email": "karan.bedi@student.streamlinetech.edu",
+      "attendance": 79,
+      "subjects": [
+        "SUB-WD101",
+        "SUB-WD102"
+      ]
+    },
+    {
+      "id": "STU2026106",
+      "name": "Pooja Chauhan",
+      "courseId": "CRS-102",
+      "batch": "WD-02",
+      "email": "pooja.c@student.streamlinetech.edu",
+      "attendance": 90,
+      "subjects": [
+        "SUB-WD101",
+        "SUB-WD102"
+      ]
+    },
+    {
+      "id": "STU2026107",
+      "name": "Manav Tiwari",
+      "courseId": "CRS-102",
+      "batch": "WD-02",
+      "email": "manav.tiwari@student.streamlinetech.edu",
+      "attendance": 85,
+      "subjects": [
+        "SUB-WD101",
+        "SUB-WD102"
+      ]
+    },
+    {
+      "id": "STU2026108",
+      "name": "Shreya Chatterjee",
+      "courseId": "CRS-102",
+      "batch": "WD-02",
+      "email": "shreya.c@student.streamlinetech.edu",
+      "attendance": 93,
+      "subjects": [
+        "SUB-WD101",
+        "SUB-WD102"
+      ]
+    },
+    {
+      "id": "STU2026109",
+      "name": "Mohit Chawla",
+      "courseId": "CRS-102",
+      "batch": "WD-02",
+      "email": "mohit.c@student.streamlinetech.edu",
+      "attendance": 75,
+      "subjects": [
+        "SUB-WD101",
+        "SUB-WD102"
+      ]
+    },
+    {
+      "id": "STU2026110",
+      "name": "Lavanya Hegde",
+      "courseId": "CRS-102",
+      "batch": "WD-02",
+      "email": "lavanya.h@student.streamlinetech.edu",
+      "attendance": 97,
+      "subjects": [
+        "SUB-WD101",
+        "SUB-WD102"
+      ]
+    },
+    {
+      "id": "STU2026201",
+      "name": "Tanvi Kapoor",
+      "courseId": "CRS-104",
+      "batch": "PY-01",
+      "email": "tanvi.kapoor@student.streamlinetech.edu",
+      "attendance": 95,
+      "subjects": [
+        "SUB-PY101",
+        "SUB-PY102"
+      ]
+    },
+    {
+      "id": "STU2026202",
+      "name": "Arjun Malhotra",
+      "courseId": "CRS-104",
+      "batch": "PY-01",
+      "email": "arjun.m@student.streamlinetech.edu",
+      "attendance": 87,
+      "subjects": [
+        "SUB-PY101",
+        "SUB-PY102"
+      ]
+    },
+    {
+      "id": "STU2026203",
+      "name": "Meera Krishnan",
+      "courseId": "CRS-104",
+      "batch": "PY-01",
+      "email": "meera.k@student.streamlinetech.edu",
+      "attendance": 93,
+      "subjects": [
+        "SUB-PY101",
+        "SUB-PY102"
+      ]
+    },
+    {
+      "id": "STU2026204",
+      "name": "Yash Bansal",
+      "courseId": "CRS-104",
+      "batch": "PY-01",
+      "email": "yash.bansal@student.streamlinetech.edu",
+      "attendance": 85,
+      "subjects": [
+        "SUB-PY101",
+        "SUB-PY102"
+      ]
+    },
+    {
+      "id": "STU2026205",
+      "name": "Aditi Saxena",
+      "courseId": "CRS-104",
+      "batch": "PY-01",
+      "email": "aditi.s@student.streamlinetech.edu",
+      "attendance": 89,
+      "subjects": [
+        "SUB-PY101",
+        "SUB-PY102"
+      ]
+    },
+    {
+      "id": "STU2026206",
+      "name": "Nikhil Bhatia",
+      "courseId": "CRS-104",
+      "batch": "PY-01",
+      "email": "nikhil.b@student.streamlinetech.edu",
+      "attendance": 76,
+      "subjects": [
+        "SUB-PY101",
+        "SUB-PY102"
+      ]
+    },
+    {
+      "id": "STU2026207",
+      "name": "Sanya Mirza",
+      "courseId": "CRS-104",
+      "batch": "PY-01",
+      "email": "sanya.m@student.streamlinetech.edu",
+      "attendance": 92,
+      "subjects": [
+        "SUB-PY101",
+        "SUB-PY102"
+      ]
+    },
+    {
+      "id": "STU2026208",
+      "name": "Harshit Pandey",
+      "courseId": "CRS-104",
+      "batch": "PY-01",
+      "email": "harshit.p@student.streamlinetech.edu",
+      "attendance": 88,
+      "subjects": [
+        "SUB-PY101",
+        "SUB-PY102"
+      ]
+    },
+    {
+      "id": "STU2026209",
+      "name": "Bhavna Sood",
+      "courseId": "CRS-104",
+      "batch": "PY-01",
+      "email": "bhavna.s@student.streamlinetech.edu",
+      "attendance": 69,
+      "subjects": [
+        "SUB-PY101",
+        "SUB-PY102"
+      ]
+    },
+    {
+      "id": "STU2026210",
+      "name": "Chirag Mehta",
+      "courseId": "CRS-104",
+      "batch": "PY-01",
+      "email": "chirag.m@student.streamlinetech.edu",
+      "attendance": 90,
+      "subjects": [
+        "SUB-PY101",
+        "SUB-PY102"
+      ]
+    },
+    {
+      "id": "STU2026301",
+      "name": "Anjali Menon",
+      "courseId": "CRS-103",
+      "batch": "FSD-01",
+      "email": "anjali.menon@student.streamlinetech.edu",
+      "attendance": 97,
+      "subjects": [
+        "SUB-FSD101",
+        "SUB-FSD102"
+      ]
+    },
+    {
+      "id": "STU2026302",
+      "name": "Raghavendra Singh",
+      "courseId": "CRS-103",
+      "batch": "FSD-01",
+      "email": "raghav.singh@student.streamlinetech.edu",
+      "attendance": 90,
+      "subjects": [
+        "SUB-FSD101",
+        "SUB-FSD102"
+      ]
+    },
+    {
+      "id": "STU2026303",
+      "name": "Zoya Khan",
+      "courseId": "CRS-103",
+      "batch": "FSD-01",
+      "email": "zoya.khan@student.streamlinetech.edu",
+      "attendance": 86,
+      "subjects": [
+        "SUB-FSD101",
+        "SUB-FSD102"
+      ]
+    },
+    {
+      "id": "STU2026304",
+      "name": "Pranav Gokhale",
+      "courseId": "CRS-103",
+      "batch": "FSD-01",
+      "email": "pranav.g@student.streamlinetech.edu",
+      "attendance": 78,
+      "subjects": [
+        "SUB-FSD101",
+        "SUB-FSD102"
+      ]
+    },
+    {
+      "id": "STU2026305",
+      "name": "Divya Subramanian",
+      "courseId": "CRS-103",
+      "batch": "FSD-01",
+      "email": "divya.s@student.streamlinetech.edu",
+      "attendance": 95,
+      "subjects": [
+        "SUB-FSD101",
+        "SUB-FSD102"
+      ]
+    },
+    {
+      "id": "STU2026306",
+      "name": "Omkar Sawant",
+      "courseId": "CRS-103",
+      "batch": "FSD-01",
+      "email": "omkar.sawant@student.streamlinetech.edu",
+      "attendance": 83,
+      "subjects": [
+        "SUB-FSD101",
+        "SUB-FSD102"
+      ]
+    },
+    {
+      "id": "STU2026307",
+      "name": "Kriti Sengupta",
+      "courseId": "CRS-103",
+      "batch": "FSD-01",
+      "email": "kriti.s@student.streamlinetech.edu",
+      "attendance": 91,
+      "subjects": [
+        "SUB-FSD101",
+        "SUB-FSD102"
+      ]
+    },
+    {
+      "id": "STU2026308",
+      "name": "Aryan Dwivedi",
+      "courseId": "CRS-103",
+      "batch": "FSD-01",
+      "email": "aryan.d@student.streamlinetech.edu",
+      "attendance": 84,
+      "subjects": [
+        "SUB-FSD101",
+        "SUB-FSD102"
+      ]
+    },
+    {
+      "id": "STU2026309",
+      "name": "Tushar Salunkhe",
+      "courseId": "CRS-103",
+      "batch": "FSD-01",
+      "email": "tushar.s@student.streamlinetech.edu",
+      "attendance": 73,
+      "subjects": [
+        "SUB-FSD101",
+        "SUB-FSD102"
+      ]
+    },
+    {
+      "id": "STU2026310",
+      "name": "Roshni Nambiar",
+      "courseId": "CRS-103",
+      "batch": "FSD-01",
+      "email": "roshni.n@student.streamlinetech.edu",
+      "attendance": 94,
+      "subjects": [
+        "SUB-FSD101",
+        "SUB-FSD102"
+      ]
+    },
+    {
+      "id": "STU2026501",
+      "name": "Harshita Verma",
+      "courseId": "CRS-105",
+      "batch": "JAVA-01",
+      "email": "harshita.v@student.streamlinetech.edu",
+      "attendance": 93,
+      "subjects": [
+        "SUB-JAVA101",
+        "SUB-JAVA102"
+      ]
+    },
+    {
+      "id": "STU2026502",
+      "name": "Kunal Deshpande",
+      "courseId": "CRS-105",
+      "batch": "JAVA-01",
+      "email": "kunal.d@student.streamlinetech.edu",
+      "attendance": 88,
+      "subjects": [
+        "SUB-JAVA101",
+        "SUB-JAVA102"
+      ]
+    },
+    {
+      "id": "STU2026503",
+      "name": "Rhea Fernandes",
+      "courseId": "CRS-105",
+      "batch": "JAVA-01",
+      "email": "rhea.f@student.streamlinetech.edu",
+      "attendance": 95,
+      "subjects": [
+        "SUB-JAVA101",
+        "SUB-JAVA102"
+      ]
+    },
+    {
+      "id": "STU2026504",
+      "name": "Siddhesh Pawar",
+      "courseId": "CRS-105",
+      "batch": "JAVA-01",
+      "email": "siddhesh.p@student.streamlinetech.edu",
+      "attendance": 89,
+      "subjects": [
+        "SUB-JAVA101",
+        "SUB-JAVA102"
+      ]
+    },
+    {
+      "id": "STU2026505",
+      "name": "Payal Kulkarni",
+      "courseId": "CRS-105",
+      "batch": "JAVA-01",
+      "email": "payal.k@student.streamlinetech.edu",
+      "attendance": 77,
+      "subjects": [
+        "SUB-JAVA101",
+        "SUB-JAVA102"
+      ]
+    },
+    {
+      "id": "STU2026601",
+      "name": "Varun Chawla",
+      "courseId": "CRS-106",
+      "batch": "AIML-01",
+      "email": "varun.c@student.streamlinetech.edu",
+      "attendance": 91,
+      "subjects": [
+        "SUB-AIML101",
+        "SUB-AIML102"
+      ]
+    },
+    {
+      "id": "STU2026602",
+      "name": "Aishwarya Iyer",
+      "courseId": "CRS-106",
+      "batch": "AIML-01",
+      "email": "aishwarya.i@student.streamlinetech.edu",
+      "attendance": 96,
+      "subjects": [
+        "SUB-AIML101",
+        "SUB-AIML102"
+      ]
+    },
+    {
+      "id": "STU2026603",
+      "name": "Sameer Qureshi",
+      "courseId": "CRS-106",
+      "batch": "AIML-01",
+      "email": "sameer.q@student.streamlinetech.edu",
+      "attendance": 84,
+      "subjects": [
+        "SUB-AIML101",
+        "SUB-AIML102"
+      ]
+    },
+    {
+      "id": "STU2026604",
+      "name": "Nandini Rao",
+      "courseId": "CRS-106",
+      "batch": "AIML-01",
+      "email": "nandini.r@student.streamlinetech.edu",
+      "attendance": 73,
+      "subjects": [
+        "SUB-AIML101",
+        "SUB-AIML102"
+      ]
+    },
+    {
+      "id": "STU2026701",
+      "name": "Nikhil Menon",
+      "courseId": "CRS-107",
+      "batch": "SEC-01",
+      "email": "nikhil.m@student.streamlinetech.edu",
+      "attendance": 90,
+      "subjects": [
+        "SUB-CS101",
+        "SUB-CS102"
+      ]
+    },
+    {
+      "id": "STU2026702",
+      "name": "Tanya Bhat",
+      "courseId": "CRS-107",
+      "batch": "SEC-01",
+      "email": "tanya.b@student.streamlinetech.edu",
+      "attendance": 87,
+      "subjects": [
+        "SUB-CS101",
+        "SUB-CS102"
+      ]
+    },
+    {
+      "id": "STU2026703",
+      "name": "Deepak Nair",
+      "courseId": "CRS-107",
+      "batch": "SEC-01",
+      "email": "deepak.n@student.streamlinetech.edu",
+      "attendance": 72,
+      "subjects": [
+        "SUB-CS101",
+        "SUB-CS102"
+      ]
+    },
+    {
+      "id": "STU2026704",
+      "name": "Shruti Kulkarni",
+      "courseId": "CRS-107",
+      "batch": "SEC-01",
+      "email": "shruti.k@student.streamlinetech.edu",
+      "attendance": 93,
+      "subjects": [
+        "SUB-CS101",
+        "SUB-CS102"
+      ]
+    },
+    {
+      "id": "STU2026801",
+      "name": "Gaurav Sinha",
+      "courseId": "CRS-108",
+      "batch": "CLD-02",
+      "email": "gaurav.s@student.streamlinetech.edu",
+      "attendance": 92,
+      "subjects": [
+        "SUB-CL401",
+        "SUB-CL402"
+      ]
+    },
+    {
+      "id": "STU2026802",
+      "name": "Mitali Joshi",
+      "courseId": "CRS-108",
+      "batch": "CLD-02",
+      "email": "mitali.j@student.streamlinetech.edu",
+      "attendance": 89,
+      "subjects": [
+        "SUB-CL401",
+        "SUB-CL402"
+      ]
+    },
+    {
+      "id": "STU2026803",
+      "name": "Tejas Shinde",
+      "courseId": "CRS-108",
+      "batch": "CLD-02",
+      "email": "tejas.s@student.streamlinetech.edu",
+      "attendance": 94,
+      "subjects": [
+        "SUB-CL401",
+        "SUB-CL402"
+      ]
+    },
+    {
+      "id": "STU2026804",
+      "name": "Aakanksha Dubey",
+      "courseId": "CRS-108",
+      "batch": "CLD-02",
+      "email": "aakanksha.d@student.streamlinetech.edu",
+      "attendance": 78,
+      "subjects": [
+        "SUB-CL401",
+        "SUB-CL402"
+      ]
+    },
+    {
+      "id": "STU2026951",
+      "name": "Rehan Shaikh",
+      "courseId": "CRS-109",
+      "batch": "MOB-01",
+      "email": "rehan.s@student.streamlinetech.edu",
+      "attendance": 91,
+      "subjects": [
+        "SUB-MB301",
+        "SUB-MB302"
+      ]
+    },
+    {
+      "id": "STU2026952",
+      "name": "Jhanvi Parekh",
+      "courseId": "CRS-109",
+      "batch": "MOB-01",
+      "email": "jhanvi.p@student.streamlinetech.edu",
+      "attendance": 85,
+      "subjects": [
+        "SUB-MB301",
+        "SUB-MB302"
+      ]
+    },
+    {
+      "id": "STU2026953",
+      "name": "Vivek Shetty",
+      "courseId": "CRS-109",
+      "batch": "MOB-01",
+      "email": "vivek.s@student.streamlinetech.edu",
+      "attendance": 74,
+      "subjects": [
+        "SUB-MB301",
+        "SUB-MB302"
+      ]
+    },
+    {
+      "id": "STU2026961",
+      "name": "Radhika Bose",
+      "courseId": "CRS-110",
+      "batch": "UX-01",
+      "email": "radhika.b@student.streamlinetech.edu",
+      "attendance": 92,
+      "subjects": [
+        "SUB-UX101",
+        "SUB-UX102"
+      ]
+    },
+    {
+      "id": "STU2026962",
+      "name": "Arnav Chauhan",
+      "courseId": "CRS-110",
+      "batch": "UX-01",
+      "email": "arnav.c@student.streamlinetech.edu",
+      "attendance": 75,
+      "subjects": [
+        "SUB-UX101",
+        "SUB-UX102"
+      ]
+    },
+    {
+      "id": "STU2026963",
+      "name": "Simran Kaur",
+      "courseId": "CRS-110",
+      "batch": "UX-01",
+      "email": "simran.k@student.streamlinetech.edu",
+      "attendance": 89,
+      "subjects": [
+        "SUB-UX101",
+        "SUB-UX102"
+      ]
+    },
+    {
+      "id": "STU2026971",
+      "name": "Pratiksha More",
+      "courseId": "CRS-111",
+      "batch": "QA-02",
+      "email": "pratiksha.m@student.streamlinetech.edu",
+      "attendance": 88,
+      "subjects": [
+        "SUB-QA201",
+        "SUB-QA202"
+      ]
+    },
+    {
+      "id": "STU2026972",
+      "name": "Farhan Siddiqui",
+      "courseId": "CRS-111",
+      "batch": "QA-02",
+      "email": "farhan.s@student.streamlinetech.edu",
+      "attendance": 79,
+      "subjects": [
+        "SUB-QA201",
+        "SUB-QA202"
+      ]
+    },
+    {
+      "id": "STU2026901",
+      "name": "Saurabh Tiwari",
+      "courseId": "CRS-112",
+      "batch": "DBM-01",
+      "email": "saurabh.t@student.streamlinetech.edu",
+      "attendance": 94,
+      "subjects": [
+        "SUB-DB101",
+        "SUB-DB102"
+      ]
+    },
+    {
+      "id": "STU2026902",
+      "name": "Pallavi Kulkarni",
+      "courseId": "CRS-112",
+      "batch": "DBM-01",
+      "email": "pallavi.k@student.streamlinetech.edu",
+      "attendance": 86,
+      "subjects": [
+        "SUB-DB101",
+        "SUB-DB102"
+      ]
+    },
+    {
+      "id": "STU2026903",
+      "name": "Uday Kiran",
+      "courseId": "CRS-112",
+      "batch": "DBM-01",
+      "email": "uday.k@student.streamlinetech.edu",
+      "attendance": 76,
+      "subjects": [
+        "SUB-DB101",
+        "SUB-DB102"
+      ]
+    }
+  ],
+  "adminProfile": {
+    "erpId": "ADM-2026-001",
+    "name": "Dr. Arvind Kulkarni",
+    "photoDataUrl": "",
+    "designation": "Examination Administrator",
+    "role": "Admin",
+    "department": "Examination Cell",
+    "institutionName": "StreamLine Tech Institute of Technology",
+    "email": "exam.controller@streamlinetech.edu",
+    "phone": "+91 22 4890 3100",
+    "academicSession": "2026–27",
+    "accountStatus": "Active",
+    "erpConnectionStatus": "Connected & Synchronized",
+    "lastLoginAt": "10 Dec 2026, 09:05 AM (ERP SSO)"
+  }
+}

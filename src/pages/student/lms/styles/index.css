@@ -113,7 +113,7 @@ html.dark .bg-surface-bg {
 }
 
 html.dark header,
-html.dark .bg-white:not(.certificate-paper) {
+html.dark .bg-white {
   background-color: #112036;
 }
 
@@ -122,23 +122,23 @@ html.dark header .bg-surface-bg {
   background-color: #0D192B;
 }
 
-html.dark .text-navy:not(.certificate-paper *):not(.certificate-paper) {
+html.dark .text-navy {
   color: #F1F5F9;
 }
 
-html.dark .text-navy-600:not(.certificate-paper *) {
+html.dark .text-navy-600 {
   color: #8EC5F5;
 }
 
-html.dark .text-slate-700:not(.certificate-paper *) {
+html.dark .text-slate-700 {
   color: #E2E8F0;
 }
 
-html.dark .text-slate-600:not(.certificate-paper *) {
+html.dark .text-slate-600 {
   color: #CBD5E1;
 }
 
-html.dark .text-slate-500:not(.certificate-paper *) {
+html.dark .text-slate-500 {
   color: #94A3B8;
 }
 

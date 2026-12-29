@@ -59,7 +59,7 @@ export default function ExamAttemptPage() {
     setLoading(true);
     examService
       .getExamById(examId)
-      .then((data) => {
+      .then(async (data) => {
         if (!active) return;
         setExam(data);
         if (
@@ -74,7 +74,7 @@ export default function ExamAttemptPage() {
           );
           return;
         }
-        const draft = examService.getDraft(examId);
+        const draft = await examService.getDraft(examId);
         if (draft) {
           setAnswers(draft.answers || {});
           setMarkedReview(draft.markedReview || {});
@@ -354,7 +354,12 @@ export default function ExamAttemptPage() {
             <h1 className="text-xl font-bold text-navy">
               Proctoring & Device Verification
             </h1>
-            <p className="text-sm text-slate-500 mt-0.5">{exam.title}</p>
+            <div className="flex flex-wrap items-center gap-2 mt-1">
+              <p className="text-sm text-slate-500">{exam.title}</p>
+              <Badge variant={exam.testFormat === 'Descriptive' ? 'amber' : exam.testFormat === 'Objective' ? 'blue' : 'navy'}>
+                {exam.testFormat || 'Descriptive & Objective'}
+              </Badge>
+            </div>
           </div>
         </div>
 
@@ -432,7 +437,12 @@ export default function ExamAttemptPage() {
       {/* Top Exam Bar */}
       <div className="lms-card p-4 flex flex-wrap items-center justify-between gap-4 sticky top-16 z-20">
         <div>
-          <h1 className="text-base sm:text-lg font-bold text-navy">{exam.title}</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-base sm:text-lg font-bold text-navy">{exam.title}</h1>
+            <Badge variant={exam.testFormat === 'Descriptive' ? 'amber' : exam.testFormat === 'Objective' ? 'blue' : 'navy'}>
+              {exam.testFormat || 'Descriptive & Objective'}
+            </Badge>
+          </div>
           <p className="text-xs text-slate-500">
             Answered: {answeredCount}/{questions.length} • Marked for Review: {reviewCount} • Auto-saved
           </p>
@@ -578,19 +588,42 @@ export default function ExamAttemptPage() {
                 </div>
               )}
 
-              {currentQ.type === 'descriptive' && (
-                <div>
-                  <textarea
-                    rows={6}
-                    value={answers[currentQ.id] || ''}
-                    onChange={(e) =>
-                      setAnswers((prev) => ({ ...prev, [currentQ.id]: e.target.value }))
-                    }
-                    placeholder={currentQ.placeholder || 'Write your detailed answer...'}
-                    className="input-field"
-                  />
-                </div>
-              )}
+              {currentQ.type === 'descriptive' && (() => {
+                const rawText = String(answers[currentQ.id] || '');
+                const charCount = rawText.trim().length;
+                const wordCount = rawText.trim()
+                  ? rawText.trim().split(/\s+/).length
+                  : 0;
+                return (
+                  <div className="space-y-2">
+                    <textarea
+                      rows={8}
+                      value={rawText}
+                      onChange={(e) =>
+                        setAnswers((prev) => ({ ...prev, [currentQ.id]: e.target.value }))
+                      }
+                      placeholder={currentQ.placeholder || 'Write your detailed answer...'}
+                      className="input-field"
+                    />
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                      <span>
+                        {wordCount} {wordCount === 1 ? 'word' : 'words'} • {charCount} characters
+                      </span>
+                      <span
+                        className={
+                          charCount >= 25
+                            ? 'text-emerald-600 font-semibold'
+                            : 'text-amber-600 font-medium'
+                        }
+                      >
+                        {charCount >= 25
+                          ? 'Response ready for descriptive evaluation'
+                          : `Write at least ${25 - charCount} more character${25 - charCount === 1 ? '' : 's'} for minimum detail`}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })()}
 
               <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <button

@@ -74,7 +74,6 @@ export const authService = {
       notificationPreferences: {
         emailAlerts: true,
         examReminders: true,
-        assignmentDeadlines: true,
         doubtReplies: true,
         vivaUpdates: true,
       },

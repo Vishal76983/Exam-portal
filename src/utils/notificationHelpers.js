@@ -12,18 +12,6 @@ function classifyNotification(item, role = 'teacher') {
       targetSection: 'doubts'
     };
   }
-  if (role === 'admin' && fullText.includes('assignment') || (role === 'admin' && fullText.includes('submission'))) {
-    return {
-      type: 'assignment',
-      targetSection: 'notifications'
-    };
-  }
-  if (role === 'admin' && fullText.includes('certificate')) {
-    return {
-      type: 'certificate',
-      targetSection: 'certificates'
-    };
-  }
   if (fullText.includes('result') || fullText.includes('grade')) {
     return {
       type: 'result',

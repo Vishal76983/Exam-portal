@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
-  ClipboardList,
   Clock,
   FileText,
   Mail,
@@ -16,7 +15,6 @@ import { useAuth } from '../../context/AuthContext';
 import { courseService } from '../../services/courseService';
 import { lectureService } from '../../services/lectureService';
 import { materialService } from '../../services/materialService';
-import { assignmentService } from '../../services/assignmentService';
 import { examService } from '../../services/examService';
 import Breadcrumbs from '../../components/common/Breadcrumbs';
 import Badge from '../../components/common/Badge';
@@ -33,7 +31,6 @@ export default function CourseDetailPage() {
   const [course, setCourse] = useState(null);
   const [lectures, setLectures] = useState([]);
   const [materials, setMaterials] = useState([]);
-  const [assignments, setAssignments] = useState([]);
   const [exams, setExams] = useState([]);
   const [expandedChapters, setExpandedChapters] = useState({});
 
@@ -41,17 +38,15 @@ export default function CourseDetailPage() {
     setLoading(true);
     setError('');
     try {
-      const [cData, lecData, matData, asgData, exmData] = await Promise.all([
+      const [cData, lecData, matData, exmData] = await Promise.all([
         courseService.getCourseById(courseId, user),
         lectureService.getLectures(courseId),
         materialService.getMaterials({ courseId }),
-        assignmentService.getAssignments(courseId),
         examService.getExams(),
       ]);
       setCourse(cData);
       setLectures(lecData);
       setMaterials(matData);
-      setAssignments(asgData);
       setExams(exmData.filter((e) => e.courseId === courseId));
 
       // Expand first chapter by default
@@ -113,7 +108,7 @@ export default function CourseDetailPage() {
                   <Clock className="w-4 h-4 text-brand" /> {course.duration}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4 text-brand" /> {course.totalLectures} Video Lectures
+                  <BookOpen className="w-4 h-4 text-brand" /> {course.totalLectures} Lectures
                 </span>
                 <span>
                   Schedule: {formatDate(course.startDate)} – {formatDate(course.endDate)}
@@ -260,7 +255,7 @@ export default function CourseDetailPage() {
           ))}
         </section>
 
-        {/* Right Sidebar: Instructor + Linked Assignments & Exams */}
+        {/* Right Sidebar: Instructor + Linked Exams */}
         <aside className="space-y-5">
           {/* Instructor Card */}
           {course.instructor && (
@@ -294,52 +289,6 @@ export default function CourseDetailPage() {
               </div>
             </div>
           )}
-
-          {/* Course Assignments */}
-          <div className="lms-card p-5">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-bold text-navy flex items-center gap-2">
-                <ClipboardList className="w-4 h-4 text-brand" />
-                Assignments ({assignments.length})
-              </h3>
-              <Link to="/assignments" className="text-xs font-semibold text-brand hover:underline">
-                View All
-              </Link>
-            </div>
-            {assignments.length === 0 ? (
-              <p className="text-xs text-slate-500">No assignments yet.</p>
-            ) : (
-              <div className="space-y-2.5">
-                {assignments.map((asg) => (
-                  <Link
-                    key={asg.id}
-                    to={`/assignments?id=${asg.id}`}
-                    className="block p-3 rounded-xl bg-surface-bg hover:bg-ice-soft/50 transition-colors"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-navy line-clamp-1">
-                        {asg.title}
-                      </span>
-                      <Badge
-                        variant={
-                          asg.status === 'Evaluated'
-                            ? 'green'
-                            : asg.status === 'Overdue'
-                            ? 'red'
-                            : 'amber'
-                        }
-                      >
-                        {asg.status}
-                      </Badge>
-                    </div>
-                    <p className="text-[11px] text-slate-500 mt-1">
-                      Due: {formatDate(asg.deadline)} • {asg.maxMarks} Marks
-                    </p>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
 
           {/* Course Examinations */}
           <div className="lms-card p-5">

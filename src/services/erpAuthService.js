@@ -318,6 +318,8 @@ export async function authenticateWithERP(payload) {
         role: resolvedRole,
         userId: data.userId || data.user?.userId || userId,
         name: data.name || data.user?.name || userId,
+        ...(data.token ? { token: data.token } : {}),
+        ...(data.studentProfileId ? { studentProfileId: data.studentProfileId } : {}),
         authMode: 'erp'
       };
       setAuthSession(session);

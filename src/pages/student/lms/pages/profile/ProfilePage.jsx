@@ -34,7 +34,6 @@ export default function ProfilePage() {
     user?.notificationPreferences || {
       emailAlerts: true,
       examReminders: true,
-      assignmentDeadlines: true,
       doubtReplies: true,
       vivaUpdates: true,
     }
@@ -304,7 +303,6 @@ export default function ProfilePage() {
                 {[
                   { key: 'emailAlerts', label: 'Email Academic Alerts' },
                   { key: 'examReminders', label: 'Examination Schedule Reminders' },
-                  { key: 'assignmentDeadlines', label: 'Assignment Deadline Alerts' },
                   { key: 'doubtReplies', label: 'Instructor Doubt Responses' },
                   { key: 'vivaUpdates', label: 'Viva Session Notifications' },
                 ].map((item) => (

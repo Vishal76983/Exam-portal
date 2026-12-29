@@ -14,12 +14,12 @@ export const PROCTOR_RULES = {
   multiple_faces: {
     key: 'multiple_faces',
     label: 'Multiple faces detected',
-    policy: 'immediate_warning',
+    policy: 'warning_then_terminate',
   },
   another_person_speaks: {
     key: 'another_person_speaks',
     label: 'Another person speaks',
-    policy: 'flag_audio',
+    policy: 'warning_then_terminate',
   },
   continuous_speech: {
     key: 'continuous_speech',
@@ -187,7 +187,11 @@ export function useExamProctor({
         return;
       }
 
-      // warning_then_terminate
+      // warning_then_terminate (1st occurrence warns, 2nd occurrence terminates)
+      if (rule.key === 'another_person_speaks') {
+        setAudioFlagsCount((c) => c + 1);
+      }
+
       const currentCount = (warningCountsRef.current[rule.key] || 0) + 1;
       const nextCounts = {
         ...warningCountsRef.current,
@@ -200,14 +204,14 @@ export function useExamProctor({
         terminatedRef.current = true;
         const msg =
           customMessage ||
-          `${rule.label} repeated (${currentCount}x) — examination terminated.`;
+          `${rule.label} occurred again — examination terminated.`;
         const nextLogs = appendLog(rule, 'TERMINATED', msg);
         stopMedia();
         onTerminateRef.current?.(msg, nextLogs);
       } else {
         const msg =
           customMessage ||
-          `Warning (${currentCount}/${MAX_WARNINGS_PER_RULE}): ${rule.label}. Next occurrence will terminate your exam.`;
+          `Final Warning: ${rule.label}. If this happens again, your exam will be terminated.`;
         appendLog(rule, 'WARNING', msg);
         setLatestAlert({ type: 'warning', message: msg });
         onWarningRef.current?.(msg);
@@ -418,6 +422,7 @@ export function useExamProctor({
 
     let darkFrameStreak = 0;
     let missingFaceStreak = 0;
+    let looksAwayStreak = 0;
     let lastMultiFaceAt = 0;
 
     const checkInterval = setInterval(async () => {
@@ -458,6 +463,7 @@ export function useExamProctor({
           const faces = await faceDetector.detect(videoEl);
           if (terminatedRef.current) return;
           if (faces.length === 0) {
+            looksAwayStreak = 0;
             missingFaceStreak += 1;
             if (missingFaceStreak >= 2) {
               missingFaceStreak = 0;
@@ -468,6 +474,18 @@ export function useExamProctor({
             if (faces.length > 1 && Date.now() - lastMultiFaceAt > 8000) {
               lastMultiFaceAt = Date.now();
               triggerViolation('multiple_faces');
+            } else if (faces.length === 1 && videoEl.videoWidth > 0 && faces[0].boundingBox) {
+              const box = faces[0].boundingBox;
+              const centerXRatio = (box.x + box.width / 2) / videoEl.videoWidth;
+              if (centerXRatio < 0.18 || centerXRatio > 0.82) {
+                looksAwayStreak += 1;
+                if (looksAwayStreak >= 2) {
+                  looksAwayStreak = 0;
+                  triggerViolation('looks_away');
+                }
+              } else {
+                looksAwayStreak = 0;
+              }
             }
           }
         } catch {

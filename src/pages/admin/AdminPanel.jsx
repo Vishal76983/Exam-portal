@@ -9,12 +9,14 @@ import {
   ADMIN_STORAGE_KEY,
   AdminERPService,
   loadAdminState,
-  saveAdminState
+  saveAdminState,
+  syncAdminStateFromBackend
 } from '../../services/adminErpService.js';
 import {
   STORAGE_KEY,
   loadState,
-  saveState
+  saveState,
+  syncStateFromBackend
 } from '../../services/erpPortalService.js';
 import { getInitials } from '../../utils/formatters.js';
 import { normalizeAdminNotifications } from '../../utils/notificationHelpers.js';
@@ -22,7 +24,6 @@ import PortalShell from '../../components/layout/PortalShell.jsx';
 import { ConfirmDialog, Modal } from '../../components/common/Modal.jsx';
 import ToastContainer from '../../components/common/ToastContainer.jsx';
 import {
-  AwardIcon,
   BellIcon,
   BookOpenIcon,
   ClockIcon,
@@ -43,7 +44,6 @@ import AdminBatches from './AdminBatches.jsx';
 import AdminExaminations from './AdminExaminations.jsx';
 import AdminMonitoring from './AdminMonitoring.jsx';
 import AdminResults from './AdminResults.jsx';
-import AdminCertificates from './AdminCertificates.jsx';
 import AdminNotifications from './AdminNotifications.jsx';
 
 const MENU_ITEMS = [
@@ -56,7 +56,6 @@ const MENU_ITEMS = [
   { id: 'examinations', label: 'Examination Management', icon: FileTextIcon },
   { id: 'monitoring', label: 'Examination Monitoring', icon: ClockIcon },
   { id: 'results', label: 'Results & Grades', icon: SquareCheckIcon },
-  { id: 'certificates', label: 'Certificate Management', icon: AwardIcon },
   { id: 'notifications', label: 'Notifications', icon: BellIcon }
 ];
 
@@ -90,6 +89,19 @@ export default function AdminPanel({ onNavigatePath }) {
   }, []);
 
   useEffect(() => {
+    let active = true;
+    Promise.all([syncStateFromBackend(), syncAdminStateFromBackend()]).then(
+      ([remoteErp, remoteAdm]) => {
+        if (!active) return;
+        if (remoteErp) {
+          AdminERPService.syncAllAttendance(remoteErp);
+          setState(remoteErp);
+        }
+        if (remoteAdm) {
+          setAdminState(remoteAdm);
+        }
+      }
+    );
     const onStorage = (e) => {
       if (!e.key || e.key === STORAGE_KEY || e.key === ADMIN_STORAGE_KEY) {
         const s = loadState();
@@ -99,7 +111,10 @@ export default function AdminPanel({ onNavigatePath }) {
       }
     };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    return () => {
+      active = false;
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
 
   const handleLogout = () => {
@@ -219,8 +234,6 @@ export default function AdminPanel({ onNavigatePath }) {
         );
       case 'results':
         return <AdminResults {...commonProps} />;
-      case 'certificates':
-        return <AdminCertificates {...commonProps} />;
       case 'notifications':
         return <AdminNotifications {...commonProps} />;
       default:
