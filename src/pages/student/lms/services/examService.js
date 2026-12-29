@@ -250,6 +250,8 @@ export const examService = {
         const rec = {
           studentId,
           marks: evalResult.objectiveScore,
+          objectiveMarks: evalResult.objectiveScore,
+          descriptiveMarks: null,
           remarks: 'Auto-evaluated objective online examination.'
         };
         if (existingIdx >= 0) list[existingIdx] = rec;

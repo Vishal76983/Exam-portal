@@ -8,15 +8,26 @@ import {
 
 export default function TeacherDashboard({ state, navigateTo, onSelectCourse }) {
   const dash = state.dashboard || {};
-  const summary = dash.summary || {
-    assignedCourses: state.courses.length,
-    totalStudents: state.courses.reduce((sum, c) => sum + (c.enrolledStudentsCount || 0), 0),
-    todaysLectures: 3,
-    pendingAssignments: 8
+  const summary = {
+    assignedCourses: dash.summary?.assignedCourses ?? state.courses.length,
+    totalStudents:
+      dash.summary?.totalStudents ??
+      state.courses.reduce((sum, c) => sum + (c.enrolledStudentsCount || 0), 0),
+    todaysLectures: dash.summary?.todaysLectures ?? 0,
+    totalExaminations: (state.examinations || []).length
   };
   const todaysSchedule = dash.todaysSchedule || [];
-  const pendingTasks = dash.pendingTasks || [];
-  const latestNotifications = (state.notifications || []).slice(0, 4);
+  const pendingTasks = (dash.pendingTasks || []).filter(
+    (task) => task.section !== 'assignments' && task.section !== 'certificates'
+  );
+  const latestNotifications = (state.notifications || [])
+    .filter(
+      (n) =>
+        n.targetSection !== 'assignments' &&
+        n.targetSection !== 'certificates' &&
+        !/assignment|certificate/i.test(`${n.title || ''} ${n.message || ''}`)
+    )
+    .slice(0, 4);
 
   const formattedToday = new Date().toLocaleDateString('en-IN', {
     weekday: 'long',
@@ -29,7 +40,7 @@ export default function TeacherDashboard({ state, navigateTo, onSelectCourse }) 
     { label: 'Assigned Courses', value: summary.assignedCourses, Icon: BookOpenIcon },
     { label: 'Total Students', value: summary.totalStudents, Icon: UsersIcon },
     { label: "Today's Lectures", value: summary.todaysLectures, Icon: ClipboardListIcon },
-    { label: 'Pending Assignments', value: summary.pendingAssignments, Icon: SquareCheckIcon }
+    { label: 'Examinations', value: summary.totalExaminations, Icon: SquareCheckIcon }
   ];
 
   return (

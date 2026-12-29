@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
+  CalendarClock,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
+  ExternalLink,
   Heart,
   MessageCircleQuestion,
   PlayCircle,
+  Radio,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
@@ -20,6 +23,7 @@ import EmptyState from '../../components/common/EmptyState';
 import ErrorState from '../../components/common/ErrorState';
 import { DashboardSkeleton } from '../../components/common/SkeletonLoader';
 import { formatDurationSeconds } from '../../utils/formatters';
+import JitsiMeetingModal from '../../../../../components/common/JitsiMeetingModal.jsx';
 
 export default function LecturesPage() {
   const { user } = useAuth();
@@ -27,9 +31,11 @@ export default function LecturesPage() {
 
   const [courses, setCourses] = useState([]);
   const [lectures, setLectures] = useState([]);
+  const [liveSessions, setLiveSessions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const [meetingSession, setMeetingSession] = useState(null);
 
   const selectedCourseId = searchParams.get('course') || '';
   const selectedLectureId = searchParams.get('lecture') || '';
@@ -38,12 +44,14 @@ export default function LecturesPage() {
     setLoading(true);
     setError('');
     try {
-      const [cList, lList] = await Promise.all([
+      const [cList, lList, liveList] = await Promise.all([
         courseService.getEnrolledCourses(user),
         lectureService.getLectures(),
+        lectureService.getLiveSessions(),
       ]);
       setCourses(cList);
       setLectures(lList);
+      setLiveSessions(liveList);
 
       if (!selectedCourseId && cList.length > 0) {
         const defaultCourse = cList[0].id;
@@ -73,9 +81,16 @@ export default function LecturesPage() {
 
   const courseLectures = useMemo(() => {
     if (!activeCourse) return [];
-    const base = lectures.filter((l) => l.courseId === activeCourse.id);
+    const base = lectures.filter(
+      (l) => l.courseId === activeCourse.id || l.erpCourseId === activeCourse.id
+    );
     return onlyFavorites ? base.filter((l) => l.isFavorite) : base;
   }, [lectures, activeCourse, onlyFavorites]);
+
+  const erpPublishedLectures = useMemo(
+    () => courseLectures.filter((l) => l.source === 'erp'),
+    [courseLectures]
+  );
 
   const activeLecture = useMemo(() => {
     return (
@@ -88,7 +103,9 @@ export default function LecturesPage() {
   const activeIndex = courseLectures.findIndex((l) => l.id === activeLecture?.id);
 
   const handleSelectCourse = (courseId) => {
-    const firstLec = lectures.find((l) => l.courseId === courseId);
+    const firstLec = lectures.find(
+      (l) => l.courseId === courseId || l.erpCourseId === courseId
+    );
     setOnlyFavorites(false);
     setSearchParams(
       firstLec ? { course: courseId, lecture: firstLec.id } : { course: courseId }
@@ -142,9 +159,97 @@ export default function LecturesPage() {
   if (loading) return <DashboardSkeleton />;
   if (error) return <ErrorState message={error} onRetry={loadData} />;
 
+  const statusBadgeVariant = (status) => {
+    if (status === 'Live') return 'blue';
+    if (status === 'Scheduled') return 'blue';
+    if (status === 'Completed') return 'green';
+    if (status === 'Cancelled') return 'red';
+    return 'slate';
+  };
+
   return (
     <div className="space-y-5">
       <Breadcrumbs customTitle={activeCourse?.code || 'Video Lectures'} />
+
+      {/* Live Session Schedule (synced from Teacher Panel -> Lecture Management -> Live Sessions) */}
+      {liveSessions.length > 0 && (
+        <div className="lms-card p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold text-navy flex items-center gap-2">
+                <Radio className="w-4 h-4 text-brand" />
+                Live Session Schedule
+              </h2>
+              <p className="text-xs text-slate-500">
+                Scheduled online classes and completed session recordings from your faculty
+              </p>
+            </div>
+            <Badge variant="blue">{liveSessions.length} sessions</Badge>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+            {liveSessions.map((sess) => (
+              <div
+                key={sess.id}
+                className="p-3.5 rounded-xl border border-slate-200 bg-surface-bg flex flex-col justify-between gap-2.5"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-xs font-bold text-navy line-clamp-2">{sess.title}</p>
+                    <Badge variant={statusBadgeVariant(sess.status)}>{sess.status}</Badge>
+                  </div>
+                  <p className="text-[11px] text-slate-500">
+                    {sess.courseName} • Batch {sess.batch}
+                  </p>
+                  <p className="text-[11px] text-navy flex items-center gap-1.5">
+                    <CalendarClock className="w-3.5 h-3.5 text-brand shrink-0" />
+                    {sess.date} • {sess.time} ({sess.durationMinutes} mins)
+                  </p>
+                  {sess.instructions && (
+                    <p className="text-[11px] text-slate-600 line-clamp-2">
+                      {sess.instructions}
+                    </p>
+                  )}
+                </div>
+
+                <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-slate-500">{sess.meetingPlatform}</span>
+                  {(sess.status === 'Scheduled' || sess.status === 'Live') && sess.meetingLink ? (
+                    <button
+                      type="button"
+                      onClick={() => setMeetingSession(sess)}
+                      className="btn-primary py-1.5 px-3 text-[11px]"
+                    >
+                      Join Live Session
+                      <ExternalLink className="w-3 h-3" />
+                    </button>
+                  ) : sess.status === 'Completed' && sess.recordingId ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const rec = lectures.find((l) => l.id === sess.recordingId);
+                        if (rec) {
+                          setSearchParams({ course: rec.courseId, lecture: rec.id });
+                        } else {
+                          toast.error('Recording is not published yet.');
+                        }
+                      }}
+                      className="btn-secondary py-1.5 px-3 text-[11px]"
+                    >
+                      <PlayCircle className="w-3.5 h-3.5" />
+                      Watch Recording
+                    </button>
+                  ) : sess.status === 'Cancelled' ? (
+                    <span className="text-[11px] font-semibold text-rose-600">Cancelled</span>
+                  ) : (
+                    <span className="text-[11px] text-slate-400">Recording pending</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Course Selector Header */}
       <div className="lms-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -216,6 +321,9 @@ export default function LecturesPage() {
                     <Badge variant={activeLecture.completed ? 'green' : 'amber'}>
                       {activeLecture.completed ? 'Completed' : 'In Progress'}
                     </Badge>
+                    {activeLecture.isLiveRecording && (
+                      <Badge variant="blue">Recorded Live Session</Badge>
+                    )}
                     <span className="text-xs text-slate-500 inline-flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" />
                       Duration: {activeLecture.durationLabel}
@@ -281,7 +389,7 @@ export default function LecturesPage() {
             </div>
           </div>
 
-          {/* Lecture Playlist Sidebar organized by Subject / Chapter / Topic */}
+          {/* Lecture Playlist Sidebar organized by Faculty Uploads + Subject / Chapter / Topic */}
           <aside className="lms-card p-4 sm:p-5 h-fit max-h-[760px] overflow-y-auto space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-navy">Course Playlist</h3>
@@ -289,6 +397,55 @@ export default function LecturesPage() {
                 {courseLectures.filter((l) => l.completed).length}/{courseLectures.length} done
               </span>
             </div>
+
+            {erpPublishedLectures.length > 0 && (
+              <div className="space-y-2">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-brand">
+                  Faculty Uploaded &amp; Live Recordings
+                </p>
+                {erpPublishedLectures.map((lec) => {
+                  const isSelected = lec.id === activeLecture.id;
+                  return (
+                    <button
+                      key={lec.id}
+                      type="button"
+                      onClick={() => handleSelectLecture(lec.id)}
+                      className={`w-full text-left p-3 rounded-xl border transition-all flex items-start gap-2.5 ${
+                        isSelected
+                          ? 'bg-ice-soft/70 border-brand shadow-sm'
+                          : 'bg-surface-bg border-transparent hover:border-ice'
+                      }`}
+                    >
+                      {lec.completed ? (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      ) : (
+                        <PlayCircle
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            isSelected ? 'text-brand' : 'text-slate-400'
+                          }`}
+                        />
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold text-navy line-clamp-2">
+                          {lec.title}
+                        </p>
+                        <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                          {lec.chapterTitle} • {lec.unit}
+                        </p>
+                        <div className="flex items-center justify-between gap-2 mt-1.5 text-[11px] text-slate-400">
+                          <span>{lec.durationLabel}</span>
+                          {lec.isLiveRecording && (
+                            <span className="text-[10px] font-semibold text-brand">
+                              Live Recording
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {activeCourse?.subjects?.map((subject) => (
               <div key={subject.id} className="space-y-2.5">
@@ -358,6 +515,17 @@ export default function LecturesPage() {
           </aside>
         </div>
       )}
+
+      <JitsiMeetingModal
+        isOpen={Boolean(meetingSession)}
+        title={meetingSession?.title || 'Live Session'}
+        meetingUrl={meetingSession?.meetingLink || ''}
+        meetingPlatform={meetingSession?.meetingPlatform || 'Jitsi Meet'}
+        displayName={user?.name || 'Student'}
+        roleLabel="Student"
+        subtitle={meetingSession ? `Batch ${meetingSession.batch}` : ''}
+        onClose={() => setMeetingSession(null)}
+      />
     </div>
   );
 }

@@ -1,118 +1,209 @@
-import { useState } from 'react';
+/**
+ * My Courses & Subjects (Teacher Panel)
+ *
+ * Clean, card-first course catalog:
+ *   1. Summary header with Academic Session badge & 3 KPI stat cards
+ *   2. Search + Course, Subject & Batch filters
+ *   3. Responsive 3-column grid of assigned course cards
+ *   4. Clicking "View Details" opens the dedicated tabbed TeacherCourseDetail view
+ */
+import { useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Clock,
+  GraduationCap,
+  Layers,
+  RotateCcw,
+  Search,
+  Users
+} from 'lucide-react';
 import StatusBadge from '../../components/common/StatusBadge.jsx';
+import TeacherCourseDetail from './TeacherCourseDetail.jsx';
 
 export default function TeacherCourses({ state, initialFilter }) {
-  const [filter, setFilter] = useState(
-    () => initialFilter || { courseId: 'ALL', subjectId: 'ALL', search: '' }
+  const [search, setSearch] = useState(initialFilter?.search || '');
+  const [courseFilter, setCourseFilter] = useState(initialFilter?.courseId || 'ALL');
+  const [subjectFilter, setSubjectFilter] = useState(initialFilter?.subjectId || 'ALL');
+  const [batchFilter, setBatchFilter] = useState('ALL');
+  const [selectedCourseId, setSelectedCourseId] = useState(
+    initialFilter?.courseId && initialFilter.courseId !== 'ALL'
+      ? initialFilter.courseId
+      : null
   );
 
-  const q = filter.search.trim().toLowerCase();
+  const courses = state.courses || [];
+  const subjects = state.subjects || [];
+  const students = state.students || [];
 
-  const filteredCourses = state.courses.filter((crs) => {
-    if (!q) return true;
+  const batches = useMemo(
+    () => [...new Set(courses.map((c) => c.batch).filter(Boolean))],
+    [courses]
+  );
+
+  const totalEnrolledStudents = useMemo(
+    () =>
+      courses.reduce(
+        (sum, c) =>
+          sum +
+          (c.enrolledStudentsCount ||
+            students.filter((s) => s.courseId === c.courseId).length),
+        0
+      ),
+    [courses, students]
+  );
+
+  const filteredCourses = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return courses.filter((crs) => {
+      if (courseFilter !== 'ALL' && crs.courseId !== courseFilter) return false;
+      if (batchFilter !== 'ALL' && crs.batch !== batchFilter) return false;
+      if (
+        subjectFilter !== 'ALL' &&
+        !crs.subjects.some((s) => s.id === subjectFilter)
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        crs.courseId.toLowerCase().includes(q) ||
+        (crs.code || '').toLowerCase().includes(q) ||
+        crs.name.toLowerCase().includes(q) ||
+        crs.description.toLowerCase().includes(q) ||
+        crs.batch.toLowerCase().includes(q) ||
+        crs.subjects.some(
+          (s) =>
+            s.code.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)
+        )
+      );
+    });
+  }, [courses, search, courseFilter, subjectFilter, batchFilter]);
+
+  const hasActiveFilters =
+    Boolean(search.trim()) ||
+    courseFilter !== 'ALL' ||
+    subjectFilter !== 'ALL' ||
+    batchFilter !== 'ALL';
+
+  const resetFilters = () => {
+    setSearch('');
+    setCourseFilter('ALL');
+    setSubjectFilter('ALL');
+    setBatchFilter('ALL');
+  };
+
+  const selectedCourse = selectedCourseId
+    ? courses.find((c) => c.courseId === selectedCourseId) || null
+    : null;
+
+  if (selectedCourse) {
     return (
-      crs.courseId.toLowerCase().includes(q) ||
-      crs.name.toLowerCase().includes(q) ||
-      crs.description.toLowerCase().includes(q) ||
-      crs.batch.toLowerCase().includes(q) ||
-      crs.subjects.some(
-        (s) => s.code.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)
-      )
+      <TeacherCourseDetail
+        course={selectedCourse}
+        state={state}
+        initialSubjectId={subjectFilter}
+        onBack={() => {
+          setSelectedCourseId(null);
+          if (initialFilter?.courseId && courseFilter === initialFilter.courseId) {
+            setCourseFilter('ALL');
+          }
+        }}
+      />
     );
-  });
-
-  const filteredSubjects = state.subjects.filter((sub) => {
-    if (filter.courseId !== 'ALL' && sub.courseId !== filter.courseId) return false;
-    if (!q) return true;
-    return (
-      sub.code.toLowerCase().includes(q) ||
-      sub.name.toLowerCase().includes(q) ||
-      sub.courseName.toLowerCase().includes(q) ||
-      sub.batch.toLowerCase().includes(q)
-    );
-  });
-
-  const selectedSubStudents = state.students.filter((stu) => {
-    const matchesCourse =
-      filter.courseId === 'ALL' || stu.courseId === filter.courseId;
-    const matchesSubject =
-      filter.subjectId === 'ALL' || stu.subjects.includes(filter.subjectId);
-    const matchesSearch =
-      !q ||
-      stu.id.toLowerCase().includes(q) ||
-      stu.name.toLowerCase().includes(q) ||
-      stu.batch.toLowerCase().includes(q);
-    return matchesCourse && matchesSubject && matchesSearch;
-  });
+  }
 
   return (
-    <>
-      <article className="panel-card">
-        <div className="panel-header">
+    <div className="tc-page">
+      {/* Top Page Summary Header */}
+      <section className="tc-header-card">
+        <div className="tc-header-top">
           <div>
-            <h2 className="panel-title">
-              My Assigned Courses ({filteredCourses.length})
-            </h2>
+            <h2 className="tc-page-title">My Courses &amp; Subjects</h2>
+            <p className="tc-page-subtitle">
+              Browse assigned courses, then open any course to explore subjects, students, and weekly schedules.
+            </p>
           </div>
-          <div className="btn-group">
-            {(filter.courseId !== 'ALL' || filter.subjectId !== 'ALL') && (
-              <button
-                type="button"
-                className="btn btn-view btn-sm"
-                onClick={() =>
-                  setFilter({ courseId: 'ALL', subjectId: 'ALL', search: '' })
-                }
-              >
-                Show All Assigned
-              </button>
-            )}
-            <span className="badge badge-blue">
-              Session {state.teacher.academicSession}
+          <span className="tc-session-badge">
+            <Calendar size={14} />
+            Academic Session {state.teacher?.academicSession || '2026–27'}
+          </span>
+        </div>
+
+        <div className="tc-kpi-grid">
+          <div className="tc-kpi-card">
+            <div>
+              <p className="tc-kpi-label">Assigned Courses</p>
+              <p className="tc-kpi-value">{courses.length}</p>
+            </div>
+            <span className="tc-kpi-icon">
+              <BookOpen size={18} />
+            </span>
+          </div>
+
+          <div className="tc-kpi-card">
+            <div>
+              <p className="tc-kpi-label">Assigned Subjects</p>
+              <p className="tc-kpi-value">{subjects.length}</p>
+            </div>
+            <span className="tc-kpi-icon">
+              <GraduationCap size={18} />
+            </span>
+          </div>
+
+          <div className="tc-kpi-card">
+            <div>
+              <p className="tc-kpi-label">Enrolled Students</p>
+              <p className="tc-kpi-value">{totalEnrolledStudents}</p>
+            </div>
+            <span className="tc-kpi-icon">
+              <Users size={18} />
             </span>
           </div>
         </div>
+      </section>
 
-        <div className="filter-bar">
-          <input
-            type="search"
-            className="form-input"
-            placeholder="Search assigned course, subject, batch, student ID or name..."
-            value={filter.search}
-            onChange={(e) =>
-              setFilter((prev) => ({ ...prev, search: e.target.value }))
-            }
-          />
+      {/* Search & Filters */}
+      <section className="panel-card tc-filter-panel">
+        <div className="tc-filter-grid">
+          <div className="tc-search-box">
+            <Search size={15} className="tc-search-icon" />
+            <input
+              type="search"
+              className="form-input tc-search-input"
+              placeholder="Search course, code, subject or batch..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
           <select
             className="form-select"
-            value={filter.courseId}
-            onChange={(e) =>
-              setFilter((prev) => ({
-                ...prev,
-                courseId: e.target.value,
-                subjectId: 'ALL'
-              }))
-            }
+            aria-label="Filter by course"
+            value={courseFilter}
+            onChange={(e) => {
+              setCourseFilter(e.target.value);
+              setSubjectFilter('ALL');
+            }}
           >
-            <option value="ALL">
-              All Assigned Courses ({state.courses.length})
-            </option>
-            {state.courses.map((crs) => (
+            <option value="ALL">All Courses ({courses.length})</option>
+            {courses.map((crs) => (
               <option key={crs.courseId} value={crs.courseId}>
-                {crs.courseId} – {crs.name} ({crs.batch})
+                {crs.code || crs.courseId} – {crs.name}
               </option>
             ))}
           </select>
+
           <select
             className="form-select"
-            value={filter.subjectId}
-            onChange={(e) =>
-              setFilter((prev) => ({ ...prev, subjectId: e.target.value }))
-            }
+            aria-label="Filter by subject"
+            value={subjectFilter}
+            onChange={(e) => setSubjectFilter(e.target.value)}
           >
             <option value="ALL">All Subjects</option>
-            {state.subjects
+            {subjects
               .filter(
-                (s) => filter.courseId === 'ALL' || s.courseId === filter.courseId
+                (s) => courseFilter === 'ALL' || s.courseId === courseFilter
               )
               .map((sub) => (
                 <option key={sub.id} value={sub.id}>
@@ -120,227 +211,99 @@ export default function TeacherCourses({ state, initialFilter }) {
                 </option>
               ))}
           </select>
-        </div>
 
-        <div className="course-cards-grid">
-          {filteredCourses.length ? (
-            filteredCourses.map((crs) => {
-              const isSelected = filter.courseId === crs.courseId;
-              const studentCount =
-                crs.enrolledStudentsCount ||
-                state.students.filter((s) => s.courseId === crs.courseId).length;
-              return (
-                <div
-                  key={crs.courseId}
-                  className={`course-card ${isSelected ? 'is-selected' : ''}`}
-                >
-                  <div>
-                    <div className="course-card-top">
-                      <span className="badge badge-slate">{crs.courseId}</span>
-                      <StatusBadge status={crs.status} />
-                    </div>
-                    <h3 className="course-card-title">{crs.name}</h3>
-                    <p className="course-card-desc">{crs.description}</p>
-                  </div>
+          <select
+            className="form-select"
+            aria-label="Filter by batch"
+            value={batchFilter}
+            onChange={(e) => setBatchFilter(e.target.value)}
+          >
+            <option value="ALL">All Batches</option>
+            {batches.map((b) => (
+              <option key={b} value={b}>
+                Batch {b}
+              </option>
+            ))}
+          </select>
 
-                  <div>
-                    <div className="course-card-meta">
-                      <div>
-                        <strong>Batch:</strong> {crs.batch}
-                      </div>
-                      <div>
-                        <strong>Duration:</strong> {crs.duration}
-                      </div>
-                      <div>
-                        <strong>Students:</strong> {studentCount} Enrolled
-                      </div>
-                      <div>
-                        <strong>Subjects:</strong> {crs.subjects.length}
-                      </div>
-                      <div>
-                        <strong>Session:</strong> {crs.academicSession}
-                      </div>
-                      <div>
-                        <strong>Teacher:</strong> {crs.assignedTeacherName}
-                      </div>
-                    </div>
-                    <div className="course-card-footer">
-                      <button
-                        type="button"
-                        className={`btn ${isSelected ? 'btn-primary' : 'btn-view'} btn-sm`}
-                        onClick={() =>
-                          setFilter((prev) => ({
-                            ...prev,
-                            courseId: crs.courseId,
-                            subjectId: 'ALL'
-                          }))
-                        }
-                      >
-                        {isSelected ? 'Selected Course' : 'View Subjects & Students'}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })
-          ) : (
-            <p className="empty-state">No assigned courses match your search.</p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              className="btn btn-view btn-sm tc-reset-btn"
+              onClick={resetFilters}
+            >
+              <RotateCcw size={14} /> Reset
+            </button>
           )}
         </div>
-      </article>
+      </section>
 
-      <article className="panel-card">
-        <div className="panel-header">
-          <h2 className="panel-title">
-            Assigned Subjects &amp; Subject-wise Student Lists
-          </h2>
-        </div>
+      {/* Responsive 3-Column Course Card Grid */}
+      {filteredCourses.length ? (
+        <section className="tc-courses-grid" aria-label="Assigned courses">
+          {filteredCourses.map((crs) => {
+            const studentCount =
+              crs.enrolledStudentsCount ||
+              students.filter((s) => s.courseId === crs.courseId).length;
+            return (
+              <article key={crs.courseId} className="tc-course-card">
+                <div className="tc-card-body">
+                  <div className="tc-card-top">
+                    <div className="tc-card-codes">
+                      <span className="tc-code-pill">{crs.code || crs.courseId}</span>
+                      <span className="tc-id-text">{crs.courseId}</span>
+                    </div>
+                    <StatusBadge status={crs.status} />
+                  </div>
 
-        <div className="table-wrap" style={{ marginBottom: '22px' }}>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Code</th>
-                <th>Subject Name</th>
-                <th>Course &amp; Batch</th>
-                <th>Credits</th>
-                <th>Enrolled</th>
-                <th className="table-actions-col">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredSubjects.length ? (
-                filteredSubjects.map((sub) => {
-                  const count = state.students.filter((s) =>
-                    s.subjects.includes(sub.id)
-                  ).length;
-                  return (
-                    <tr key={sub.id}>
-                      <td>
-                        <strong>{sub.code}</strong>
-                      </td>
-                      <td>{sub.name}</td>
-                      <td>
-                        {sub.courseName} ({sub.batch})
-                      </td>
-                      <td>{sub.credits}</td>
-                      <td>{count}</td>
-                      <td className="table-actions-col">
-                        <button
-                          type="button"
-                          className="btn btn-view btn-sm"
-                          onClick={() =>
-                            setFilter((prev) => ({
-                              ...prev,
-                              courseId: sub.courseId,
-                              subjectId: sub.id
-                            }))
-                          }
-                        >
-                          View Students
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })
-              ) : (
-                <tr>
-                  <td colSpan={6} className="empty-state">
-                    No matching assigned subjects found.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+                  <h3 className="tc-card-title">{crs.name}</h3>
+                  <p className="tc-card-desc">{crs.description}</p>
+                </div>
 
-        <h3
-          style={{
-            margin: '0 0 12px',
-            fontSize: '0.96rem',
-            color: 'var(--text-heading)'
-          }}
-        >
-          Enrolled Students ({selectedSubStudents.length})
-        </h3>
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Student ID</th>
-                <th>Student Name</th>
-                <th>Course</th>
-                <th>Batch</th>
-                <th>Institutional Email</th>
-                <th>Attendance</th>
-              </tr>
-            </thead>
-            <tbody>
-              {selectedSubStudents.length ? (
-                selectedSubStudents.map((stu) => {
-                  const crs = state.courses.find(
-                    (c) => c.courseId === stu.courseId
-                  );
-                  return (
-                    <tr key={stu.id}>
-                      <td>
-                        <strong>{stu.id}</strong>
-                      </td>
-                      <td>{stu.name}</td>
-                      <td>{crs?.name || stu.courseId}</td>
-                      <td>{stu.batch}</td>
-                      <td>{stu.email}</td>
-                      <td>
-                        <StatusBadge status={`${stu.attendance}%`} />
-                      </td>
-                    </tr>
-                  );
-                })
-              ) : (
-                <tr>
-                  <td colSpan={6} className="empty-state">
-                    No students match the selected filter.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </article>
+                <div className="tc-card-footer-wrap">
+                  <div className="tc-card-metrics">
+                    <span className="tc-metric">
+                      <Layers size={13} />
+                      Batch <strong>{crs.batch}</strong>
+                    </span>
+                    <span className="tc-metric">
+                      <Clock size={13} />
+                      <strong>{crs.duration}</strong>
+                    </span>
+                    <span className="tc-metric">
+                      <Users size={13} />
+                      <strong>{studentCount}</strong> Students
+                    </span>
+                    <span className="tc-metric">
+                      <BookOpen size={13} />
+                      <strong>{crs.subjects.length}</strong> Subjects
+                    </span>
+                  </div>
 
-      <article className="panel-card">
-        <div className="panel-header">
-          <h2 className="panel-title">Weekly Course Timetable</h2>
+                  <button
+                    type="button"
+                    className="btn btn-primary tc-view-btn"
+                    onClick={() => setSelectedCourseId(crs.courseId)}
+                  >
+                    <span>View Details</span>
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      ) : (
+        <div className="panel-card tc-empty-block">
+          <BookOpen size={30} />
+          <p>No assigned courses match your current search or filters.</p>
+          {hasActiveFilters && (
+            <button type="button" className="btn btn-view btn-sm" onClick={resetFilters}>
+              <RotateCcw size={14} /> Clear Filters
+            </button>
+          )}
         </div>
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Day</th>
-                <th>Time Slot</th>
-                <th>Subject</th>
-                <th>Batch</th>
-                <th>Venue / Room</th>
-              </tr>
-            </thead>
-            <tbody>
-              {state.timetable.map((slot, idx) => (
-                <tr key={`${slot.day}-${slot.time}-${idx}`}>
-                  <td>
-                    <strong>{slot.day}</strong>
-                  </td>
-                  <td>{slot.time}</td>
-                  <td>
-                    {slot.subjectCode} &ndash; {slot.subjectName}
-                  </td>
-                  <td>{slot.batch}</td>
-                  <td>{slot.room}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </article>
-    </>
+      )}
+    </div>
   );
 }

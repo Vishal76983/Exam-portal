@@ -84,14 +84,14 @@ export const INSTRUCTORS = [
   },
 ];
 
-// Configurable sample HTML5 video endpoints (can be replaced by Spring Boot streaming URLs)
+// Local CC0 sample MP4 so all demo lectures play reliably offline and online
 const SAMPLE_VIDEOS = {
-  v1: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-  v2: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-  v3: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-  v4: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
-  v5: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
-  v6: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+  v1: '/samples/videos/streamline_demo_lecture.mp4',
+  v2: '/samples/videos/streamline_demo_lecture.mp4',
+  v3: '/samples/videos/streamline_demo_lecture.mp4',
+  v4: '/samples/videos/streamline_demo_lecture.mp4',
+  v5: '/samples/videos/streamline_demo_lecture.mp4',
+  v6: '/samples/videos/streamline_demo_lecture.mp4',
 };
 
 export const COURSES = [

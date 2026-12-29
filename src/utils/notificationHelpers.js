@@ -6,16 +6,22 @@ function classifyNotification(item, role = 'teacher') {
   const titleCat = `${item?.category || ''} ${item?.title || ''}`.toLowerCase();
   const fullText = `${titleCat} ${item?.message || ''}`.toLowerCase();
 
-  if (fullText.includes('assignment') || fullText.includes('submission')) {
+  if (role === 'teacher' && fullText.includes('doubt')) {
     return {
-      type: 'assignment',
-      targetSection: role === 'teacher' ? 'assignments' : 'notifications'
+      type: 'announcement',
+      targetSection: 'doubts'
     };
   }
-  if (fullText.includes('certificate')) {
+  if (role === 'admin' && fullText.includes('assignment') || (role === 'admin' && fullText.includes('submission'))) {
+    return {
+      type: 'assignment',
+      targetSection: 'notifications'
+    };
+  }
+  if (role === 'admin' && fullText.includes('certificate')) {
     return {
       type: 'certificate',
-      targetSection: role === 'teacher' ? 'certificates' : 'certificates'
+      targetSection: 'certificates'
     };
   }
   if (fullText.includes('result') || fullText.includes('grade')) {
@@ -66,7 +72,8 @@ export function normalizeTeacherNotifications(list = []) {
       time: n.time || '',
       unread: isUnread,
       type: meta.type,
-      targetSection: n.targetSection || meta.targetSection
+      targetSection: n.targetSection || meta.targetSection,
+      doubtId: n.doubtId || null
     };
   });
 }
@@ -84,7 +91,8 @@ export function normalizeAdminNotifications(adminNotifs = [], announcements = []
       time: n.time || '',
       unread: isUnread,
       type: meta.type,
-      targetSection: n.targetSection || meta.targetSection
+      targetSection: n.targetSection || meta.targetSection,
+      doubtId: n.doubtId || null
     };
   });
 
